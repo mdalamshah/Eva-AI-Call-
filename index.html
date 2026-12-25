@@ -496,7 +496,7 @@ textarea{
   </div>
   <header class="topbar">
     <div class="avatar" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M18 14v36"/><path d="M18 14h24"/><path d="M18 32h17"/><path d="M18 50h24"/><circle cx="50" cy="32" r="4.5" fill="#7ef0c9" stroke="none"/></svg></div>
-    <div class="who"><strong>Eva AI</strong><span id="topSub">Alam के लिए • Assistant</span></div>
+    <div class="who"><strong>Eva AI</strong><span id="topSub">Alam • नवादा, बिहार</span></div>
     <div class="lang-seg" role="group" aria-label="भाषा / Language">
       <button type="button" id="langHi" aria-pressed="true">हिंदी</button>
       <button type="button" id="langEn" aria-pressed="false">EN</button>
@@ -510,14 +510,14 @@ textarea{
         <div class="hero-top">
           <div>
             <h1 id="heroGreet">नमस्ते, Alam</h1>
-            <p class="hero-sub" id="heroSub">Mobile King, Fatehpur — Eva आपकी calls संभालने के लिए तैयार है।</p>
+            <p class="hero-sub" id="heroSub">नवादा, बिहार — Eva आपकी calls संभालने के लिए तैयार है।</p>
           </div>
           <div class="hero-clock">
             <b id="heroClock">--:--</b>
             <span id="heroDate"></span>
           </div>
         </div>
-        <span class="hero-chip"><i aria-hidden="true"></i><span id="heroChipText">Mobile King • Repair • OCA • Accessories</span></span>
+        <span class="hero-chip"><i aria-hidden="true"></i><span id="heroChipText">Alam • नवादा, बिहार</span></span>
       </div>
       <div class="status-card" id="statusCard">
         <div class="status-row">
@@ -731,7 +731,7 @@ textarea{
           <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M18 14v36"/><path d="M18 14h24"/><path d="M18 32h17"/><path d="M18 50h24"/><circle cx="50" cy="32" r="4.5" fill="#7ef0c9" stroke="none"/></svg></span>
           <div>
             <span class="wordmark">eva<span class="dot">.</span><span class="ai">ai</span></span>
-            <small id="gateBrandSub">Alam के लिए • Mobile King, Fatehpur</small>
+            <small id="gateBrandSub">Alam • नवादा, बिहार</small>
           </div>
         </div>
         <div class="gate-wave" aria-hidden="true">
@@ -818,7 +818,7 @@ var greeting={
 
 var T={
 hi:{
-  topSub:"Alam के लिए • Assistant", nav:{home:"Home",calls:"Calls",talk:"बात करें",settings:"Settings",guide:"कैसे बना"},
+  topSub:"Alam • नवादा, बिहार", nav:{home:"Home",calls:"Calls",talk:"बात करें",settings:"Settings",guide:"कैसे बना"},
   onTitle:"Eva चालू है", onSub:"Call आएगी तो Eva उठाकर बात करेगी",
   offTitle:"Eva बंद है", offSub:"Calls सीधे आपके पास आएँगी",
   statCalls:"Demo calls संभाली", statSummary:"Summary तैयार", statSpam:"Spam रोका",
@@ -868,18 +868,18 @@ hi:{
   scenarios:[
     {id:"delivery",name:"Delivery वाला",number:"+91 98XXX XX210",initial:"D",tag:"Delivery",
      lines:[["caller","मैडम, मैं delivery boy बोल रहा हूँ। आपका parcel आया है, घर पर कोई है क्या?"],
-            ["eva","धन्यवाद। Alam जी अभी बाहर हैं। Parcel दुकान पर दे दीजिए, या शाम 6 बजे के बाद आइए। आपका नाम बता दीजिए, मैं उन्हें बता दूँगी।"],
+            ["eva","धन्यवाद। Alam जी अभी बाहर हैं। कृपया शाम 6 बजे के बाद आइए। आपका नाम बता दीजिए, मैं उन्हें बता दूँगी।"],
             ["caller","मेरा नाम Ramesh है। मैं शाम को फिर आ जाऊँगा।"],
             ["eva","ठीक है Ramesh जी, मैंने note कर लिया है। धन्यवाद!"]],
      summary:"Delivery boy Ramesh का parcel आया था। वह शाम 6 बजे के बाद फिर आएगा।",
      action:"करना है: शाम को parcel लेना है।"},
-    {id:"customer",name:"Customer — Mobile King",number:"+91 97XXX XX845",initial:"C",tag:"Customer",
-     lines:[["caller","भैया, मेरे phone की screen टूट गई है। बनने में कितना समय लगेगा?"],
-            ["eva","नमस्ते, Mobile King में स्वागत है। Screen बदलने का काम आमतौर पर उसी दिन हो जाता है। Rate phone के model पर निर्भर करता है — आप अपना model बता दीजिए, Alam जी आपको WhatsApp पर rate बता देंगे।"],
-            ["caller","मेरा phone Redmi Note 12 है। मेरा नाम Sunil है।"],
-            ["eva","धन्यवाद Sunil जी। मैंने आपका model और नाम note कर लिया है। Alam जी जल्द ही आपको rate बता देंगे।"]],
-     summary:"Customer Sunil के Redmi Note 12 की screen टूटी है। Rate पूछा है।",
-     action:"करना है: Sunil को WhatsApp पर screen का rate भेजना है।"},
+    {id:"customer",name:"Customer की call",number:"+91 97XXX XX845",initial:"C",tag:"Customer",
+     lines:[["caller","नमस्ते, मुझे Alam जी से एक काम के बारे में बात करनी थी। वह कब free होंगे?"],
+            ["eva","नमस्ते, मैं Eva हूँ, Alam जी की assistant। वह अभी busy हैं। आप अपना काम बता दीजिए, मैं note करके उन्हें बता दूँगी और वह आपको वापस call कर लेंगे।"],
+            ["caller","मेरा नाम Sunil है। कल सुबह बात हो जाए तो अच्छा रहेगा।"],
+            ["eva","धन्यवाद Sunil जी। मैंने note कर लिया है — कल सुबह Alam जी आपको call करेंगे।"]],
+     summary:"Customer Sunil ने call किया था। वह कल सुबह Alam से बात करना चाहते हैं।",
+     action:"करना है: कल सुबह Sunil को call करना है।"},
     {id:"spam",name:"Unknown number",number:"+91 140XX XXXXX",initial:"?",tag:"Spam रोका",warn:true,
      lines:[["caller","Sir, aapke liye special loan offer hai! Sirf aaj ke liye, turant haan boliye!"],
             ["eva","धन्यवाद, हमें loan की ज़रूरत नहीं है। कृपया इस number पर दोबारा call न करें।"],
@@ -890,7 +890,7 @@ hi:{
   demoTag:"Demo", justNow:"अभी-अभी"
 },
 en:{
-  topSub:"For Alam • Assistant", nav:{home:"Home",calls:"Calls",talk:"Talk",settings:"Settings",guide:"How made"},
+  topSub:"Alam • Nawada, Bihar", nav:{home:"Home",calls:"Calls",talk:"Talk",settings:"Settings",guide:"How made"},
   onTitle:"Eva is on", onSub:"When a call comes, Eva will answer and talk",
   offTitle:"Eva is off", offSub:"Calls will come straight to you",
   statCalls:"Demo calls handled", statSummary:"Summaries ready", statSpam:"Spam blocked",
@@ -940,18 +940,18 @@ en:{
   scenarios:[
     {id:"delivery",name:"Delivery person",number:"+91 98XXX XX210",initial:"D",tag:"Delivery",
      lines:[["caller","Hello, I'm the delivery boy. Your parcel has arrived, is anyone home?"],
-            ["eva","Thank you. Alam is out right now. Please leave the parcel at the shop, or come after 6 in the evening. Please tell me your name and I will inform him."],
+            ["eva","Thank you. Alam is out right now. Please come after 6 in the evening. Please tell me your name and I will inform him."],
             ["caller","My name is Ramesh. I will come again in the evening."],
             ["eva","Alright Ramesh, I have noted it down. Thank you!"]],
      summary:"Delivery boy Ramesh brought a parcel. He will come again after 6 pm.",
      action:"To do: collect the parcel in the evening."},
-    {id:"customer",name:"Customer — Mobile King",number:"+91 97XXX XX845",initial:"C",tag:"Customer",
-     lines:[["caller","My phone screen is broken. How long will the repair take?"],
-            ["eva","Hello, welcome to Mobile King. Screen replacement is usually done the same day. The rate depends on your phone model — please tell me the model and Alam will send you the rate on WhatsApp."],
-            ["caller","My phone is a Redmi Note 12. My name is Sunil."],
-            ["eva","Thank you Sunil. I have noted your model and name. Alam will send you the rate soon."]],
-     summary:"Customer Sunil's Redmi Note 12 screen is broken. He asked for the rate.",
-     action:"To do: send Sunil the screen rate on WhatsApp."},
+    {id:"customer",name:"Customer call",number:"+91 97XXX XX845",initial:"C",tag:"Customer",
+     lines:[["caller","Hello, I wanted to talk to Alam about some work. When will he be free?"],
+            ["eva","Hello, I'm Eva, Alam's assistant. He is busy right now. Please tell me about your work — I will note it down for him and he will call you back."],
+            ["caller","My name is Sunil. Tomorrow morning would be good to talk."],
+            ["eva","Thank you Sunil. I have noted it down — Alam will call you tomorrow morning."]],
+     summary:"Customer Sunil called. He wants to talk to Alam tomorrow morning.",
+     action:"To do: call Sunil tomorrow morning."},
     {id:"spam",name:"Unknown number",number:"+91 140XX XXXXX",initial:"?",tag:"Spam blocked",warn:true,
      lines:[["caller","Sir, special loan offer for you! Only for today, say yes right now!"],
             ["eva","Thank you, we do not need a loan. Please do not call this number again."],
@@ -1384,8 +1384,9 @@ function tickClock(){
   var greet=hi?(h<12?"सुप्रभात":h<17?"नमस्ते":h<21?"शुभ संध्या":"शुभ रात्रि")
               :(h<12?"Good morning":h<17?"Good afternoon":h<21?"Good evening":"Good night");
   $("heroGreet").textContent=greet+", Alam";
-  $("heroSub").textContent=hi?"Mobile King, Fatehpur — Eva आपकी calls संभालने के लिए तैयार है।"
-                              :"Mobile King, Fatehpur — Eva is ready to handle your calls.";
+  $("heroSub").textContent=hi?"नवादा, बिहार — Eva आपकी calls संभालने के लिए तैयार है।"
+                              :"Nawada, Bihar — Eva is ready to handle your calls.";
+  $("heroChipText").textContent=hi?"Alam • नवादा, बिहार":"Alam • Nawada, Bihar";
   $("appsTitle").textContent=hi?"जल्दी खोलिए":"Quick apps";
   $("qaTalk").textContent=t().nav.talk;
   $("qaCalls").textContent=t().nav.calls;
@@ -1450,7 +1451,7 @@ $("langEn").addEventListener("click",function(){if(lang!=="en"){lang="en";stopSp
 var GATE={
 hi:{
   chip:"सुरक्षित login", splashTag:"आपकी call assistant — call उठाए, बात करे, summary दे।", skip:"आगे बढ़िए →",
-  brandSub:"Alam के लिए • Mobile King, Fatehpur",
+  brandSub:"Alam • नवादा, बिहार",
   loginTitle:"नमस्ते, Alam", loginSub:"सिर्फ़ mobile number डालिए — OTP आएगा, password की झंझट ही नहीं।",
   phoneLabel:"Mobile number", sendOtp:"OTP भेजिए",
   phoneError:"सही 10 अंकों का mobile number डालिए (6, 7, 8 या 9 से शुरू)।",
@@ -1479,7 +1480,7 @@ hi:{
 },
 en:{
   chip:"Secure login", splashTag:"Your call assistant — answers calls, talks, and gives you the summary.", skip:"Continue →",
-  brandSub:"For Alam • Mobile King, Fatehpur",
+  brandSub:"Alam • Nawada, Bihar",
   loginTitle:"Hello, Alam", loginSub:"Just enter your mobile number — an OTP will come. No password hassle at all.",
   phoneLabel:"Mobile number", sendOtp:"Send OTP",
   phoneError:"Enter a correct 10-digit mobile number (starting with 6, 7, 8 or 9).",
