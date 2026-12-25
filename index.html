@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
 <title>Eva AI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,1697 +11,1784 @@
 <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  color-scheme:light dark;
-  --bg:#dfe5ea; --app:#f4f6f8; --panel:#ffffff; --panel2:#eef2f4; --ink:#101828; --muted:#667085;
-  --line:#e2e8ee; --teal:#0a6e5c; --teal2:#075445; --teal-soft:#e2f2ed;
-  --red:#c93b3b; --amber:#a86a08; --amber-soft:#fdf1da;
-  --shadow:0 18px 50px rgba(16,24,40,.16); --card-shadow:0 1px 2px rgba(16,24,40,.05),0 10px 28px rgba(16,24,40,.06);
-  --user:#0a6e5c; --eva:#edf2f4; --dock:rgba(255,255,255,.86);
-  --hero1:#0d2b2e; --hero2:#0a6e5c;
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#05080b; --app:#0c1116; --panel:#151c23; --panel2:#1b242e; --ink:#eef3f6; --muted:#9fb0bc;
-    --line:#26323d; --teal:#2fbf9f; --teal2:#25a58d; --teal-soft:#12352e;
-    --red:#ff7a7a; --amber:#f2b04e; --amber-soft:#372a11;
-    --shadow:0 18px 50px rgba(0,0,0,.55); --card-shadow:0 1px 2px rgba(0,0,0,.3),0 12px 30px rgba(0,0,0,.28);
-    --user:#0a6e5c; --eva:#1b242e; --dock:rgba(21,28,35,.88);
-    --hero1:#0a1f22; --hero2:#0a5f4f;
-  }
+  color-scheme:dark;
+  --bg:#04100b; --app:#071a12; --panel:#0d2419; --panel2:#12301f; --line:rgba(184,241,53,.14);
+  --ink:#f2f7f0; --muted:#9db8a6; --lime:#b8f135; --lime2:#8fd61f; --green:#0a6e5c; --red:#ff5a52;
+  --shadow:0 24px 70px rgba(0,0,0,.55);
 }
 *{box-sizing:border-box}
 html,body{height:100%}
 body{
-  margin:0;color:var(--ink);
-  font-family:"Mukta",system-ui,-apple-system,"Segoe UI",sans-serif;
+  margin:0;color:var(--ink);font-family:"Mukta",system-ui,-apple-system,"Segoe UI",sans-serif;
   background:
-    radial-gradient(900px 520px at 12% -10%,rgba(10,110,92,.28),transparent 60%),
-    radial-gradient(820px 520px at 105% 110%,rgba(38,78,120,.24),transparent 60%),
+    radial-gradient(820px 520px at 12% -10%,rgba(20,120,80,.5),transparent 60%),
+    radial-gradient(760px 520px at 108% 112%,rgba(120,180,30,.18),transparent 60%),
     var(--bg);
 }
-button,input,textarea,select{font:inherit;color:inherit}
+button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-
-/* ===== OS shell ===== */
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
 .app{
-  position:relative;max-width:480px;margin:0 auto;height:100dvh;
-  background:var(--app);box-shadow:var(--shadow);
-  display:flex;flex-direction:column;overflow:hidden;
+  position:relative;max-width:480px;margin:0 auto;height:100dvh;background:var(--app);
+  box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden;
 }
-main{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:6px 18px 118px;scrollbar-width:none}
+@media (min-width:760px){
+  body{display:grid;place-items:center;padding:24px}
+  .app{width:480px;height:min(900px,calc(100dvh - 48px));border-radius:36px;border:1px solid var(--line)}
+}
+main{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
 main::-webkit-scrollbar{display:none}
-.screen{display:none}
-.screen.active{display:block;animation:screenIn .3s cubic-bezier(.22,.9,.3,1)}
-@keyframes screenIn{from{opacity:0;transform:translateY(10px) scale(.995)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion: reduce){
-  .screen.active{animation:none}
-  .ring-ava{animation:none!important}
-  *{transition:none!important}
-}
-h1{font-size:1.6rem;line-height:1.15;margin:10px 0 0;font-weight:800;letter-spacing:-.02em}
-h2{font-size:1.08rem;margin:0 0 10px;font-weight:800;letter-spacing:-.01em}
-p{line-height:1.5}
-.sub{color:var(--muted);margin:4px 0 0}
+.screen{display:none;min-height:100%;padding:22px 22px calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));flex-direction:column}
+.screen.active{display:flex;animation:in .32s cubic-bezier(.22,.9,.3,1)}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen.active{animation:none}*{transition:none!important}}
+h1{font-family:"Sora","Mukta",sans-serif;font-size:1.72rem;line-height:1.18;letter-spacing:-.02em;margin:14px 0 0}
+h2{font-size:1.12rem;margin:0 0 10px}
+.sub{color:var(--muted);line-height:1.55;margin:8px 0 0}
+.spacer{flex:1}
 
-/* status bar */
-.statusbar{
-  flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:calc(10px + env(safe-area-inset-top,0px)) 20px 2px;
-  font-size:.86rem;font-weight:700;font-variant-numeric:tabular-nums;
-}
-.os-brand{
-  font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
-  border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:2px 10px;
-}
-.os-icons{display:flex;align-items:center;gap:6px;color:var(--ink)}
-.os-icons svg{width:17px;height:17px;display:block}
-.os-icons .batt{width:25px}
-
-/* header */
-.topbar{flex:none;display:flex;align-items:center;gap:12px;padding:10px 18px 8px}
-.avatar{
-  width:48px;height:48px;border-radius:15px;flex:none;display:grid;place-items:center;
-  color:#fff;font-weight:800;font-size:1.3rem;
-  background:linear-gradient(150deg,#12a58a,#064e40);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 18px rgba(10,110,92,.35);
-}
-.topbar .who{flex:1;min-width:0}
-.topbar .who strong{font-size:1.22rem;display:block;line-height:1.1;letter-spacing:-.01em}
-.topbar .who span{color:var(--muted);font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-.lang-seg{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px;flex:none}
-.lang-seg button{border:0;background:transparent;border-radius:999px;min-height:36px;padding:4px 13px;font-weight:700;color:var(--muted);transition:background .2s,color .2s}
-.lang-seg button[aria-pressed="true"]{background:var(--teal);color:#fff;box-shadow:0 4px 12px rgba(10,110,92,.35)}
-
-/* greeting hero widget */
-.hero{
-  margin-top:10px;border-radius:26px;padding:20px;color:#fff;position:relative;overflow:hidden;
-  background:
-    radial-gradient(420px 220px at 110% -30%,rgba(255,255,255,.22),transparent 60%),
-    radial-gradient(340px 200px at -10% 120%,rgba(47,191,159,.35),transparent 60%),
-    linear-gradient(140deg,var(--hero1),var(--hero2));
-  box-shadow:0 16px 36px rgba(7,60,50,.35),inset 0 1px 0 rgba(255,255,255,.18);
-}
-.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;position:relative}
-.hero h1{margin:0;font-size:1.55rem;color:#fff}
-.hero .hero-sub{margin:5px 0 0;color:rgba(255,255,255,.82);font-size:.96rem;line-height:1.4;max-width:30ch}
-.hero-clock{text-align:right;flex:none}
-.hero-clock b{display:block;font-size:1.7rem;line-height:1;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.hero-clock span{display:block;margin-top:4px;font-size:.84rem;color:rgba(255,255,255,.78)}
-.hero-chip{
-  display:inline-flex;align-items:center;gap:7px;margin-top:16px;position:relative;
-  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);
-  border-radius:999px;padding:6px 13px;font-size:.86rem;font-weight:700;backdrop-filter:blur(6px);
-}
-.hero-chip i{width:8px;height:8px;border-radius:50%;background:#4ade9e;box-shadow:0 0 0 4px rgba(74,222,158,.25);flex:none}
-
-/* status / control widget */
-.status-card{margin-top:14px;border:1px solid var(--line);border-radius:24px;padding:18px;background:var(--panel);box-shadow:var(--card-shadow)}
-.status-row{display:flex;align-items:center;gap:14px}
-.status-dot{width:14px;height:14px;border-radius:50%;background:var(--teal);flex:none;box-shadow:0 0 0 6px var(--teal-soft)}
-.status-card.off .status-dot{background:#98a5ae;box-shadow:0 0 0 6px var(--panel2)}
-.status-row .grow{flex:1;min-width:0}
-.status-row strong{font-size:1.18rem;display:block;line-height:1.2}
-.status-row span{color:var(--muted)}
-.switch{position:relative;width:62px;height:37px;flex:none}
-.switch input{position:absolute;opacity:1;appearance:none;-webkit-appearance:none;background:transparent;border:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
-.switch i{position:absolute;inset:0;border-radius:999px;background:#c3ced4;transition:background .25s;pointer-events:none}
-.switch i::after{content:"";position:absolute;width:29px;height:29px;border-radius:50%;background:#fff;top:4px;left:4px;transition:left .25s cubic-bezier(.3,1.4,.5,1);box-shadow:0 2px 7px rgba(0,0,0,.28)}
-.switch input:checked + i{background:var(--teal)}
-.switch input:checked + i::after{left:29px}
-.switch input:focus-visible + i{outline:3px solid var(--teal);outline-offset:2px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
-.stat{background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:13px 8px;text-align:center}
-.stat b{font-size:1.4rem;display:block;line-height:1.1;font-variant-numeric:tabular-nums}
-.stat span{color:var(--muted);font-size:.83rem;line-height:1.25;display:block;margin-top:2px}
-
-/* OS app tiles */
-.apps{margin-top:22px}
-.apps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.app-tile{
-  border:1px solid var(--line);background:var(--panel);border-radius:22px;box-shadow:var(--card-shadow);
-  padding:15px 4px 12px;display:flex;flex-direction:column;align-items:center;gap:9px;
-  font-weight:700;font-size:.86rem;line-height:1.15;transition:transform .15s,border-color .15s;
-}
-.app-tile:active{transform:scale(.96)}
-.tile-icon{
-  width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 16px rgba(16,24,40,.18);
-}
-.tile-icon svg{width:26px;height:26px}
-.tile-talk{background:linear-gradient(150deg,#12a58a,#075e4f)}
-.tile-calls{background:linear-gradient(150deg,#3b6ea5,#274b73)}
-.tile-settings{background:linear-gradient(150deg,#5b6b7a,#39434e)}
-.tile-guide{background:linear-gradient(150deg,#8a6d3b,#63501f)}
-
-/* buttons */
-.btn{
-  border:0;border-radius:16px;min-height:54px;padding:12px 18px;font-weight:800;font-size:1.02rem;
-  display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;
-  transition:transform .15s,background .2s,border-color .2s;
-}
-.btn:active{transform:scale(.985)}
-.btn svg{width:22px;height:22px;flex:none}
-.btn.primary{background:linear-gradient(160deg,#0d8268,#075e4f);color:#fff;box-shadow:0 10px 22px rgba(10,110,92,.32),inset 0 1px 0 rgba(255,255,255,.25)}
-.btn.ghost{background:var(--panel);border:1.5px solid var(--line);color:var(--teal2);box-shadow:var(--card-shadow)}
-@media (prefers-color-scheme: dark){.btn.ghost{color:var(--teal)}}
-.btn.danger{background:linear-gradient(160deg,#d84a4a,#b02e2e);color:#fff;box-shadow:0 10px 22px rgba(201,59,59,.3)}
-.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.section{margin-top:26px}
-.note{margin-top:18px;background:var(--amber-soft);border:1px solid rgba(168,106,8,.22);border-radius:18px;padding:13px 15px;font-size:.93rem;line-height:1.5}
-.note strong{color:var(--amber)}
-
-/* cards */
-.card{border:1px solid var(--line);border-radius:22px;padding:16px;background:var(--panel);margin-bottom:12px;box-shadow:var(--card-shadow)}
-.card .head{display:flex;gap:12px;align-items:flex-start}
-.call-ava{
-  width:46px;height:46px;border-radius:15px;background:var(--teal-soft);color:var(--teal2);
-  display:grid;place-items:center;font-weight:800;font-size:1.05rem;flex:none;
-}
-@media (prefers-color-scheme: dark){.call-ava{color:var(--teal)}}
-.card .head .grow{flex:1;min-width:0}
-.card .name{font-weight:800;font-size:1.05rem;line-height:1.25}
-.card .meta{color:var(--muted);font-size:.9rem}
-.tag{flex:none;font-size:.78rem;font-weight:800;border-radius:999px;padding:3px 10px;background:var(--teal-soft);color:var(--teal2)}
-@media (prefers-color-scheme: dark){.tag{color:var(--teal)}}
-.tag.warn{background:var(--amber-soft);color:var(--amber)}
-.card p{margin:10px 0 0}
-.card .action{margin-top:8px;font-weight:700;color:var(--teal2)}
-@media (prefers-color-scheme: dark){.card .action{color:var(--teal)}}
-.scen{width:100%;text-align:left;position:relative;padding-right:38px;transition:transform .15s,border-color .15s}
-.scen::after{
-  content:"›";position:absolute;right:16px;top:50%;transform:translateY(-50%);
-  font-size:1.5rem;line-height:1;color:var(--muted);font-weight:600;
-}
-.scen:active{transform:scale(.99);border-color:var(--teal)}
-
-/* call screen */
-.call-screen{
-  text-align:center;margin-top:12px;border-radius:28px;padding:26px 18px 20px;color:#eef6f3;
-  background:
-    radial-gradient(420px 260px at 50% -10%,rgba(47,191,159,.4),transparent 62%),
-    linear-gradient(165deg,#0d2b2e,#08181c);
-  box-shadow:0 20px 44px rgba(5,25,28,.4),inset 0 1px 0 rgba(255,255,255,.14);
-}
-.ring-ava{
-  width:112px;height:112px;border-radius:50%;margin:8px auto 16px;display:grid;place-items:center;
-  font-size:2.5rem;font-weight:800;color:#fff;
-  background:linear-gradient(150deg,#12a58a,#064e40);
-  box-shadow:0 0 0 10px rgba(47,191,159,.14),0 0 0 24px rgba(47,191,159,.07),0 18px 36px rgba(0,0,0,.4);
-  position:relative;
-}
-body.ringing .ring-ava{animation:ringpulse 1.15s ease-in-out infinite}
-@keyframes ringpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
-.call-screen .caller{font-size:1.55rem;font-weight:800;margin:0;letter-spacing:-.01em}
-.call-screen .number{color:rgba(238,246,243,.68);margin:2px 0 0;font-size:1.05rem;font-variant-numeric:tabular-nums}
-.call-state{
-  display:inline-block;margin-top:14px;background:rgba(255,255,255,.1);
-  border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 16px;font-weight:700;font-size:.94rem;
-}
-.transcript{margin-top:20px;text-align:left;display:flex;flex-direction:column;gap:10px;min-height:110px}
-.line{max-width:88%;padding:10px 14px;border-radius:18px;line-height:1.45;animation:screenIn .25s ease}
-.line .who{display:block;font-size:.78rem;font-weight:800;opacity:.72;margin-bottom:1px}
-.line.eva{align-self:flex-start;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.1);border-bottom-left-radius:6px;color:#eef6f3}
-.line.caller-line{align-self:flex-end;background:#0d8268;color:#fff;border-bottom-right-radius:6px}
-.line.system{align-self:center;background:rgba(253,241,218,.94);color:#5c430a;font-size:.9rem;text-align:center}
-.call-actions{margin-top:20px;display:flex;flex-direction:column;gap:10px}
-.call-actions .btn.ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);color:#fff;box-shadow:none}
-
-/* settings */
-.opt-list{display:flex;flex-direction:column;gap:9px}
-.opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:18px;padding:14px 15px;cursor:pointer;background:var(--panel);box-shadow:var(--card-shadow);transition:border-color .15s,background .15s}
-.opt input{width:22px;height:22px;margin-top:2px;accent-color:var(--teal);flex:none}
-.opt strong{display:block;line-height:1.3}
-.opt span{color:var(--muted);font-size:.92rem;line-height:1.35;display:block}
-.opt:has(input:checked){border-color:var(--teal);background:var(--teal-soft)}
-label.field{display:block;font-weight:800;margin:0 0 7px}
-textarea{
-  width:100%;border:1px solid var(--line);border-radius:18px;background:var(--panel);
-  padding:13px 15px;min-height:100px;resize:vertical;line-height:1.55;box-shadow:var(--card-shadow);
-}
-.row-toggle{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:18px;padding:15px 16px;background:var(--panel);box-shadow:var(--card-shadow)}
-.row-toggle .grow{flex:1}
-.row-toggle strong{display:block}
-.row-toggle span{color:var(--muted);font-size:.92rem}
-.saved{color:var(--teal2);font-weight:700;min-height:1.5em;margin:8px 0 0}
-@media (prefers-color-scheme: dark){.saved{color:var(--teal)}}
-
-/* guide */
-.step{display:flex;gap:14px;margin-bottom:12px;border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:15px 16px;box-shadow:var(--card-shadow)}
-.step .num{
-  width:36px;height:36px;border-radius:12px;flex:none;display:grid;place-items:center;
-  background:linear-gradient(150deg,#12a58a,#075e4f);color:#fff;font-weight:800;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.3);
-}
-.step strong{display:block;font-size:1.03rem}
-.step p{margin:2px 0 0;color:var(--muted)}
-.step code{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:0 6px;font-family:inherit;font-weight:700;color:var(--ink)}
-
-/* talk / chat */
-.chat{display:flex;flex-direction:column;gap:11px;margin-top:16px}
-.msg{max-width:87%;padding:11px 15px;border-radius:20px;line-height:1.5;white-space:pre-wrap;word-break:break-word;animation:screenIn .25s ease}
-.msg .who{display:block;font-size:.78rem;font-weight:800;opacity:.72}
-.msg.eva{align-self:flex-start;background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:7px;box-shadow:var(--card-shadow)}
-.msg.user{align-self:flex-end;background:linear-gradient(160deg,#0d8268,#075e4f);color:#fff;border-bottom-right-radius:7px;box-shadow:0 8px 18px rgba(10,110,92,.28)}
-.msg a{color:inherit;font-weight:800}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;min-height:42px;padding:8px 15px;font-weight:700;box-shadow:var(--card-shadow);transition:transform .15s}
-.chip:active{transform:scale(.97)}
-.composer{display:flex;gap:9px;margin-top:14px;position:sticky;bottom:102px;z-index:5;padding:8px;background:var(--app);border-radius:999px}
-.composer input{
-  flex:1;min-width:0;min-height:54px;border-radius:999px;border:1px solid var(--line);
-  background:var(--panel);padding:10px 19px;box-shadow:var(--card-shadow);
-}
-.composer button{
-  border:0;border-radius:999px;min-height:54px;padding:0 22px;flex:none;font-weight:800;color:#fff;
-  background:linear-gradient(160deg,#0d8268,#075e4f);box-shadow:0 10px 22px rgba(10,110,92,.32);
-}
-.live-line{color:var(--muted);font-style:italic;min-height:1.5em;margin:10px 0 0;text-align:center}
-.notice{display:none;margin-top:12px;background:var(--amber-soft);border:1px solid rgba(168,106,8,.22);border-radius:18px;padding:12px 15px;line-height:1.5}
-.notice.show{display:block}
-
-/* floating dock */
-.bottom-nav{
-  position:absolute;z-index:20;
-  left:14px;right:14px;
-  bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  background:var(--dock);border:1px solid var(--line);border-radius:26px;
-  box-shadow:0 18px 42px rgba(16,24,40,.22),inset 0 1px 0 rgba(255,255,255,.35);
-  backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
-  display:grid;grid-template-columns:repeat(5,1fr);padding:7px;
-}
-.bottom-nav button{
-  border:0;background:none;border-radius:19px;min-height:58px;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  font-size:.79rem;font-weight:700;color:var(--muted);padding:4px 2px;transition:background .2s,color .2s,transform .15s;
-}
-.bottom-nav button:active{transform:scale(.95)}
-.bottom-nav button svg{width:23px;height:23px}
-.bottom-nav button[aria-current="page"]{color:#fff;background:linear-gradient(160deg,#0d8268,#075e4f);box-shadow:0 8px 18px rgba(10,110,92,.35)}
-
-/* ===== desktop: wide OS window with side dock ===== */
-@media (min-width:1024px){
-  body{display:grid;place-items:center;padding:26px}
-  .app{
-    width:min(1140px,100%);max-width:none;height:min(880px,calc(100dvh - 52px));
-    border-radius:34px;border:1px solid var(--line);
-    display:grid;grid-template-columns:96px 1fr;grid-template-rows:auto auto 1fr;
-    grid-template-areas:"status status" "top top" "nav main";
-  }
-  .statusbar{grid-area:status;padding:16px 26px 2px}
-  .topbar{grid-area:top;padding:12px 26px 10px}
-  main{grid-area:main;padding:8px 34px 40px}
-  main>*{max-width:900px;margin-left:auto;margin-right:auto}
-  .bottom-nav{
-    grid-area:nav;position:static;margin:6px 0 22px 18px;align-self:start;
-    grid-template-columns:1fr;gap:6px;padding:8px;border-radius:28px;
-  }
-  .bottom-nav button{min-height:66px;font-size:.76rem;border-radius:21px}
-  .hero{padding:26px 28px}
-  .hero h1{font-size:1.9rem}
-  .hero-clock b{font-size:2.2rem}
-  .apps-grid{gap:14px}
-  .app-tile{padding:20px 6px 16px;font-size:.95rem}
-  #scenarioList{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  #scenarioList .card{margin-bottom:0}
-  #summaryList{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  #summaryList .card{margin-bottom:0}
-  .chat,.composer,.chips{max-width:760px}
-  .composer{bottom:14px}
-  .call-screen{max-width:680px;margin-left:auto;margin-right:auto}
-}
-@media (max-width:380px){
-  main{padding-left:14px;padding-right:14px}
-  .topbar{padding-left:14px;padding-right:14px}
-  .hero{padding:17px}
-  .hero h1{font-size:1.34rem}
-  .hero-clock b{font-size:1.4rem}
-  .tile-icon{width:46px;height:46px;border-radius:14px}
-  .app-tile{font-size:.8rem}
-  .bottom-nav{left:10px;right:10px}
-}
-
-/* ===== professional polish: real buttons, premium cards ===== */
-.btn{border-radius:18px;min-height:56px;letter-spacing:.01em;box-shadow:0 2px 4px rgba(16,24,40,.08),0 14px 28px rgba(10,110,92,.22),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -2px 0 rgba(0,0,0,.14)}
-.btn.primary{background:linear-gradient(165deg,#109a7c,#075e4f 70%)}
-.btn.danger{box-shadow:0 2px 4px rgba(16,24,40,.08),0 14px 28px rgba(201,59,59,.24),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -2px 0 rgba(0,0,0,.14)}
-.btn.ghost{box-shadow:0 1px 2px rgba(16,24,40,.06),0 10px 22px rgba(16,24,40,.07),inset 0 1px 0 rgba(255,255,255,.5)}
-.btn:active{transform:translateY(1px) scale(.99);box-shadow:0 1px 3px rgba(16,24,40,.1),inset 0 1px 0 rgba(255,255,255,.2)}
-@media (hover:hover){.btn:hover{filter:brightness(1.05)}.app-tile:hover{transform:translateY(-3px);border-color:var(--teal)}.card.scen:hover{border-color:var(--teal)}}
-.card,.status-card{border-radius:24px;box-shadow:0 1px 2px rgba(16,24,40,.05),0 16px 34px rgba(16,24,40,.07),inset 0 1px 0 rgba(255,255,255,.55)}
-.app-tile{border-radius:24px;box-shadow:0 1px 2px rgba(16,24,40,.05),0 14px 28px rgba(16,24,40,.07),inset 0 1px 0 rgba(255,255,255,.55)}
-.tile-icon{border-radius:17px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -3px 6px rgba(0,0,0,.18),0 10px 18px rgba(16,24,40,.2)}
-.hero{border-radius:28px}
-.avatar{padding:9px}
-.avatar svg{width:100%;height:100%;display:block}
-
-/* ===== Eva logo ===== */
+/* Eva logo — Alam's chosen mark, unchanged */
 .logo-mark{
   border-radius:30%;display:grid;place-items:center;color:#fff;flex:none;
   background:linear-gradient(150deg,#17b894,#0a6e5c 55%,#05473a);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -6px 14px rgba(0,0,0,.22),0 18px 38px rgba(5,71,58,.45);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -6px 14px rgba(0,0,0,.22),0 18px 38px rgba(5,71,58,.5);
 }
 .logo-mark svg{width:72%;height:72%;display:block}
 .wordmark{font-family:"Sora","Mukta",sans-serif;font-weight:800;letter-spacing:-.04em;line-height:1}
-.wordmark .dot{color:#2fbf9f}
-.wordmark .ai{font-weight:600;opacity:.62;letter-spacing:-.02em}
+.wordmark .dot{color:var(--lime)}
+.wordmark .ai{font-weight:600;opacity:.6}
 
-/* ===== splash + login gate ===== */
-.gate{
-  position:absolute;inset:0;z-index:60;overflow-y:auto;overscroll-behavior:contain;
-  background:
-    radial-gradient(560px 380px at 85% -8%,rgba(47,191,159,.42),transparent 62%),
-    radial-gradient(520px 420px at -15% 108%,rgba(38,110,160,.4),transparent 62%),
-    linear-gradient(165deg,#0d2f31,#07181c 72%);
-  color:#eef6f3;transition:opacity .45s ease,visibility .45s;
+/* progress + back */
+.top-row{display:flex;align-items:center;gap:14px;min-height:44px}
+.back-btn{
+  width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);
+  display:grid;place-items:center;flex:none;
 }
-.gate.hidden{opacity:0;visibility:hidden;pointer-events:none}
-.gate-inner{min-height:100%;display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top,0px)) 22px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-.gate-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.gate .lang-seg{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18)}
-.gate .lang-seg button{color:rgba(238,246,243,.75)}
-.gate .lang-seg button[aria-pressed="true"]{background:#0d8268;color:#fff}
-.gate-secure-chip{display:inline-flex;align-items:center;gap:7px;font-size:.83rem;font-weight:700;color:#b9ecdc;background:rgba(47,191,159,.14);border:1px solid rgba(47,191,159,.35);border-radius:999px;padding:6px 12px}
-.gate-secure-chip svg{width:15px;height:15px}
-.gate-step{display:none;flex:1;flex-direction:column}
-.gate-step.active{display:flex;animation:screenIn .4s cubic-bezier(.22,.9,.3,1)}
+.back-btn svg{width:20px;height:20px}
+.progress{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.progress i{display:block;height:100%;background:var(--lime);border-radius:99px;transition:width .35s ease}
+.brand-row{display:flex;align-items:center;gap:13px;margin-top:26px}
+.brand-row .logo-mark{width:56px;height:56px}
+.brand-row .wordmark{font-size:2.15rem}
+.brand-row small{display:block;color:var(--muted);font-weight:600;margin-top:2px}
 
-/* splash */
-#gate-splash{align-items:center;justify-content:center;text-align:center;padding:30px 0}
-.splash-rings{position:relative;width:196px;height:196px;display:grid;place-items:center;margin-bottom:30px}
-.splash-rings::before,.splash-rings::after{content:"";position:absolute;border-radius:50%;border:1.5px solid rgba(47,191,159,.4)}
-.splash-rings::before{inset:0;animation:ringGrow 2.4s ease-out infinite}
-.splash-rings::after{inset:22px;border-color:rgba(47,191,159,.28);animation:ringGrow 2.4s ease-out .8s infinite}
-@keyframes ringGrow{0%{transform:scale(.82);opacity:0}35%{opacity:1}100%{transform:scale(1.06);opacity:0}}
-.splash-logo{width:118px;height:118px;animation:logoIn .8s cubic-bezier(.2,1.4,.4,1)}
-@keyframes logoIn{from{transform:scale(.6) translateY(16px);opacity:0}to{transform:none;opacity:1}}
-.splash-word{font-size:4.4rem;color:#fff}
-.splash-tag{margin:12px 0 0;color:rgba(238,246,243,.8);font-size:1.08rem;line-height:1.5;max-width:32ch}
-.splash-bar{width:150px;height:5px;border-radius:99px;background:rgba(255,255,255,.16);margin-top:38px;overflow:hidden}
-.splash-bar i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,#2fbf9f,#7ef0c9);animation:barSlide 1.15s ease-in-out infinite}
-@keyframes barSlide{0%{transform:translateX(-110%)}100%{transform:translateX(390%)}}
-.splash-skip{margin-top:20px;background:none;border:0;color:rgba(238,246,243,.65);font-weight:700;min-height:44px;padding:8px 16px}
-
-/* login / otp sheet */
-.gate-brand{display:flex;align-items:center;gap:15px;margin:34px 0 8px}
-.gate-brand .logo-mark{width:64px;height:64px}
-.gate-brand .wordmark{font-size:2.6rem;color:#fff}
-.gate-brand small{display:block;margin-top:3px;color:rgba(238,246,243,.68);font-weight:600;font-size:.92rem}
-.gate-wave{display:flex;align-items:center;gap:5px;height:38px;margin:16px 2px 4px}
-.gate-wave i{flex:1;border-radius:99px;background:linear-gradient(180deg,rgba(126,240,201,.85),rgba(47,191,159,.35));min-height:6px}
-.login-sheet{
-  margin-top:18px;background:var(--panel);color:var(--ink);border-radius:30px;padding:26px 22px 22px;
-  box-shadow:0 30px 70px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.6);
+/* buttons + fields */
+.btn{
+  border:0;border-radius:18px;min-height:58px;padding:13px 20px;width:100%;
+  font-weight:800;font-size:1.05rem;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  transition:transform .15s,filter .15s;
 }
-.login-sheet h2{font-size:1.45rem;margin:0;letter-spacing:-.02em}
-.login-sheet .sheet-sub{color:var(--muted);margin:6px 0 0;line-height:1.5}
-.phone-field{
-  display:flex;align-items:center;gap:10px;margin-top:20px;border:2px solid var(--line);
-  border-radius:18px;padding:4px 16px;background:var(--panel);transition:border-color .2s,box-shadow .2s;
+.btn:active{transform:scale(.985)}
+.btn.primary{background:linear-gradient(165deg,#cdf76a,var(--lime2));color:#10240a;box-shadow:0 14px 30px rgba(143,214,31,.28),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn.ghost{background:var(--panel);border:1.5px solid var(--line);color:var(--ink)}
+.btn.danger{background:linear-gradient(165deg,#ff7a72,#e63c34);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+@media (hover:hover){.btn:hover{filter:brightness(1.06)}}
+.field-label{display:block;font-weight:800;margin:26px 0 9px}
+.text-field,.phone-field{
+  display:flex;align-items:center;gap:11px;border:2px solid var(--line);border-radius:18px;
+  padding:4px 16px;background:var(--panel);transition:border-color .2s,box-shadow .2s;
 }
-.phone-field:focus-within{border-color:var(--teal);box-shadow:0 0 0 4px var(--teal-soft)}
-.phone-field .cc{font-weight:800;font-size:1.12rem;color:var(--teal2);border-right:1.5px solid var(--line);padding-right:12px}
-@media (prefers-color-scheme: dark){.phone-field .cc{color:var(--teal)}}
-.phone-field input{flex:1;min-width:0;border:0;outline:0;background:none;min-height:56px;font-size:1.22rem;font-weight:700;letter-spacing:.06em;font-variant-numeric:tabular-nums}
-.phone-field input::placeholder{color:var(--muted);font-weight:600;letter-spacing:.02em}
-.field-error{display:none;color:var(--red);font-weight:700;margin:10px 2px 0;line-height:1.4}
-.field-error.show{display:block}
-.login-sheet .btn{margin-top:18px}
-.security-list{margin:20px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:11px}
-.security-list li{display:flex;gap:11px;align-items:flex-start;line-height:1.4;font-size:.95rem}
-.security-list .sec-ic{width:34px;height:34px;border-radius:11px;flex:none;display:grid;place-items:center;background:var(--teal-soft);color:var(--teal2)}
-@media (prefers-color-scheme: dark){.security-list .sec-ic{color:var(--teal)}}
-.security-list svg{width:18px;height:18px}
-.security-list b{display:block}
-.security-list span{color:var(--muted)}
-.demo-otp-note{margin-top:18px;background:var(--amber-soft);border:1px solid rgba(168,106,8,.25);border-radius:16px;padding:12px 14px;font-size:.92rem;line-height:1.5}
-.demo-otp-note strong{color:var(--amber)}
-.gate-foot{text-align:center;color:rgba(238,246,243,.55);font-size:.88rem;margin:20px 8px 0;line-height:1.5}
+.text-field:focus-within,.phone-field:focus-within{border-color:var(--lime);box-shadow:0 0 0 4px rgba(184,241,53,.16)}
+.phone-field .cc{font-weight:800;font-size:1.15rem;color:var(--lime);border-right:1.5px solid var(--line);padding-right:12px}
+.text-field input,.phone-field input{
+  flex:1;min-width:0;border:0;outline:0;background:none;min-height:56px;
+  font-size:1.18rem;font-weight:700;
+}
+.phone-field input{letter-spacing:.05em;font-variant-numeric:tabular-nums}
+input::placeholder,textarea::placeholder{color:#6f8a78;font-weight:600}
+textarea{
+  width:100%;border:2px solid var(--line);border-radius:18px;background:var(--panel);
+  padding:14px 16px;min-height:120px;resize:vertical;line-height:1.55;
+}
+textarea:focus{outline:0;border-color:var(--lime);box-shadow:0 0 0 4px rgba(184,241,53,.16)}
+.error{display:none;color:#ff8f88;font-weight:700;margin:11px 2px 0;line-height:1.45}
+.error.show{display:block}
+.demo-note{
+  margin-top:18px;background:rgba(184,241,53,.09);border:1px solid rgba(184,241,53,.25);
+  border-radius:16px;padding:12px 15px;font-size:.93rem;line-height:1.55;color:#d8ecc2;
+}
+.demo-note strong{color:var(--lime)}
 
-/* otp */
-.otp-sent{margin-top:14px;background:var(--teal-soft);border-radius:16px;padding:12px 15px;line-height:1.5;font-weight:600}
-.otp-boxes{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:20px}
+/* choice cards */
+.choice-list{display:flex;flex-direction:column;gap:11px;margin-top:24px}
+.choice{
+  display:flex;align-items:center;gap:14px;text-align:left;width:100%;
+  border:2px solid var(--line);background:var(--panel);border-radius:20px;padding:17px 18px;
+  transition:border-color .15s,background .15s;
+}
+.choice .grow{flex:1;min-width:0}
+.choice strong{display:block;font-size:1.1rem;line-height:1.25}
+.choice span{color:var(--muted);font-size:.93rem;line-height:1.35;display:block}
+.choice .check{
+  width:27px;height:27px;border-radius:50%;border:2px solid #3c5a47;flex:none;
+  display:grid;place-items:center;color:#10240a;
+}
+.choice .check svg{width:15px;height:15px;opacity:0}
+.choice[aria-checked="true"]{border-color:var(--lime);background:rgba(184,241,53,.09)}
+.choice[aria-checked="true"] .check{background:var(--lime);border-color:var(--lime)}
+.choice[aria-checked="true"] .check svg{opacity:1}
+
+/* OTP */
+.otp-boxes{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:26px}
 .otp-boxes input{
-  width:100%;min-height:62px;text-align:center;font-size:1.5rem;font-weight:800;
+  width:100%;min-height:64px;text-align:center;font-size:1.5rem;font-weight:800;
   border:2px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);
-  font-variant-numeric:tabular-nums;transition:border-color .2s,box-shadow .2s,background .2s;
+  font-variant-numeric:tabular-nums;
 }
-.otp-boxes input:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 4px var(--teal-soft)}
-.otp-boxes input.filled{border-color:var(--teal);background:var(--teal-soft)}
+.otp-boxes input:focus{outline:0;border-color:var(--lime);box-shadow:0 0 0 4px rgba(184,241,53,.16)}
+.otp-boxes input.filled{border-color:var(--lime);background:rgba(184,241,53,.1)}
 .otp-boxes.shake{animation:shake .45s ease}
 @keyframes shake{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
-.otp-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;color:var(--muted);font-weight:600;font-size:.94rem;font-variant-numeric:tabular-nums}
+.otp-meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
 .otp-meta b{color:var(--ink)}
-.link-btn{background:none;border:0;color:var(--teal2);font-weight:800;min-height:44px;padding:8px 4px}
-@media (prefers-color-scheme: dark){.link-btn{color:var(--teal)}}
+.link-btn{background:none;border:0;color:var(--lime);font-weight:800;min-height:44px;padding:8px 2px}
 .link-btn:disabled{color:var(--muted);cursor:default}
-.otp-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
-.success-mark{width:92px;height:92px;border-radius:50%;margin:8px auto 4px;display:grid;place-items:center;color:#fff;background:linear-gradient(150deg,#17b894,#075e4f);box-shadow:0 18px 40px rgba(10,110,92,.4),inset 0 1px 0 rgba(255,255,255,.4);animation:logoIn .55s cubic-bezier(.2,1.4,.4,1)}
-.success-mark svg{width:46px;height:46px}
+.otp-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
 
-/* settings security card */
-.sec-card{border:1px solid var(--line);border-radius:24px;padding:18px;background:var(--panel);box-shadow:var(--card-shadow)}
-.sec-card .who-row{display:flex;align-items:center;gap:13px}
-.sec-card .logo-mark{width:50px;height:50px}
-.sec-card .who-row strong{display:block;font-size:1.08rem}
-.sec-card .who-row span{color:var(--muted);font-variant-numeric:tabular-nums}
-
-@media (min-width:1024px){
-  .gate-inner{max-width:520px;margin:0 auto;width:100%}
-  .splash-word{font-size:5rem}
+/* avatar choose */
+.avatar-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.avatar-opt{
+  border:3px solid transparent;background:none;border-radius:50%;padding:0;aspect-ratio:1;
+  display:grid;place-items:center;font-weight:800;font-size:1.5rem;color:#fff;position:relative;
+  transition:transform .15s,border-color .15s;
 }
+.avatar-opt:active{transform:scale(.95)}
+.avatar-opt[aria-checked="true"]{border-color:var(--lime);box-shadow:0 0 0 5px rgba(184,241,53,.18)}
+.avatar-opt .tick{
+  position:absolute;right:-2px;bottom:-2px;width:26px;height:26px;border-radius:50%;
+  background:var(--lime);color:#10240a;display:none;place-items:center;border:3px solid var(--app);
+}
+.avatar-opt[aria-checked="true"] .tick{display:grid}
+.avatar-opt .tick svg{width:13px;height:13px}
+.av-a{background:linear-gradient(150deg,#17b894,#05473a)}
+.av-b{background:linear-gradient(150deg,#3b6ea5,#1d3a5c)}
+.av-c{background:linear-gradient(150deg,#8a6d3b,#4d3a14)}
+.av-d{background:linear-gradient(150deg,#7a4a8c,#45255c)}
+.av-e{background:linear-gradient(150deg,#c2553b,#73291a)}
+.av-f{background:linear-gradient(150deg,#2e8c7a,#14532d)}
+.av-g{background:linear-gradient(150deg,#546e7a,#263238)}
+.av-h{background:linear-gradient(150deg,#b8f135,#5c8a10);color:#10240a}
+.avatar-preview{display:flex;flex-direction:column;align-items:center;margin-top:30px;gap:10px}
+.avatar-preview .big{
+  width:104px;height:104px;border-radius:50%;display:grid;place-items:center;
+  font-size:2.5rem;font-weight:800;color:#fff;box-shadow:0 18px 40px rgba(0,0,0,.4);
+}
+.avatar-preview span{color:var(--muted);font-weight:600}
+
+/* permission */
+.perm-icon{
+  width:104px;height:104px;border-radius:32px;margin:34px auto 6px;display:grid;place-items:center;
+  background:linear-gradient(150deg,#14532d,#0a2e1a);border:1px solid var(--line);color:var(--lime);
+  box-shadow:0 20px 44px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.12);
+}
+.perm-icon svg{width:50px;height:50px}
+.center{text-align:center}
+.perm-points{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-direction:column;gap:13px}
+.perm-points li{display:flex;gap:12px;align-items:flex-start;line-height:1.45;text-align:left}
+.perm-points .ic{
+  width:34px;height:34px;border-radius:11px;flex:none;display:grid;place-items:center;
+  background:rgba(184,241,53,.12);color:var(--lime);
+}
+.perm-points svg{width:18px;height:18px}
+.perm-points span{color:var(--muted)}
+.perm-points b{color:var(--ink)}
+
+/* welcome + confetti */
+#screen-welcome{align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.confetti i{position:absolute;top:0;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{from{transform:translateY(-6dvh) rotate(0deg);opacity:1}to{transform:translateY(112dvh) rotate(720deg);opacity:.15}}
+.welcome-ava{
+  width:118px;height:118px;border-radius:50%;display:grid;place-items:center;color:#fff;
+  font-size:2.9rem;font-weight:800;position:relative;z-index:1;
+  box-shadow:0 0 0 12px rgba(184,241,53,.12),0 24px 50px rgba(0,0,0,.45);
+  animation:pop .6s cubic-bezier(.2,1.4,.4,1);
+}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+#screen-welcome h1{font-size:2.2rem;position:relative;z-index:1}
+#screen-welcome .sub{max-width:32ch;position:relative;z-index:1}
+#screen-welcome .btn{margin-top:34px;position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}.welcome-ava{animation:none}}
+
+/* main: chats */
+.main-head{display:flex;align-items:center;gap:12px;padding-top:4px}
+.main-head .logo-mark{width:46px;height:46px}
+.main-head .grow{flex:1;min-width:0}
+.main-head strong{font-size:1.24rem;display:block;line-height:1.15}
+.main-head span{color:var(--muted);font-size:.9rem;display:block}
+.on-pill{
+  display:inline-flex;align-items:center;gap:7px;background:rgba(184,241,53,.12);
+  border:1px solid rgba(184,241,53,.3);color:#d8f79a;border-radius:999px;
+  padding:6px 13px;font-size:.85rem;font-weight:800;flex:none;
+}
+.on-pill i{width:8px;height:8px;border-radius:50%;background:var(--lime)}
+.on-pill.off{background:rgba(255,255,255,.06);border-color:var(--line);color:var(--muted)}
+.on-pill.off i{background:#7d9687}
+.demo-call-btn{margin-top:20px}
+.chat-list{display:flex;flex-direction:column;margin-top:14px}
+.chat-item{
+  display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:none;border:0;
+  border-bottom:1px solid rgba(255,255,255,.06);padding:16px 2px;transition:background .15s;
+}
+.chat-item:active{background:rgba(255,255,255,.04)}
+.chat-ava{
+  width:54px;height:54px;border-radius:50%;flex:none;display:grid;place-items:center;
+  font-weight:800;font-size:1.15rem;color:#fff;background:linear-gradient(150deg,#1c5c43,#0c2e20);
+  border:1px solid var(--line);
+}
+.chat-ava.spam{background:linear-gradient(150deg,#6b4a1f,#3a2808)}
+.chat-item .grow{flex:1;min-width:0}
+.chat-item .row1{display:flex;align-items:baseline;gap:10px}
+.chat-item .name{font-weight:800;font-size:1.05rem;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-item time{color:var(--muted);font-size:.83rem;flex:none;font-variant-numeric:tabular-nums}
+.chat-item .preview{color:var(--muted);line-height:1.4;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.chat-item .tag{
+  display:inline-block;margin-top:6px;font-size:.76rem;font-weight:800;border-radius:999px;
+  padding:2px 10px;background:rgba(184,241,53,.13);color:#d8f79a;
+}
+.chat-item .tag.warn{background:rgba(255,176,66,.15);color:#ffcf87}
+.unread{width:10px;height:10px;border-radius:50%;background:var(--lime);flex:none}
+
+/* chat detail */
+.summary-card{
+  border:1px solid rgba(184,241,53,.28);background:rgba(184,241,53,.08);
+  border-radius:20px;padding:16px 18px;margin-top:18px;line-height:1.55;
+}
+.summary-card strong{color:var(--lime);display:block;margin-bottom:4px}
+.summary-card .action{margin-top:8px;font-weight:700}
+.bubbles{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.bubble{max-width:88%;padding:11px 15px;border-radius:19px;line-height:1.5}
+.bubble .who{display:block;font-size:.76rem;font-weight:800;opacity:.7;margin-bottom:1px}
+.bubble.eva{align-self:flex-start;background:var(--panel2);border:1px solid var(--line);border-bottom-left-radius:6px}
+.bubble.caller{align-self:flex-end;background:#14532d;border-bottom-right-radius:6px}
+.bubble.system{align-self:center;background:rgba(255,176,66,.14);color:#ffdfae;font-size:.9rem;text-align:center}
+
+/* you */
+.profile{display:flex;align-items:center;gap:15px;margin-top:8px}
+.profile .ava{
+  width:72px;height:72px;border-radius:50%;display:grid;place-items:center;color:#fff;
+  font-size:1.8rem;font-weight:800;flex:none;box-shadow:0 14px 32px rgba(0,0,0,.4);
+}
+.profile .grow{flex:1;min-width:0}
+.profile strong{font-size:1.4rem;display:block;line-height:1.15}
+.profile span{color:var(--muted);font-variant-numeric:tabular-nums}
+.assistant-card{
+  margin-top:22px;border:1px solid rgba(184,241,53,.3);border-radius:24px;padding:18px;
+  background:linear-gradient(150deg,rgba(184,241,53,.13),rgba(20,83,45,.35));
+  display:flex;align-items:center;gap:14px;
+}
+.assistant-card .grow{flex:1;min-width:0}
+.assistant-card strong{font-size:1.18rem;display:block}
+.assistant-card span{color:var(--muted);line-height:1.4;display:block}
+.switch{position:relative;width:62px;height:37px;flex:none}
+.switch input{position:absolute;inset:0;appearance:none;-webkit-appearance:none;background:transparent;border:0;margin:0;cursor:pointer;z-index:1;opacity:1}
+.switch i{position:absolute;inset:0;border-radius:999px;background:#33503f;transition:background .25s;pointer-events:none}
+.switch i::after{content:"";position:absolute;width:29px;height:29px;border-radius:50%;background:#fff;top:4px;left:4px;transition:left .25s cubic-bezier(.3,1.4,.5,1);box-shadow:0 2px 7px rgba(0,0,0,.35)}
+.switch input:checked + i{background:var(--lime2)}
+.switch input:checked + i::after{left:29px}
+.switch input:focus-visible + i{outline:3px solid var(--lime);outline-offset:2px}
+.menu{margin-top:22px;border:1px solid var(--line);border-radius:24px;background:var(--panel);overflow:hidden}
+.menu button,.menu .menu-row{
+  display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;
+  padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.05);min-height:64px;
+}
+.menu button:last-child,.menu .menu-row:last-child{border-bottom:0}
+.menu button:active{background:rgba(255,255,255,.04)}
+.menu .ic{
+  width:42px;height:42px;border-radius:13px;flex:none;display:grid;place-items:center;
+  background:rgba(184,241,53,.11);color:var(--lime);
+}
+.menu .ic svg{width:21px;height:21px}
+.menu .grow{flex:1;min-width:0}
+.menu strong{display:block;line-height:1.3}
+.menu .desc{color:var(--muted);font-size:.9rem;line-height:1.35;display:block}
+.menu .chev{color:var(--muted);font-size:1.35rem;line-height:1;flex:none}
+.menu .danger-text{color:#ff8f88}
+.owner-entry{
+  margin-top:26px;width:100%;background:none;border:1px dashed rgba(184,241,53,.35);
+  border-radius:16px;padding:13px;color:var(--muted);font-weight:700;font-size:.92rem;
+}
+.owner-entry b{color:var(--lime)}
+
+/* subpages */
+.saved{color:var(--lime);font-weight:700;min-height:1.5em;margin:12px 0 0}
+.health-list{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:11px}
+.health-list li{
+  display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--panel);
+  border-radius:18px;padding:15px 16px;line-height:1.4;
+}
+.health-list .st{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;background:rgba(184,241,53,.14);color:var(--lime)}
+.health-list .st svg{width:16px;height:16px}
+.health-list .grow{flex:1}
+.health-list span{color:var(--muted);display:block;font-size:.92rem}
+.toggle-row{
+  display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:20px;
+  padding:16px 18px;background:var(--panel);margin-top:14px;
+}
+.toggle-row .grow{flex:1;min-width:0}
+.toggle-row strong{display:block}
+.toggle-row span{color:var(--muted);font-size:.92rem;line-height:1.4;display:block}
+.time-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.time-row label{font-weight:800;display:block}
+.time-row input{
+  width:100%;margin-top:7px;border:2px solid var(--line);border-radius:15px;background:var(--panel);
+  padding:13px 14px;font-size:1.05rem;font-weight:700;color-scheme:dark;
+}
+.addr-card{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:15px 17px;margin-top:12px;line-height:1.5}
+.addr-card strong{display:block}
+.addr-card span{color:var(--muted)}
+.faq{border:1px solid var(--line);background:var(--panel);border-radius:18px;margin-top:12px;overflow:hidden}
+.faq button{width:100%;background:none;border:0;text-align:left;padding:16px 18px;font-weight:800;display:flex;gap:12px;align-items:center}
+.faq button .chev{margin-left:auto;color:var(--muted);transition:transform .2s}
+.faq .body{display:none;padding:0 18px 17px;color:var(--muted);line-height:1.6}
+.faq.open .body{display:block}
+.faq.open button .chev{transform:rotate(90deg)}
+.invite-code{
+  margin-top:22px;border:2px dashed rgba(184,241,53,.45);border-radius:20px;padding:22px;
+  text-align:center;background:rgba(184,241,53,.07);
+}
+.invite-code b{font-size:1.7rem;letter-spacing:.14em;color:var(--lime);font-family:"Sora",sans-serif}
+.invite-code span{display:block;color:var(--muted);margin-top:4px}
+.legal{line-height:1.65;color:#cfe0d2;margin-top:18px}
+.legal p{margin:0 0 14px}
+
+/* owner */
+.owner-badge{
+  display:inline-flex;align-items:center;gap:7px;background:var(--lime);color:#10240a;
+  font-weight:800;font-size:.82rem;border-radius:999px;padding:5px 13px;
+}
+.owner-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:22px}
+.owner-stat{border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:16px 8px;text-align:center}
+.owner-stat b{font-size:1.55rem;display:block;line-height:1.1;font-variant-numeric:tabular-nums}
+.owner-stat span{color:var(--muted);font-size:.82rem;line-height:1.3;display:block;margin-top:3px}
+.owner-row{
+  display:flex;align-items:center;gap:13px;border:1px solid var(--line);background:var(--panel);
+  border-radius:18px;padding:15px 17px;margin-top:11px;line-height:1.4;
+}
+.owner-row .grow{flex:1;min-width:0}
+.owner-row span{color:var(--muted);font-size:.92rem;display:block}
+
+/* call screen */
+#screen-call{
+  align-items:center;text-align:center;
+  background:
+    radial-gradient(460px 340px at 50% 16%,rgba(184,241,53,.2),transparent 62%),
+    linear-gradient(170deg,#0a2e1a,#04100b 75%);
+}
+.call-label{margin-top:26px;color:#cfe8b8;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.85rem}
+.call-circle{
+  width:172px;height:172px;border-radius:50%;margin-top:30px;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#2f9e63,#0c4a2c 70%);color:#fff;
+  font-size:3.6rem;font-weight:800;position:relative;
+  box-shadow:0 0 0 14px rgba(47,191,120,.14),0 0 0 34px rgba(47,191,120,.07),0 30px 60px rgba(0,0,0,.5);
+}
+body.ringing .call-circle{animation:ringpulse 1.15s ease-in-out infinite}
+@keyframes ringpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@media (prefers-reduced-motion:reduce){body.ringing .call-circle{animation:none}}
+.call-name{font-family:"Sora",sans-serif;font-size:1.65rem;font-weight:800;margin:28px 0 0}
+.call-number{color:var(--muted);margin:3px 0 0;font-variant-numeric:tabular-nums}
+.call-timer{font-size:1.3rem;font-weight:800;color:var(--lime);margin-top:12px;font-variant-numeric:tabular-nums;min-height:1.5em}
+.call-transcript{width:100%;text-align:left;margin-top:16px;display:flex;flex-direction:column;gap:9px}
+.call-controls{display:flex;justify-content:center;gap:26px;margin-top:auto;padding-top:30px}
+.call-ctl{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;color:var(--ink);font-weight:700;font-size:.92rem}
+.call-ctl .circle{
+  width:68px;height:68px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;
+  transition:background .2s,transform .15s;
+}
+.call-ctl:active .circle{transform:scale(.93)}
+.call-ctl .circle svg{width:28px;height:28px}
+.call-ctl[aria-pressed="true"] .circle{background:var(--lime);color:#10240a;border-color:var(--lime)}
+.call-ctl.end .circle{background:linear-gradient(160deg,#ff7a72,#d92c22);border-color:transparent;box-shadow:0 16px 36px rgba(217,44,34,.4)}
+.call-ctl:disabled{opacity:.4;cursor:default}
+
+/* bottom nav: Chats + You only */
+.bottom-nav{
+  flex:none;display:none;grid-template-columns:1fr 1fr;gap:6px;
+  padding:8px 18px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:rgba(7,26,18,.92);border-top:1px solid var(--line);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+}
+.bottom-nav.show{display:grid}
+.bottom-nav button{
+  border:0;background:none;border-radius:18px;min-height:60px;color:var(--muted);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-weight:800;font-size:.88rem;transition:background .2s,color .2s;
+}
+.bottom-nav button svg{width:24px;height:24px}
+.bottom-nav button[aria-current="page"]{background:rgba(184,241,53,.14);color:var(--lime)}
+
+/* sheet / modal */
+.sheet-backdrop{
+  position:absolute;inset:0;z-index:50;background:rgba(2,8,5,.66);
+  display:none;align-items:flex-end;backdrop-filter:blur(3px);
+}
+.sheet-backdrop.show{display:flex}
+.sheet{
+  width:100%;background:#0e2a1c;border-top:1px solid var(--line);border-radius:30px 30px 0 0;
+  padding:14px 24px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  animation:sheetUp .32s cubic-bezier(.22,.9,.3,1);
+}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet .grab{width:46px;height:5px;border-radius:99px;background:rgba(255,255,255,.22);margin:0 auto 18px}
+.sheet h2{font-size:1.3rem}
+.sheet p{color:var(--muted);line-height:1.55;margin:6px 0 0}
+.sheet .btn{margin-top:14px}
 @media (max-width:380px){
-  .gate-inner{padding-left:16px;padding-right:16px}
-  .login-sheet{padding:22px 17px 18px}
+  .screen{padding-left:17px;padding-right:17px}
+  h1{font-size:1.5rem}
   .otp-boxes{gap:6px}
-  .otp-boxes input{min-height:54px;font-size:1.3rem;border-radius:13px}
-  .splash-word{font-size:3.7rem}
-}
-@media (prefers-reduced-motion: reduce){
-  .splash-rings::before,.splash-rings::after,.splash-bar i,.otp-boxes.shake{animation:none!important}
-  .gate{transition:none}
+  .otp-boxes input{min-height:56px;font-size:1.3rem;border-radius:13px}
+  .call-circle{width:148px;height:148px;font-size:3.1rem}
+  .call-controls{gap:18px}
 }
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="statusbar" aria-hidden="true">
-    <span id="osTime">--:--</span>
-    <span class="os-brand">Eva OS</span>
-    <span class="os-icons">
-      <svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="14" width="3" height="6" rx="1"/><rect x="7" y="11" width="3" height="9" rx="1"/><rect x="12" y="8" width="3" height="12" rx="1"/><rect x="17" y="5" width="3" height="15" rx="1" opacity=".35"/></svg>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 10a12 12 0 0 1 16 0"/><path d="M7.5 13.5a7 7 0 0 1 9 0"/><circle cx="12" cy="17.5" r="1.4" fill="currentColor" stroke="none"/></svg>
-      <svg class="batt" viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="22" height="10" rx="3"/><rect x="4.5" y="9.5" width="14" height="5" rx="1.5" fill="currentColor" stroke="none"/><path d="M27 10v4" stroke-linecap="round"/></svg>
-    </span>
-  </div>
-  <header class="topbar">
-    <div class="avatar" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M18 14v36"/><path d="M18 14h24"/><path d="M18 32h17"/><path d="M18 50h24"/><circle cx="50" cy="32" r="4.5" fill="#7ef0c9" stroke="none"/></svg></div>
-    <div class="who"><strong>Eva AI</strong><span id="topSub">Alam • नवादा, बिहार</span></div>
-    <div class="lang-seg" role="group" aria-label="भाषा / Language">
-      <button type="button" id="langHi" aria-pressed="true">हिंदी</button>
-      <button type="button" id="langEn" aria-pressed="false">EN</button>
+<main id="main">
+
+  <!-- 1 · LANGUAGE -->
+  <section class="screen active" id="screen-language" aria-label="Choose language">
+    <div class="brand-row">
+      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M18 14v36"/><path d="M18 14h24"/><path d="M18 32h17"/><path d="M18 50h24"/><circle cx="50" cy="32" r="4.5" fill="#b8f135" stroke="none"/></svg></span>
+      <div>
+        <span class="wordmark">eva<span class="dot">.</span><span class="ai">ai</span></span>
+        <small id="langBrandSub">Your AI call assistant</small>
+      </div>
     </div>
-  </header>
-
-  <main>
-    <!-- HOME -->
-    <section class="screen active" id="screen-home" aria-label="Home">
-      <div class="hero">
-        <div class="hero-top">
-          <div>
-            <h1 id="heroGreet">नमस्ते, Alam</h1>
-            <p class="hero-sub" id="heroSub">नवादा, बिहार — Eva आपकी calls संभालने के लिए तैयार है।</p>
-          </div>
-          <div class="hero-clock">
-            <b id="heroClock">--:--</b>
-            <span id="heroDate"></span>
-          </div>
-        </div>
-        <span class="hero-chip"><i aria-hidden="true"></i><span id="heroChipText">Alam • नवादा, बिहार</span></span>
-      </div>
-      <div class="status-card" id="statusCard">
-        <div class="status-row">
-          <span class="status-dot" aria-hidden="true"></span>
-          <div class="grow">
-            <strong id="statusTitle">Eva चालू है</strong>
-            <span id="statusSub">Call आएगी तो Eva उठाकर बात करेगी</span>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="evaToggle" checked aria-label="Eva on/off">
-            <i aria-hidden="true"></i>
-          </label>
-        </div>
-        <div class="stats">
-          <div class="stat"><b id="statCalls">3</b><span id="statCallsLabel">Demo calls संभाली</span></div>
-          <div class="stat"><b id="statSummary">3</b><span id="statSummaryLabel">Summary तैयार</span></div>
-          <div class="stat"><b id="statSpam">1</b><span id="statSpamLabel">Spam रोका</span></div>
-        </div>
-      </div>
-
-
-      <div class="apps">
-        <h2 id="appsTitle">जल्दी खोलिए</h2>
-        <div class="apps-grid">
-          <button type="button" class="app-tile" data-go="talk">
-            <span class="tile-icon tile-talk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg></span>
-            <span id="qaTalk">बात करें</span>
-          </button>
-          <button type="button" class="app-tile" data-go="calls">
-            <span class="tile-icon tile-calls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span>
-            <span id="qaCalls">Calls</span>
-          </button>
-          <button type="button" class="app-tile" data-go="settings">
-            <span class="tile-icon tile-settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></span>
-            <span id="qaSettings">Settings</span>
-          </button>
-          <button type="button" class="app-tile" data-go="guide">
-            <span class="tile-icon tile-guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>
-            <span id="qaGuide">कैसे बना</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="section">
-        <h2 id="tryTitle">Demo call करके देखिए</h2>
-        <p class="sub" id="trySub" style="margin-bottom:12px">कोई एक call चुनिए — Eva उसे उठाकर बात करेगी, आप live देखेंगे।</p>
-        <div id="scenarioList"></div>
-      </div>
-
-      <div class="section">
-        <h2 id="recentTitle">हाल की call summary</h2>
-        <div id="recentList"></div>
-        <button class="btn ghost" type="button" id="seeAllBtn">सारी summary देखिए</button>
-      </div>
-
-      <p class="note" id="demoNote"><strong>Demo है:</strong> यह Eva AI का पहला prototype है। असली phone call उठाने के लिए telephony service (call forwarding / virtual number) लगेगी — वह अगला step है, नीचे “कैसे बना” में पूरा process दिया है।</p>
-    </section>
-
-    <!-- CALL -->
-    <section class="screen" id="screen-call" aria-label="Call">
-      <div class="call-screen">
-        <div class="ring-ava" id="callAva" aria-hidden="true">?</div>
-        <p class="caller" id="callName">—</p>
-        <p class="number" id="callNumber">—</p>
-        <span class="call-state" id="callState" role="status">Call आ रही है…</span>
-        <div class="transcript" id="transcript" aria-live="polite"></div>
-        <div class="call-actions" id="callActions"></div>
-      </div>
-    </section>
-
-    <!-- SUMMARIES -->
-    <section class="screen" id="screen-calls" aria-label="Call summaries">
-      <h1 id="callsTitle">Call summary</h1>
-      <p class="sub" id="callsSub">Eva ने जिन calls पर बात की, उनका सार यहाँ मिलेगा।</p>
-      <div class="section" id="summaryList"></div>
-    </section>
-
-    <!-- TALK -->
-    <section class="screen" id="screen-talk" aria-label="Talk to Eva">
-      <h1 id="talkTitle">Eva से बात कीजिए</h1>
-      <p class="sub" id="talkSub">माइक दबाकर बोलिए, या लिखकर पूछिए। Eva आवाज़ में जवाब देगी।</p>
-      <div style="margin-top:16px">
-        <button class="btn primary" type="button" id="micBtn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>
-          <span id="micLabel">बोलने के लिए दबाएँ</span>
-        </button>
-        <div class="btn-row">
-          <button class="btn ghost" type="button" id="kbdBtn"><span id="kbdLabel">कीबोर्ड के माइक से</span></button>
-          <button class="btn ghost" type="button" id="soundBtn" aria-pressed="true"><span id="soundLabel">आवाज़ चालू</span></button>
-        </div>
-        <p class="live-line" id="liveText" aria-live="polite"></p>
-        <p class="notice" id="notice" role="alert"></p>
-      </div>
-      <div class="chat" id="chat"></div>
-      <div class="chips" id="chips"></div>
-      <form class="composer" id="composer">
-        <input id="textInput" type="text" autocomplete="off" enterkeyhint="send" placeholder="या यहाँ लिखकर पूछिए…" aria-label="लिखकर पूछिए">
-        <button type="submit" id="sendBtn">भेजें</button>
-      </form>
-    </section>
-
-    <!-- SETTINGS -->
-    <section class="screen" id="screen-settings" aria-label="Settings">
-      <h1 id="setTitle">Settings</h1>
-      <p class="sub" id="setSub">Eva कब और कैसे call संभाले, यह यहाँ तय कीजिए।</p>
-
-      <div class="section">
-        <h2 id="whichTitle">कौन-सी calls Eva संभाले?</h2>
-        <div class="opt-list" id="whichList"></div>
-      </div>
-
-      <div class="section">
-        <label class="field" for="greetingInput" id="greetingLabel">Eva call उठाकर क्या बोले?</label>
-        <textarea id="greetingInput"></textarea>
-        <p class="sub" id="greetingHint" style="font-size:.9rem">Demo call में Eva सबसे पहले यही बोलेगी। बदलकर demo फिर चलाकर देखिए।</p>
-      </div>
-
-      <div class="section">
-        <div class="row-toggle">
-          <div class="grow">
-            <strong id="voiceTitle">Eva की आवाज़</strong>
-            <span id="voiceSub">Demo call और जवाब आवाज़ में सुनाई दें</span>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="voiceToggle" checked aria-label="Voice on/off">
-            <i aria-hidden="true"></i>
-          </label>
-        </div>
-        <p class="saved" id="savedMsg" aria-live="polite"></p>
-        <button class="btn primary" type="button" id="saveBtn" style="margin-top:6px">Save कीजिए</button>
-      </div>
-
-      <div class="section">
-        <h2 id="secTitle">Login और सुरक्षा</h2>
-        <div class="sec-card">
-          <div class="who-row">
-            <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M18 14v36"/><path d="M18 14h24"/><path d="M18 32h17"/><path d="M18 50h24"/><circle cx="50" cy="32" r="4.5" fill="#7ef0c9" stroke="none"/></svg></span>
-            <div>
-              <strong id="secWho">Alam</strong>
-              <span id="secNumber">+91 ••••• •••••</span>
-            </div>
-          </div>
-          <ul class="security-list" id="secList"></ul>
-          <button class="btn ghost" type="button" id="logoutBtn" style="margin-top:18px">Logout कीजिए</button>
-        </div>
-      </div>
-
-      <p class="note" id="setNote"><strong>ध्यान दीजिए:</strong> यह demo version है, इसलिए settings अभी इसी page में रहेंगी। असली app में ये आपके account में save होंगी और असली calls पर लागू होंगी।</p>
-    </section>
-
-    <!-- GUIDE -->
-    <section class="screen" id="screen-guide" aria-label="How it is made">
-      <h1 id="guideTitle">Eva AI कैसे बना है — A से Z</h1>
-      <p class="sub" id="guideSub">Equal AI जैसा app बनाने का पूरा process, आसान भाषा में।</p>
-      <div class="section" id="guideSteps"></div>
-      <p class="note" id="guideNote"><strong>सच बात:</strong> ऊपर वाला demo आज ही चल रहा है। असली call उठाने वाला हिस्सा (step 3–4) telephony service से जुड़ेगा — उसके बिना कोई भी app, Equal AI भी, असली call नहीं उठा सकता।</p>
-    </section>
-  </main>
-
-  <nav class="bottom-nav" aria-label="Eva AI">
-    <button type="button" data-screen="home" aria-current="page">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
-      <span data-nav="home">Home</span>
-    </button>
-    <button type="button" data-screen="calls">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
-      <span data-nav="calls">Calls</span>
-    </button>
-    <button type="button" data-screen="talk">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>
-      <span data-nav="talk">बात करें</span>
-    </button>
-    <button type="button" data-screen="settings">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>
-      <span data-nav="settings">Settings</span>
-    </button>
-    <button type="button" data-screen="guide">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
-      <span data-nav="guide">कैसे बना</span>
-    </button>
-  </nav>
-
-  <!-- ===== SPLASH + LOGIN GATE (number + OTP only) ===== -->
-  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Eva AI login">
-    <div class="gate-inner">
-      <div class="gate-top">
-        <span class="gate-secure-chip">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
-          <span id="gateChip">सुरक्षित login</span>
-        </span>
-        <div class="lang-seg" role="group" aria-label="भाषा / Language">
-          <button type="button" id="gateLangHi" aria-pressed="true">हिंदी</button>
-          <button type="button" id="gateLangEn" aria-pressed="false">EN</button>
-        </div>
-      </div>
-
-      <!-- splash / open screen -->
-      <section class="gate-step active" id="gate-splash" aria-label="Eva AI">
-        <div class="splash-rings">
-          <span class="logo-mark splash-logo" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M18 14v36"/><path d="M18 14h24"/><path d="M18 32h17"/><path d="M18 50h24"/><circle cx="50" cy="32" r="4.5" fill="#7ef0c9" stroke="none"/></svg></span>
-        </div>
-        <div class="wordmark splash-word">eva<span class="dot">.</span><span class="ai">ai</span></div>
-        <p class="splash-tag" id="splashTag">आपकी call assistant — call उठाए, बात करे, summary दे।</p>
-        <div class="splash-bar" aria-hidden="true"><i></i></div>
-        <button type="button" class="splash-skip" id="splashSkip">आगे बढ़िए →</button>
-      </section>
-
-      <!-- login: mobile number only -->
-      <section class="gate-step" id="gate-login" aria-label="Login">
-        <div class="gate-brand">
-          <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M18 14v36"/><path d="M18 14h24"/><path d="M18 32h17"/><path d="M18 50h24"/><circle cx="50" cy="32" r="4.5" fill="#7ef0c9" stroke="none"/></svg></span>
-          <div>
-            <span class="wordmark">eva<span class="dot">.</span><span class="ai">ai</span></span>
-            <small id="gateBrandSub">Alam • नवादा, बिहार</small>
-          </div>
-        </div>
-        <div class="gate-wave" aria-hidden="true">
-          <i style="height:30%"></i><i style="height:55%"></i><i style="height:85%"></i><i style="height:45%"></i><i style="height:100%"></i><i style="height:65%"></i><i style="height:38%"></i><i style="height:78%"></i><i style="height:50%"></i><i style="height:92%"></i><i style="height:42%"></i><i style="height:70%"></i><i style="height:34%"></i><i style="height:58%"></i><i style="height:88%"></i><i style="height:46%"></i><i style="height:66%"></i><i style="height:30%"></i>
-        </div>
-        <form class="login-sheet" id="loginForm" novalidate>
-          <h2 id="loginTitle">नमस्ते, Alam</h2>
-          <p class="sheet-sub" id="loginSub">सिर्फ़ mobile number डालिए — OTP आएगा, password की झंझट ही नहीं।</p>
-          <label class="field" for="phoneInput" id="phoneLabel" style="margin-top:20px">Mobile number</label>
-          <div class="phone-field">
-            <span class="cc">+91</span>
-            <input id="phoneInput" type="tel" inputmode="numeric" autocomplete="tel-national" enterkeyhint="go" placeholder="98765 43210" aria-describedby="phoneError">
-          </div>
-          <p class="field-error" id="phoneError" role="alert"></p>
-          <button class="btn primary" type="submit" id="sendOtpBtn">
-            <span id="sendOtpLabel">OTP भेजिए</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </button>
-          <ul class="security-list" id="loginSecurity"></ul>
-          <p class="demo-otp-note" id="loginDemoNote"></p>
-        </form>
-        <p class="gate-foot" id="gateFoot">Login करते ही आप Eva की शर्तों से सहमत होते हैं। आपका number सिर्फ़ login के लिए है।</p>
-      </section>
-
-      <!-- OTP verify -->
-      <section class="gate-step" id="gate-otp" aria-label="OTP">
-        <div class="gate-brand">
-          <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M18 14v36"/><path d="M18 14h24"/><path d="M18 32h17"/><path d="M18 50h24"/><circle cx="50" cy="32" r="4.5" fill="#7ef0c9" stroke="none"/></svg></span>
-          <div>
-            <span class="wordmark">eva<span class="dot">.</span><span class="ai">ai</span></span>
-            <small id="otpBrandSub">OTP से पुष्टि कीजिए</small>
-          </div>
-        </div>
-        <form class="login-sheet" id="otpForm" novalidate>
-          <div id="otpMain">
-            <h2 id="otpTitle">OTP डालिए</h2>
-            <p class="otp-sent" id="otpSent"></p>
-            <div class="otp-boxes" id="otpBoxes">
-              <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="OTP digit 1">
-              <input type="text" inputmode="numeric" maxlength="1" aria-label="OTP digit 2">
-              <input type="text" inputmode="numeric" maxlength="1" aria-label="OTP digit 3">
-              <input type="text" inputmode="numeric" maxlength="1" aria-label="OTP digit 4">
-              <input type="text" inputmode="numeric" maxlength="1" aria-label="OTP digit 5">
-              <input type="text" inputmode="numeric" maxlength="1" aria-label="OTP digit 6">
-            </div>
-            <p class="field-error" id="otpError" role="alert"></p>
-            <div class="otp-meta">
-              <span id="otpExpiry"></span>
-              <span id="otpAttempts"></span>
-            </div>
-            <button class="btn primary" type="submit" id="verifyBtn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
-              <span id="verifyLabel">पुष्टि करके अंदर जाइए</span>
-            </button>
-            <div class="otp-actions">
-              <button type="button" class="link-btn" id="changeNumberBtn">Number बदलिए</button>
-              <button type="button" class="link-btn" id="resendBtn" disabled>OTP फिर भेजिए</button>
-            </div>
-            <p class="demo-otp-note" id="otpDemoNote"></p>
-          </div>
-          <div id="otpSuccess" hidden style="text-align:center;padding:14px 0 6px">
-            <div class="success-mark" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-            </div>
-            <h2 id="successTitle" style="margin-top:14px">Login हो गया!</h2>
-            <p class="sheet-sub" id="successSub">Eva आपका स्वागत करती है, Alam।</p>
-          </div>
-        </form>
-        <p class="gate-foot" id="otpFoot">OTP किसी को न बताएँ — Eva या कोई bank कभी call करके OTP नहीं माँगेगा।</p>
-      </section>
+    <h1 id="langTitle">Choose your language</h1>
+    <p class="sub" id="langSub">Eva will talk to you in this language. You can change it later.</p>
+    <div class="choice-list" role="radiogroup" aria-label="Language" id="langChoices">
+      <button type="button" class="choice" role="radio" aria-checked="true" data-lang="en">
+        <span class="grow"><strong>English</strong><span>Continue in English</span></span>
+        <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+      </button>
+      <button type="button" class="choice" role="radio" aria-checked="false" data-lang="hi">
+        <span class="grow"><strong>हिंदी</strong><span>हिंदी में आगे बढ़िए</span></span>
+        <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+      </button>
     </div>
+    <div class="spacer"></div>
+    <button class="btn primary" type="button" id="langContinue">Continue</button>
+  </section>
+
+  <!-- 2 · PHONE NUMBER -->
+  <section class="screen" id="screen-phone" aria-label="Phone number">
+    <div class="top-row">
+      <button type="button" class="back-btn" data-back="language" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <div class="progress" aria-hidden="true"><i style="width:20%"></i></div>
+    </div>
+    <h1 id="phoneTitle">What number do you get calls on?</h1>
+    <p class="sub" id="phoneSub">Eva will answer calls that come on this number. We will send an OTP to confirm it is yours.</p>
+    <form id="phoneForm" novalidate>
+      <label class="field-label" for="phoneInput" id="phoneLabel">Mobile number</label>
+      <div class="phone-field">
+        <span class="cc">+91</span>
+        <input id="phoneInput" type="tel" inputmode="numeric" autocomplete="tel-national" enterkeyhint="go" placeholder="98765 43210">
+      </div>
+      <p class="error" id="phoneError" role="alert"></p>
+      <p class="demo-note" id="phoneDemo"></p>
+      <button class="btn primary" type="submit" id="sendOtpBtn" style="margin-top:22px">Send OTP</button>
+    </form>
+  </section>
+
+  <!-- 3 · OTP -->
+  <section class="screen" id="screen-otp" aria-label="OTP">
+    <div class="top-row">
+      <button type="button" class="back-btn" data-back="phone" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <div class="progress" aria-hidden="true"><i style="width:40%"></i></div>
+    </div>
+    <h1 id="otpTitle">Enter the OTP</h1>
+    <p class="sub" id="otpSent"></p>
+    <form id="otpForm" novalidate>
+      <div class="otp-boxes" id="otpBoxes">
+        <input type="text" inputmode="numeric" autocomplete="one-time-code" aria-label="OTP digit 1">
+        <input type="text" inputmode="numeric" aria-label="OTP digit 2">
+        <input type="text" inputmode="numeric" aria-label="OTP digit 3">
+        <input type="text" inputmode="numeric" aria-label="OTP digit 4">
+        <input type="text" inputmode="numeric" aria-label="OTP digit 5">
+        <input type="text" inputmode="numeric" aria-label="OTP digit 6">
+      </div>
+      <p class="error" id="otpError" role="alert"></p>
+      <div class="otp-meta"><span id="otpExpiry"></span><span id="otpAttempts"></span></div>
+      <p class="demo-note" id="otpDemo"></p>
+      <button class="btn primary" type="submit" id="verifyBtn" style="margin-top:22px">Verify</button>
+      <div class="otp-actions">
+        <button type="button" class="link-btn" id="changeNumberBtn">Change number</button>
+        <button type="button" class="link-btn" id="resendBtn" disabled>Resend OTP</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- 4 · YOUR NAME -->
+  <section class="screen" id="screen-name" aria-label="Your name">
+    <div class="top-row">
+      <button type="button" class="back-btn" data-back="otp" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <div class="progress" aria-hidden="true"><i style="width:60%"></i></div>
+    </div>
+    <h1 id="nameTitle">Your name</h1>
+    <p class="sub" id="nameSub">Eva will use this name when she answers your calls.</p>
+    <form id="nameForm" novalidate>
+      <label class="field-label" for="nameInput" id="nameLabel">Full name</label>
+      <div class="text-field">
+        <input id="nameInput" type="text" autocomplete="name" enterkeyhint="go" placeholder="Alam">
+      </div>
+      <p class="error" id="nameError" role="alert"></p>
+      <button class="btn primary" type="submit" id="nameContinue" style="margin-top:26px">Continue</button>
+    </form>
+  </section>
+
+  <!-- 5 · AVATAR -->
+  <section class="screen" id="screen-avatar" aria-label="Choose avatar">
+    <div class="top-row">
+      <button type="button" class="back-btn" data-back="name" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <div class="progress" aria-hidden="true"><i style="width:80%"></i></div>
+    </div>
+    <h1 id="avatarTitle">Choose your avatar</h1>
+    <p class="sub" id="avatarSub">This is how you will appear in Eva.</p>
+    <div class="avatar-preview">
+      <div class="big av-a" id="avatarPreview">A</div>
+      <span id="avatarPreviewName">Alam</span>
+    </div>
+    <div class="avatar-grid" role="radiogroup" aria-label="Avatar" id="avatarGrid"></div>
+    <div class="spacer"></div>
+    <button class="btn primary" type="button" id="avatarContinue" style="margin-top:26px">Continue</button>
+  </section>
+
+  <!-- 6 · ALLOW CALLS PERMISSION -->
+  <section class="screen" id="screen-permission" aria-label="Allow calls">
+    <div class="top-row">
+      <button type="button" class="back-btn" data-back="avatar" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <div class="progress" aria-hidden="true"><i style="width:100%"></i></div>
+    </div>
+    <div class="perm-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+    </div>
+    <h1 class="center" id="permTitle">Allow calls</h1>
+    <p class="sub center" id="permSub">Eva needs permission to answer calls on your behalf.</p>
+    <ul class="perm-points" id="permPoints"></ul>
+    <p class="demo-note" id="permDemo"></p>
+    <div class="spacer"></div>
+    <button class="btn primary" type="button" id="allowBtn" style="margin-top:24px">Allow</button>
+    <button class="btn ghost" type="button" id="notNowBtn" style="margin-top:11px">Not now</button>
+  </section>
+
+  <!-- 7 · WELCOME -->
+  <section class="screen" id="screen-welcome" aria-label="Welcome">
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+    <div class="welcome-ava av-a" id="welcomeAva">A</div>
+    <h1 id="welcomeTitle">Welcome, Alam!</h1>
+    <p class="sub" id="welcomeSub">Eva is ready. She will answer your calls, talk politely, and send you the summary here.</p>
+    <button class="btn primary" type="button" id="getStartedBtn">Get started</button>
+  </section>
+
+  <!-- MAIN · CHATS -->
+  <section class="screen" id="screen-chats" aria-label="Chats">
+    <div class="main-head">
+      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M18 14v36"/><path d="M18 14h24"/><path d="M18 32h17"/><path d="M18 50h24"/><circle cx="50" cy="32" r="4.5" fill="#b8f135" stroke="none"/></svg></span>
+      <div class="grow">
+        <strong>Eva AI Assistant</strong>
+        <span id="chatsSub">Calls Eva handled for you</span>
+      </div>
+      <span class="on-pill" id="chatsPill"><i aria-hidden="true"></i><span id="chatsPillText">On</span></span>
+    </div>
+    <button class="btn primary demo-call-btn" type="button" id="demoCallBtn">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+      <span id="demoCallLabel">Try a demo incoming call</span>
+    </button>
+    <p class="error" id="chatsError" role="alert"></p>
+    <div class="chat-list" id="chatList"></div>
+  </section>
+
+  <!-- CHAT DETAIL -->
+  <section class="screen" id="screen-chat-detail" aria-label="Call chat">
+    <div class="top-row">
+      <button type="button" class="back-btn" data-back="chats" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <div class="grow" style="flex:1;min-width:0">
+        <strong id="detailName" style="font-size:1.15rem;display:block;line-height:1.2">—</strong>
+        <span id="detailMeta" style="color:var(--muted);font-size:.9rem">—</span>
+      </div>
+    </div>
+    <div class="summary-card">
+      <strong id="detailSummaryTitle">Summary</strong>
+      <span id="detailSummary"></span>
+      <div class="action" id="detailAction"></div>
+    </div>
+    <div class="bubbles" id="detailBubbles"></div>
+  </section>
+
+  <!-- MAIN · YOU -->
+  <section class="screen" id="screen-you" aria-label="You">
+    <div class="profile">
+      <div class="ava av-a" id="youAva">A</div>
+      <div class="grow">
+        <strong id="youName">Alam</strong>
+        <span id="youNumber">+91 ••••• •••••</span>
+      </div>
+    </div>
+    <div class="assistant-card">
+      <div class="grow">
+        <strong id="assistantTitle">AI Assistant is On</strong>
+        <span id="assistantSub">Eva is answering your calls</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="assistantToggle" checked aria-label="AI Assistant on/off">
+        <i aria-hidden="true"></i>
+      </label>
+    </div>
+    <nav class="menu" id="youMenu" aria-label="Settings"></nav>
+    <button type="button" class="owner-entry" id="ownerEntry"><b>Owner mode</b> · <span id="ownerEntryText">Alam only</span></button>
+  </section>
+
+  <!-- SUBPAGE (shared shell, content swapped) -->
+  <section class="screen" id="screen-sub" aria-label="Settings detail">
+    <div class="top-row">
+      <button type="button" class="back-btn" id="subBack" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    </div>
+    <h1 id="subTitle">—</h1>
+    <p class="sub" id="subSub"></p>
+    <div id="subBody"></div>
+  </section>
+
+  <!-- OWNER -->
+  <section class="screen" id="screen-owner" aria-label="Owner mode">
+    <div class="top-row">
+      <button type="button" class="back-btn" data-back="you" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <span class="owner-badge" id="ownerBadge">OWNER · ALAM ONLY</span>
+    </div>
+    <h1 id="ownerTitle">Owner panel</h1>
+    <p class="sub" id="ownerSub">This is your separate owner view. Users only see the clean Chats + You app.</p>
+    <div class="owner-stats">
+      <div class="owner-stat"><b id="ownCalls">0</b><span id="ownCallsLabel">Calls handled</span></div>
+      <div class="owner-stat"><b id="ownSpam">0</b><span id="ownSpamLabel">Spam blocked</span></div>
+      <div class="owner-stat"><b id="ownUsers">1</b><span id="ownUsersLabel">Users (demo)</span></div>
+    </div>
+    <div id="ownerRows"></div>
+    <p class="demo-note" id="ownerDemo"></p>
+    <div class="spacer"></div>
+    <button class="btn ghost" type="button" id="ownerBackBtn" style="margin-top:24px">Back to user view</button>
+  </section>
+
+  <!-- CALL SCREEN -->
+  <section class="screen" id="screen-call" aria-label="Call">
+    <p class="call-label" id="callLabel">Eva AI Assistant</p>
+    <div class="call-circle" id="callCircle" aria-hidden="true">?</div>
+    <p class="call-name" id="callName">—</p>
+    <p class="call-number" id="callNumber">—</p>
+    <p class="call-timer" id="callTimer" role="status">Incoming call…</p>
+    <div class="call-transcript" id="callTranscript" aria-live="polite"></div>
+    <div class="call-controls">
+      <button type="button" class="call-ctl" id="speakerBtn" aria-pressed="false">
+        <span class="circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg></span>
+        <span id="speakerLabel">Speaker</span>
+      </button>
+      <button type="button" class="call-ctl" id="muteBtn" aria-pressed="false">
+        <span class="circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg></span>
+        <span id="muteLabel">Mute</span>
+      </button>
+      <button type="button" class="call-ctl end" id="endBtn">
+        <span class="circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z" transform="rotate(135 12 12)"/></svg></span>
+        <span id="endLabel">End</span>
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<nav class="bottom-nav" id="bottomNav" aria-label="Eva AI">
+  <button type="button" data-tab="chats" aria-current="page">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg>
+    <span id="navChats">Chats</span>
+  </button>
+  <button type="button" data-tab="you">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+    <span id="navYou">You</span>
+  </button>
+</nav>
+
+<!-- permission / confirm sheet -->
+<div class="sheet-backdrop" id="sheetBackdrop" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet">
+    <div class="grab" aria-hidden="true"></div>
+    <h2 id="sheetTitle">—</h2>
+    <p id="sheetBody"></p>
+    <button class="btn primary" type="button" id="sheetPrimary">Allow</button>
+    <button class="btn ghost" type="button" id="sheetSecondary">Cancel</button>
   </div>
+</div>
 </div>
 
 <script>
 (function(){
 "use strict";
 var $=function(id){return document.getElementById(id);};
-var lang="hi", evaOn=true, soundOn=true, which="unknown";
-var greeting={
-  hi:"नमस्ते, मैं Eva हूँ, Alam जी की assistant। वह अभी busy हैं। आप अपना काम बता दीजिए, मैं उन्हें बता दूँगी।",
-  en:"Hello, I'm Eva, Alam's assistant. He is busy right now. Please tell me your work and I will pass it on to him."
-};
 
+/* ---------- state (in-memory demo only) ---------- */
+var state={
+  lang:"en", phone:"", name:"Alam", avatar:"av-a", permission:false,
+  assistantOn:true, silent:false, silentFrom:"22:00", silentTo:"07:00",
+  voice:"female-warm", primaryLang:"hi", whatsapp:true,
+  instructions:"", addresses:[], loggedIn:false
+};
+var AVATARS=["av-a","av-b","av-c","av-d","av-e","av-f","av-g","av-h"];
+
+/* ---------- text ---------- */
 var T={
-hi:{
-  topSub:"Alam • नवादा, बिहार", nav:{home:"Home",calls:"Calls",talk:"बात करें",settings:"Settings",guide:"कैसे बना"},
-  onTitle:"Eva चालू है", onSub:"Call आएगी तो Eva उठाकर बात करेगी",
-  offTitle:"Eva बंद है", offSub:"Calls सीधे आपके पास आएँगी",
-  statCalls:"Demo calls संभाली", statSummary:"Summary तैयार", statSpam:"Spam रोका",
-  tryTitle:"Demo call करके देखिए", trySub:"कोई एक call चुनिए — Eva उसे उठाकर बात करेगी, आप live देखेंगे।",
-  recentTitle:"हाल की call summary", seeAll:"सारी summary देखिए",
-  demoNote:"<strong>Demo है:</strong> यह Eva AI का पहला prototype है। असली phone call उठाने के लिए telephony service (call forwarding / virtual number) लगेगी — वह अगला step है, नीचे “कैसे बना” में पूरा process दिया है।",
-  ringing:"Call आ रही है…", evaAnswer:"Eva से उठवाइए", reject:"Call काटिए",
-  talking:"Eva बात कर रही है…", ended:"Call खत्म — summary तैयार है",
-  rejected:"Call काट दी गई", backHome:"Home पर वापस", viewSummary:"Summary देखिए",
-  endCall:"Call खत्म कीजिए", evaOffMsg:"Eva बंद है — पहले Home से Eva चालू कीजिए, फिर demo call चलाइए।",
-  callsTitle:"Call summary", callsSub:"Eva ने जिन calls पर बात की, उनका सार यहाँ मिलेगा।",
-  talkTitle:"Eva से बात कीजिए", talkSub:"माइक दबाकर बोलिए, या लिखकर पूछिए। Eva आवाज़ में जवाब देगी।",
-  mic:"बोलने के लिए दबाएँ", micStop:"सुन रही हूँ… रोकने के लिए दबाएँ", kbd:"कीबोर्ड के माइक से",
-  soundOn:"आवाज़ चालू", soundOff:"आवाज़ बंद", send:"भेजें", placeholder:"या यहाँ लिखकर पूछिए…",
-  welcome:"नमस्ते! मैं Eva हूँ। माइक दबाकर बोलिए — जैसे “अभी समय क्या है?” या Home से demo call चलाकर देखिए कि मैं call कैसे संभालती हूँ।",
-  chips:["अभी समय क्या है?","आज कौन-सा दिन है?","25 गुणा 4 कितना होता है?","एक मज़ेदार बात सुनाओ","तुम क्या-क्या कर सकती हो?","2 मिनट का timer लगाओ"],
-  kbdHint:"कीबोर्ड खुल गया है — कीबोर्ड पर माइक वाला छोटा बटन दबाकर बोलिए, आपकी बात लिख जाएगी। फिर “भेजें” दबा दीजिए। इसमें permission नहीं चाहिए।",
-  micFail:"माइक इस page में नहीं खुल पाया। कोई बात नहीं — “कीबोर्ड के माइक से” दबाकर बोलिए, वह बिना permission चलता है। या नीचे लिखकर पूछिए।",
-  noSpeech:"मुझे कुछ सुनाई नहीं दिया। फिर दबाकर साफ़ आवाज़ में बोलिए।",
-  setTitle:"Settings", setSub:"Eva कब और कैसे call संभाले, यह यहाँ तय कीजिए।",
-  whichTitle:"कौन-सी calls Eva संभाले?",
-  whichOpts:[
-    ["all","सारी calls","हर आने वाली call Eva उठाएगी"],
-    ["unknown","सिर्फ़ unknown number","जाने-पहचाने number सीधे आपके पास आएँगे"],
-    ["busy","जब मैं busy / phone न उठाऊँ","पहले call आपके पास, न उठे तो Eva संभालेगी"],
-    ["spam","सिर्फ़ spam जैसी calls","बाकी सब calls आपके पास आएँगी"]
-  ],
-  greetingLabel:"Eva call उठाकर क्या बोले?",
-  greetingHint:"Demo call में Eva सबसे पहले यही बोलेगी। बदलकर demo फिर चलाकर देखिए।",
-  voiceTitle:"Eva की आवाज़", voiceSub:"Demo call और जवाब आवाज़ में सुनाई दें",
-  save:"Save कीजिए", saved:"Save हो गया ✓ अब demo call चलाकर देखिए।",
-  setNote:"<strong>ध्यान दीजिए:</strong> यह demo version है, इसलिए settings अभी इसी page में रहेंगी। असली app में ये आपके account में save होंगी और असली calls पर लागू होंगी।",
-  guideTitle:"Eva AI कैसे बना है — A से Z", guideSub:"Equal AI जैसा app बनाने का पूरा process, आसान भाषा में।",
-  guideNote:"<strong>सच बात:</strong> ऊपर वाला demo आज ही चल रहा है। असली call उठाने वाला हिस्सा (step 3–4) telephony service से जुड़ेगा — उसके बिना कोई भी app, Equal AI भी, असली call नहीं उठा सकता।",
-  guide:[
-    ["UI / Design","सबसे पहले screen बनती है — Home, incoming call, बातचीत (transcript), summary और settings। यही page उसी का demo है। Tool: Figma या सीधे code में design।"],
-    ["App बनाना","Android app के लिए <code>Kotlin</code> (सिर्फ़ Android) या <code>Flutter</code> (Android + iPhone दोनों)। शुरुआत के लिए Flutter आसान और सस्ता पड़ता है।"],
-    ["Call आपके पास से Eva तक","असली राज़ यही है: आपका number Eva के virtual number पर <code>call forwarding</code> होता है। यह service कंपनियाँ देती हैं — जैसे Twilio, Exotel (भारत)। इसी का पैसा लगता है, per-minute charge।"],
-    ["आवाज़ को text बनाना (सुनना)","Caller जो बोलता है, वह <code>Speech-to-Text</code> से लिखा जाता है — Google / Whisper जैसी service। हिंदी के लिए hi-IN model चुनते हैं।"],
-    ["AI का दिमाग़ (जवाब सोचना)","लिखा हुआ सवाल AI model (जैसे GPT / Gemini API) को जाता है, साथ में Eva के नियम: “तुम Alam की assistant हो, छोटा और साफ़ जवाब दो, काम note करो।”"],
-    ["Text को आवाज़ बनाना (बोलना)","AI का जवाब <code>Text-to-Speech</code> से महिला आवाज़ में caller को सुनाया जाता है। इस demo में यह आपके फोन की अपनी आवाज़ से हो रहा है — बिल्कुल free।"],
-    ["Summary और database","Call खत्म होते ही AI सार बनाता है — किसने, क्यों call किया, क्या करना है। यह database (जैसे Firebase, free tier से शुरुआत) में save होकर app में दिखता है।"],
-    ["Login — सिर्फ़ number + OTP","Password होता ही नहीं, इसलिए चोरी होने का डर नहीं। असली app में OTP server पर बनता है, 5 minute में expire होता है, 3 ग़लत try के बाद lock हो जाता है और SMS service (जैसे MSG91 / Twilio) से आपके number पर जाता है। कौन-सी call Eva ले, greeting message — यह सब server पर save होता है ताकि हर फोन पर वही setting मिले।"],
-    ["Play Store पर डालना","App तैयार हो तो Google Play Console (एक बार का $25) से publish होता है। Call वाली permission के लिए Google की जाँच भी होती है।"],
-    ["खर्चा कितना?","Demo / सीखने के लिए: ₹0 — यही page। असली app: telephony per-minute + AI API per-call charge। इसलिए Equal AI जैसे app subscription लेते हैं।"]
-  ],
-  scenarios:[
-    {id:"delivery",name:"Delivery वाला",number:"+91 98XXX XX210",initial:"D",tag:"Delivery",
-     lines:[["caller","मैडम, मैं delivery boy बोल रहा हूँ। आपका parcel आया है, घर पर कोई है क्या?"],
-            ["eva","धन्यवाद। Alam जी अभी बाहर हैं। कृपया शाम 6 बजे के बाद आइए। आपका नाम बता दीजिए, मैं उन्हें बता दूँगी।"],
-            ["caller","मेरा नाम Ramesh है। मैं शाम को फिर आ जाऊँगा।"],
-            ["eva","ठीक है Ramesh जी, मैंने note कर लिया है। धन्यवाद!"]],
-     summary:"Delivery boy Ramesh का parcel आया था। वह शाम 6 बजे के बाद फिर आएगा।",
-     action:"करना है: शाम को parcel लेना है।"},
-    {id:"customer",name:"Customer की call",number:"+91 97XXX XX845",initial:"C",tag:"Customer",
-     lines:[["caller","नमस्ते, मुझे Alam जी से एक काम के बारे में बात करनी थी। वह कब free होंगे?"],
-            ["eva","नमस्ते, मैं Eva हूँ, Alam जी की assistant। वह अभी busy हैं। आप अपना काम बता दीजिए, मैं note करके उन्हें बता दूँगी और वह आपको वापस call कर लेंगे।"],
-            ["caller","मेरा नाम Sunil है। कल सुबह बात हो जाए तो अच्छा रहेगा।"],
-            ["eva","धन्यवाद Sunil जी। मैंने note कर लिया है — कल सुबह Alam जी आपको call करेंगे।"]],
-     summary:"Customer Sunil ने call किया था। वह कल सुबह Alam से बात करना चाहते हैं।",
-     action:"करना है: कल सुबह Sunil को call करना है।"},
-    {id:"spam",name:"Unknown number",number:"+91 140XX XXXXX",initial:"?",tag:"Spam रोका",warn:true,
-     lines:[["caller","Sir, aapke liye special loan offer hai! Sirf aaj ke liye, turant haan boliye!"],
-            ["eva","धन्यवाद, हमें loan की ज़रूरत नहीं है। कृपया इस number पर दोबारा call न करें।"],
-            ["system","Eva ने spam call पहचानकर विनम्रता से खत्म कर दी।"]],
-     summary:"Loan बेचने वाली spam call थी। Eva ने मना करके call खत्म कर दी।",
-     action:"करना है: कुछ नहीं — Eva ने संभाल लिया।"}
-  ],
-  demoTag:"Demo", justNow:"अभी-अभी"
-},
 en:{
-  topSub:"Alam • Nawada, Bihar", nav:{home:"Home",calls:"Calls",talk:"Talk",settings:"Settings",guide:"How made"},
-  onTitle:"Eva is on", onSub:"When a call comes, Eva will answer and talk",
-  offTitle:"Eva is off", offSub:"Calls will come straight to you",
-  statCalls:"Demo calls handled", statSummary:"Summaries ready", statSpam:"Spam blocked",
-  tryTitle:"Try a demo call", trySub:"Pick a call — Eva will answer it and you watch live.",
-  recentTitle:"Latest call summary", seeAll:"See all summaries",
-  demoNote:"<strong>This is a demo:</strong> the first prototype of Eva AI. Answering real phone calls needs a telephony service (call forwarding / virtual number) — that is the next step, explained in “How made” below.",
-  ringing:"Incoming call…", evaAnswer:"Let Eva answer", reject:"Reject call",
-  talking:"Eva is talking…", ended:"Call ended — summary is ready",
-  rejected:"Call rejected", backHome:"Back to Home", viewSummary:"View summary",
-  endCall:"End call", evaOffMsg:"Eva is off — turn Eva on from Home first, then run the demo call.",
-  callsTitle:"Call summaries", callsSub:"A short summary of every call Eva handled.",
-  talkTitle:"Talk to Eva", talkSub:"Tap the mic and speak, or type. Eva replies out loud.",
-  mic:"Tap to speak", micStop:"Listening… tap to stop", kbd:"Keyboard mic",
-  soundOn:"Voice on", soundOff:"Voice off", send:"Send", placeholder:"Or type here…",
-  welcome:"Hello! I'm Eva. Tap the mic and talk — try “What time is it?” Or run a demo call from Home to see how I handle calls.",
-  chips:["What time is it?","What day is it today?","What is 25 times 4?","Tell me a joke","What can you do?","Set a timer for 2 minutes"],
-  kbdHint:"The keyboard is open — tap the small mic button on the keyboard and speak; your words will be typed. Then tap Send. No permission needed.",
-  micFail:"The mic could not open in this page. No problem — tap “Keyboard mic” and speak; that works without permission. Or type below.",
-  noSpeech:"I didn't hear anything. Tap again and speak clearly.",
-  setTitle:"Settings", setSub:"Decide when and how Eva handles your calls.",
-  whichTitle:"Which calls should Eva handle?",
-  whichOpts:[
-    ["all","All calls","Eva answers every incoming call"],
-    ["unknown","Only unknown numbers","Known numbers come straight to you"],
-    ["busy","When I'm busy / don't pick up","Call comes to you first; Eva takes it if unanswered"],
-    ["spam","Only spam-like calls","All other calls come to you"]
+  langBrandSub:"Your AI call assistant", langTitle:"Choose your language",
+  langSub:"Eva will talk to you in this language. You can change it later.", continueBtn:"Continue",
+  phoneTitle:"What number do you get calls on?",
+  phoneSub:"Eva will answer calls that come on this number. We will send an OTP to confirm it is yours.",
+  phoneLabel:"Mobile number", sendOtp:"Send OTP",
+  phoneError:"Enter a correct 10-digit mobile number (starting with 6, 7, 8 or 9).",
+  phoneDemo:"<strong>Demo:</strong> no real SMS is sent. The OTP will be shown on the next screen. In the real app it comes by SMS to your number.",
+  otpTitle:"Enter the OTP",
+  otpSent:function(m){return "We sent a 6-digit OTP to <b>+91 "+m+"</b>.";},
+  verify:"Verify", changeNumber:"Change number", resend:"Resend OTP",
+  resendIn:function(s){return "Resend OTP ("+s+"s)";},
+  expiry:function(s){return "OTP expires in <b>"+s+"</b>";}, expired:"OTP expired — please resend a new one.",
+  attempts:function(n){return "Tries left: <b>"+n+"</b>";},
+  otpIncomplete:"Enter the full 6-digit OTP.",
+  otpWrong:function(n){return "Wrong OTP. "+n+" tries left — check and enter again.";},
+  otpLocked:"3 wrong tries — this OTP is locked for safety. Resend a new OTP.",
+  otpDemo:function(c){return "<strong>Demo OTP:</strong> <b style=\"font-size:1.3rem;letter-spacing:.2em\">"+c+"</b><br>In the real app this arrives by SMS and is never shown on screen.";},
+  nameTitle:"Your name", nameSub:"Eva will use this name when she answers your calls.",
+  nameLabel:"Full name", nameError:"Please enter your name.",
+  avatarTitle:"Choose your avatar", avatarSub:"This is how you will appear in Eva.",
+  permTitle:"Allow calls", permSub:"Eva needs permission to answer calls on your behalf.",
+  permPoints:[
+    ["Answer your calls","When you are busy or don't pick up, Eva answers politely."],
+    ["Talk and take notes","Eva asks the caller's name and work, and notes it down."],
+    ["Send you the summary","Every call appears in Chats with a short summary."]
   ],
-  greetingLabel:"What should Eva say when she answers?",
-  greetingHint:"In the demo call, Eva says this first. Change it and run the demo again.",
-  voiceTitle:"Eva's voice", voiceSub:"Hear the demo call and replies out loud",
-  save:"Save", saved:"Saved ✓ Now run a demo call and see.",
-  setNote:"<strong>Please note:</strong> this is a demo version, so settings stay in this page for now. In the real app they will save to your account and apply to real calls.",
-  guideTitle:"How Eva AI is made — A to Z", guideSub:"The full process of building an app like Equal AI, in simple words.",
-  guideNote:"<strong>The honest part:</strong> the demo above works today. The real call-answering part (steps 3–4) connects to a telephony service — without it, no app, Equal AI included, can answer a real call.",
-  guide:[
-    ["UI / Design","First the screens are made — Home, incoming call, live transcript, summaries and settings. This page is that demo. Tool: Figma, or design directly in code."],
-    ["Building the app","For Android: <code>Kotlin</code> (Android only) or <code>Flutter</code> (Android + iPhone). Flutter is easier and cheaper to start with."],
-    ["Getting the call to Eva","This is the real secret: your number is <code>call-forwarded</code> to Eva's virtual number. Companies like Twilio and Exotel (India) provide this — charged per minute."],
-    ["Speech to text (listening)","What the caller says is turned into text by <code>Speech-to-Text</code> — services like Google or Whisper, with a Hindi (hi-IN) model."],
-    ["The AI brain (thinking)","The text goes to an AI model (like the GPT / Gemini API) with Eva's rules: “You are Alam's assistant, reply short and clear, note down the work.”"],
-    ["Text to speech (speaking)","The AI's reply is spoken to the caller in a female voice via <code>Text-to-Speech</code>. In this demo your phone's own voice does it — completely free."],
-    ["Summary and database","When the call ends, AI makes a summary — who called, why, what to do. It is saved in a database (like Firebase, free tier to start) and shown in the app."],
-    ["Login — number + OTP only","There is no password at all, so nothing to steal. In the real app the OTP is made on the server, expires in 5 minutes, locks after 3 wrong tries, and reaches your number through an SMS service (like MSG91 / Twilio). Which calls Eva takes and the greeting are saved on the server, so every phone gets the same settings."],
-    ["Publishing on Play Store","When ready, the app is published via Google Play Console (one-time $25). Call permissions also go through Google's review."],
-    ["What does it cost?","Demo / learning: ₹0 — this page. Real app: telephony per-minute + AI API per-call charges. That is why apps like Equal AI charge a subscription."]
+  permDemo:"<strong>Demo:</strong> this is only a demo permission screen. Real call answering needs a telephony service (call forwarding / virtual number) — that comes with the real app.",
+  allow:"Allow", notNow:"Not now",
+  permSheetTitle:"Allow Eva to answer calls?",
+  permSheetBody:"Eva AI wants permission to answer incoming calls on +91 {phone} and show you the summary in Chats.",
+  permSheetAllow:"Allow", permSheetDeny:"Don't allow",
+  welcomeTitle:function(n){return "Welcome, "+n+"!";},
+  welcomeSub:"Eva is ready. She will answer your calls, talk politely, and send you the summary here.",
+  getStarted:"Get started",
+  chatsSub:"Calls Eva handled for you", on:"On", off:"Off",
+  demoCall:"Try a demo incoming call",
+  assistantOffError:"Your AI Assistant is off. Turn it on from the You tab, then try the demo call.",
+  summary:"Summary", eva:"Eva", justNow:"Just now",
+  assistantOnTitle:"AI Assistant is On", assistantOnSub:"Eva is answering your calls",
+  assistantOffTitle:"AI Assistant is Off", assistantOffSub:"Calls will come straight to you",
+  navChats:"Chats", navYou:"You", ownerEntry:"Alam only",
+  menu:[
+    ["instructions","Your Instructions","Tell Eva how to answer your calls"],
+    ["health","Assistant Health Check","Check Eva is working properly"],
+    ["silent","Silent Mode","Eva answers quietly at night"],
+    ["voice","Voice & Language","Assistant preferences"],
+    ["addresses","Your Addresses","Places Eva can tell callers"],
+    ["whatsapp","WhatsApp Updates","Call summaries on WhatsApp"],
+    ["account","Account Data","Privacy, terms, logout"],
+    ["help","Help Center","Answers to common questions"],
+    ["invite","Invite a Friend","Give Eva to someone you like"]
   ],
-  scenarios:[
-    {id:"delivery",name:"Delivery person",number:"+91 98XXX XX210",initial:"D",tag:"Delivery",
+  save:"Save", saved:"Saved ✓",
+  instrTitle:"Your Instructions", instrSub:"Eva follows these instructions on every call. For example: when you are free, what to tell delivery callers, and what never to share.",
+  instrPlaceholder:"Example: I am free after 6 pm. For parcels, ask them to come in the evening. Never share my home address.",
+  healthTitle:"Assistant Health Check", healthSub:"A quick check that Eva is ready to answer your calls.",
+  healthItems:[
+    ["Assistant is on","Eva can answer incoming calls"],
+    ["Number verified","Your number is confirmed with OTP"],
+    ["Call permission","Eva is allowed to answer calls"],
+    ["Voice ready","Eva can speak and listen"],
+    ["Summaries","Call summaries reach your Chats"]
+  ],
+  healthOff:"Assistant is off — turn it on from the You tab",
+  healthNoPerm:"Permission not given in this demo",
+  healthOk:"Working", healthFix:"Needs attention",
+  runCheck:"Run check again", checking:"Checking…",
+  silentTitle:"Silent Mode", silentSub:"During silent hours Eva answers calls quietly and only sends you the summary — no ringing.",
+  silentToggle:"Silent Mode", silentToggleSub:"Answer quietly, summary only",
+  silentFrom:"From", silentTo:"To",
+  voiceTitle:"Assistant Preferences", voiceSub:"Choose Eva's voice and the main language she speaks on calls.",
+  voiceLabel:"Eva's voice",
+  voices:[["female-warm","Female · Warm","Friendly and clear"],["female-soft","Female · Soft","Calm and gentle"],["male-clear","Male · Clear","Steady and formal"]],
+  primaryLangLabel:"Primary language",
+  primaryLangs:[["hi","Hindi","Eva speaks Hindi first"],["en","English","Eva speaks English first"]],
+  addrTitle:"Your Addresses", addrSub:"Eva can share these with callers only when you allow it in Your Instructions.",
+  addrName:"Name (e.g. Home, Shop)", addrText:"Full address", addAddr:"Add address",
+  addrEmpty:"No address added yet.", addrError:"Fill both the name and the address.",
+  waTitle:"WhatsApp Updates", waSub:"Get every call summary on WhatsApp as soon as the call ends.",
+  waToggle:"WhatsApp updates", waToggleSub:function(p){return "Summaries sent to +91 "+p;},
+  waDemo:"<strong>Demo:</strong> no real WhatsApp message is sent from this page. In the real app, summaries arrive on your WhatsApp.",
+  accountTitle:"Account Data", accountSub:"Your account, privacy and terms.",
+  privacy:"Privacy Policy", terms:"Terms of Service", logout:"Logout", deleteAccount:"Delete account",
+  privacyBody:"<p>Eva uses your mobile number only to log you in and to answer calls on that number.</p><p>Call summaries stay in your account so you can read them in Chats. Eva never sells your number or your call details.</p><p>In this demo, nothing leaves this page — no real calls, SMS or WhatsApp messages are sent.</p>",
+  termsBody:"<p>Eva is an AI assistant. She answers calls politely, takes notes and gives you a summary.</p><p>Please do not use Eva for anything illegal. Important calls should always be confirmed by you personally.</p><p>This is a demo version. Real call answering needs a telephony service, which will come with the real app and its own plan.</p>",
+  logoutTitle:"Logout?", logoutBody:"You will go back to the start screen. You can login again with your number and OTP.",
+  deleteTitle:"Delete account?", deleteBody:"Your account, instructions and call summaries will be deleted. This cannot be undone.",
+  cancel:"Cancel", confirmLogout:"Logout", confirmDelete:"Delete",
+  helpTitle:"Help Center", helpSub:"Common questions, answered simply.",
+  faqs:[
+    ["How does Eva answer my calls?","When a call comes and you are busy or don't pick up, Eva answers, talks politely, notes the caller's name and work, and sends you the summary in Chats."],
+    ["Will Eva answer every call?","Only when your AI Assistant is On. Turn it off anytime from the You tab and calls come straight to you."],
+    ["Is my OTP safe?","Yes. There is no password at all. The OTP expires in 5 minutes and locks after 3 wrong tries. Never share your OTP with anyone — Eva will never call and ask for it."],
+    ["Why is this a demo?","This page shows the full app experience. Answering real phone calls needs a telephony service (call forwarding / virtual number), which connects in the real app."]
+  ],
+  inviteTitle:"Invite a Friend", inviteSub:"Share your invite code. When your friend joins Eva, you both get a welcome gift in the real app.",
+  inviteCodeLabel:"Your invite code", copyCode:"Copy code", copied:"Code copied ✓",
+  ownerBadge:"OWNER · ALAM ONLY", ownerTitle:"Owner panel",
+  ownerSub:"This is your separate owner view. Users only see the clean Chats + You app.",
+  ownCalls:"Calls handled", ownSpam:"Spam blocked", ownUsers:"Users (demo)",
+  ownerRows:function(s){
+    return [
+      ["Assistant status", s.assistantOn?"On — answering calls":"Off"],
+      ["Owner account", s.name+" · +91 "+(s.phone||"—")],
+      ["Primary language", s.primaryLang==="hi"?"Hindi":"English"],
+      ["Silent Mode", s.silent?("On · "+s.silentFrom+" – "+s.silentTo):"Off"]
+    ];
+  },
+  ownerDemo:"<strong>Demo numbers:</strong> these counts come from the demo calls in this page. Real user and call data will appear here once the real app and telephony service are connected.",
+  ownerBack:"Back to user view",
+  ownerSheetTitle:"Owner mode — Alam only",
+  ownerSheetBody:"This opens your separate owner panel. Normal users never see it. In this demo it shows only demo numbers.",
+  ownerSheetEnter:"Open owner panel",
+  callLabel:"Eva AI Assistant", incoming:"Incoming call…", connecting:"Eva is answering…",
+  speaker:"Speaker", mute:"Mute", end:"End", callEnded:"Call ended — summary added to Chats",
+  chats:[
+    {id:"delivery",name:"Delivery person",number:"+91 98XXX XX210",initial:"D",tag:"Delivery",time:"10:24 AM",unread:true,
+     preview:"Parcel arrived — he will come again after 6 pm.",
+     summary:"Delivery boy Ramesh brought a parcel. He will come again after 6 in the evening.",
+     action:"To do: collect the parcel in the evening.",
      lines:[["caller","Hello, I'm the delivery boy. Your parcel has arrived, is anyone home?"],
-            ["eva","Thank you. Alam is out right now. Please come after 6 in the evening. Please tell me your name and I will inform him."],
+            ["eva","Thank you. Alam is out right now. Please come after 6 in the evening. May I have your name? I will inform him."],
             ["caller","My name is Ramesh. I will come again in the evening."],
-            ["eva","Alright Ramesh, I have noted it down. Thank you!"]],
-     summary:"Delivery boy Ramesh brought a parcel. He will come again after 6 pm.",
-     action:"To do: collect the parcel in the evening."},
-    {id:"customer",name:"Customer call",number:"+91 97XXX XX845",initial:"C",tag:"Customer",
-     lines:[["caller","Hello, I wanted to talk to Alam about some work. When will he be free?"],
-            ["eva","Hello, I'm Eva, Alam's assistant. He is busy right now. Please tell me about your work — I will note it down for him and he will call you back."],
-            ["caller","My name is Sunil. Tomorrow morning would be good to talk."],
-            ["eva","Thank you Sunil. I have noted it down — Alam will call you tomorrow morning."]],
+            ["eva","Alright Ramesh, I have noted it down. Thank you!"]]},
+    {id:"customer",name:"Customer call",number:"+91 97XXX XX845",initial:"C",tag:"Customer",time:"Yesterday",unread:true,
+     preview:"Sunil wants to talk tomorrow morning.",
      summary:"Customer Sunil called. He wants to talk to Alam tomorrow morning.",
-     action:"To do: call Sunil tomorrow morning."},
-    {id:"spam",name:"Unknown number",number:"+91 140XX XXXXX",initial:"?",tag:"Spam blocked",warn:true,
+     action:"To do: call Sunil tomorrow morning.",
+     lines:[["caller","Hello, I wanted to talk to Alam about some work. When will he be free?"],
+            ["eva","Hello, I'm Eva, Alam's assistant. He is busy right now. Please tell me about your work — I will note it down and he will call you back."],
+            ["caller","My name is Sunil. Tomorrow morning would be good to talk."],
+            ["eva","Thank you Sunil. I have noted it down — Alam will call you tomorrow morning."]]},
+    {id:"spam",name:"Unknown number",number:"+91 140XX XXXXX",initial:"?",tag:"Spam blocked",warn:true,time:"Yesterday",unread:false,
+     preview:"Loan spam call — Eva declined and ended it.",
+     summary:"A spam loan call. Eva declined politely and ended the call.",
+     action:"To do: nothing — Eva handled it.",
      lines:[["caller","Sir, special loan offer for you! Only for today, say yes right now!"],
             ["eva","Thank you, we do not need a loan. Please do not call this number again."],
-            ["system","Eva recognised the spam call and ended it politely."]],
-     summary:"A spam loan call. Eva declined and ended the call.",
-     action:"To do: nothing — Eva handled it."}
+            ["system","Eva recognised the spam call and ended it politely."]]}
   ],
-  demoTag:"Demo", justNow:"Just now"
-}};
-function t(){return T[lang];}
-
-/* ---------- summaries (demo data, in-memory) ---------- */
-var summaries=[];
-function seedSummaries(){
-  summaries=t().scenarios.map(function(s,i){
-    return {name:s.name,number:s.number,initial:s.initial,tag:s.tag,warn:!!s.warn,
-            summary:s.summary,action:s.action,when:t().demoTag+" · "+["10:24 AM","Yesterday","Yesterday"][i]};
-  });
-}
-seedSummaries();
-function summaryCard(s){
-  var d=document.createElement("div");d.className="card";
-  var head=document.createElement("div");head.className="head";
-  var av=document.createElement("div");av.className="call-ava";av.textContent=s.initial;
-  var grow=document.createElement("div");grow.className="grow";
-  var nm=document.createElement("div");nm.className="name";nm.textContent=s.name;
-  var meta=document.createElement("div");meta.className="meta";meta.textContent=s.number+" · "+s.when;
-  grow.appendChild(nm);grow.appendChild(meta);
-  var tag=document.createElement("span");tag.className="tag"+(s.warn?" warn":"");tag.textContent=s.tag;
-  head.appendChild(av);head.appendChild(grow);head.appendChild(tag);
-  var p=document.createElement("p");p.textContent=s.summary;
-  var a=document.createElement("p");a.className="action";a.textContent=s.action;
-  d.appendChild(head);d.appendChild(p);d.appendChild(a);
-  return d;
-}
-function renderSummaries(){
-  var list=$("summaryList");list.innerHTML="";
-  summaries.forEach(function(s){list.appendChild(summaryCard(s));});
-  var recent=$("recentList");recent.innerHTML="";
-  if(summaries.length)recent.appendChild(summaryCard(summaries[0]));
-  $("statCalls").textContent=summaries.length;
-  $("statSummary").textContent=summaries.length;
-  $("statSpam").textContent=summaries.filter(function(s){return s.warn;}).length;
-}
-
-/* ---------- navigation ---------- */
-var navBtns=document.querySelectorAll(".bottom-nav button");
-function showScreen(name){
-  ["home","call","calls","talk","settings","guide"].forEach(function(n){
-    $("screen-"+n).classList.toggle("active",n===name);
-  });
-  navBtns.forEach(function(b){
-    if(b.getAttribute("data-screen")===name)b.setAttribute("aria-current","page");
-    else b.removeAttribute("aria-current");
-  });
-  document.querySelector("main").scrollTop=0;window.scrollTo(0,0);
-}
-navBtns.forEach(function(b){
-  b.addEventListener("click",function(){showScreen(b.getAttribute("data-screen"));});
-});
-$("seeAllBtn").addEventListener("click",function(){showScreen("calls");});
-
-/* ---------- voice (TTS) ---------- */
-var allVoices=[];
-function loadVoices(){ if("speechSynthesis" in window) allVoices=window.speechSynthesis.getVoices()||[]; }
-if("speechSynthesis" in window){loadVoices();window.speechSynthesis.onvoiceschanged=loadVoices;}
-function pickVoice(){
-  var want=lang==="hi"?"hi":"en";
-  var pool=allVoices.filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf(want)===0;});
-  var female=["kalpana","veena","lekha","zira","samantha","aria","jenny","neerja","priya","swara","female","google हिन्दी","google hindi","google us english"];
-  for(var i=0;i<pool.length;i++){
-    var n=pool[i].name.toLowerCase();
-    for(var j=0;j<female.length;j++) if(n.indexOf(female[j])>-1) return pool[i];
-  }
-  return pool[0]||null;
-}
-function speak(text,done){
-  if(!soundOn||!("speechSynthesis" in window)){ if(done)setTimeout(done,900); return; }
-  window.speechSynthesis.cancel();
-  var u=new SpeechSynthesisUtterance(text);
-  u.lang=lang==="hi"?"hi-IN":"en-IN";
-  var v=pickVoice(); if(v)u.voice=v;
-  u.rate=0.98; u.pitch=1.05;
-  var finished=false;
-  function fin(){ if(!finished){finished=true; if(done)done();} }
-  u.onend=fin; u.onerror=fin;
-  window.speechSynthesis.speak(u);
-  setTimeout(fin,Math.max(3500,text.length*110));
-}
-function stopSpeaking(){ if("speechSynthesis" in window)window.speechSynthesis.cancel(); }
-
-/* ---------- demo call simulation ---------- */
-var callTimers=[], callActive=false, currentScenario=null;
-function clearCallTimers(){callTimers.forEach(clearTimeout);callTimers=[];stopSpeaking();document.body.classList.remove("ringing");}
-function renderScenarios(){
-  var box=$("scenarioList");box.innerHTML="";
-  t().scenarios.forEach(function(s){
-    var b=document.createElement("button");b.type="button";b.className="card scen";
-    var head=document.createElement("div");head.className="head";
-    var av=document.createElement("div");av.className="call-ava";av.textContent=s.initial;
-    var grow=document.createElement("div");grow.className="grow";
-    var nm=document.createElement("div");nm.className="name";nm.textContent=s.name;
-    var meta=document.createElement("div");meta.className="meta";meta.textContent=s.number;
-    grow.appendChild(nm);grow.appendChild(meta);
-    var tag=document.createElement("span");tag.className="tag"+(s.warn?" warn":"");tag.textContent=s.tag;
-    head.appendChild(av);head.appendChild(grow);head.appendChild(tag);
-    b.appendChild(head);
-    b.addEventListener("click",function(){startDemoCall(s);});
-    box.appendChild(b);
-  });
-}
-function addLine(kind,text){
-  var d=document.createElement("div");
-  d.className="line "+(kind==="eva"?"eva":kind==="caller"?"caller-line":"system");
-  if(kind!=="system"){
-    var who=document.createElement("span");who.className="who";
-    who.textContent=kind==="eva"?"Eva":currentScenario.name;
-    d.appendChild(who);
-  }
-  d.appendChild(document.createTextNode(text));
-  $("transcript").appendChild(d);
-  d.scrollIntoView({behavior:"smooth",block:"nearest"});
-}
-function setCallActions(buttons){
-  var box=$("callActions");box.innerHTML="";
-  buttons.forEach(function(cfg){
-    var b=document.createElement("button");b.type="button";
-    b.className="btn "+cfg.cls;b.textContent=cfg.label;
-    b.addEventListener("click",cfg.fn);
-    box.appendChild(b);
-  });
-}
-function startDemoCall(s){
-  if(!evaOn){ showNoticeHome(); return; }
-  clearCallTimers();
-  currentScenario=s; callActive=false;
-  showScreen("call");
-  $("callAva").textContent=s.initial;
-  $("callName").textContent=s.name;
-  $("callNumber").textContent=s.number;
-  $("callState").textContent=t().ringing;
-  $("transcript").innerHTML="";
-  document.body.classList.add("ringing");
-  if(navigator.vibrate)navigator.vibrate([250,150,250]);
-  setCallActions([
-    {label:t().evaAnswer,cls:"primary",fn:function(){answerCall(s);}},
-    {label:t().reject,cls:"danger",fn:function(){
-      clearCallTimers();
-      $("callState").textContent=t().rejected;
-      setCallActions([{label:t().backHome,cls:"ghost",fn:function(){showScreen("home");}}]);
-    }}
-  ]);
-  /* Eva auto-answers after a few rings, like the real thing. */
-  callTimers.push(setTimeout(function(){ if(!callActive)answerCall(s); },6000));
-}
-function showNoticeHome(){
-  showScreen("home");
-  var n=$("demoNote");
-  n.innerHTML="<strong>"+t().evaOffMsg+"</strong>";
-  n.scrollIntoView({behavior:"smooth",block:"center"});
-}
-function answerCall(s){
-  if(callActive)return;
-  callActive=true;
-  clearCallTimers();
-  $("callState").textContent=t().talking;
-  setCallActions([{label:t().endCall,cls:"danger",fn:function(){finishCall(s,true);}}]);
-  var lines=[["eva",greeting[lang]]].concat(s.lines);
-  var i=0;
-  function next(){
-    if(!callActive)return;
-    if(i>=lines.length){finishCall(s,false);return;}
-    var kind=lines[i][0], text=lines[i][1]; i++;
-    addLine(kind,text);
-    if(kind==="eva"){
-      speak(text,function(){ callTimers.push(setTimeout(next,500)); });
-    }else{
-      callTimers.push(setTimeout(next,Math.min(3200,900+text.length*32)));
-    }
-  }
-  next();
-}
-function finishCall(s,early){
-  if(!callActive && early)return;
-  callActive=false;
-  clearCallTimers();
-  $("callState").textContent=t().ended;
-  summaries.unshift({name:s.name,number:s.number,initial:s.initial,tag:s.tag,warn:!!s.warn,
-    summary:s.summary,action:s.action,when:t().justNow});
-  renderSummaries();
-  setCallActions([
-    {label:t().viewSummary,cls:"primary",fn:function(){showScreen("calls");}},
-    {label:t().backHome,cls:"ghost",fn:function(){showScreen("home");}}
-  ]);
-}
-
-/* ---------- settings ---------- */
-function renderWhich(){
-  var box=$("whichList");box.innerHTML="";
-  t().whichOpts.forEach(function(o){
-    var label=document.createElement("label");label.className="opt";
-    var input=document.createElement("input");
-    input.type="radio";input.name="which";input.value=o[0];
-    input.checked=(which===o[0]);
-    input.addEventListener("change",function(){which=o[0];});
-    var div=document.createElement("div");
-    var strong=document.createElement("strong");strong.textContent=o[1];
-    var span=document.createElement("span");span.textContent=o[2];
-    div.appendChild(strong);div.appendChild(span);
-    label.appendChild(input);label.appendChild(div);
-    box.appendChild(label);
-  });
-}
-$("saveBtn").addEventListener("click",function(){
-  greeting[lang]=$("greetingInput").value.trim()||greeting[lang];
-  $("savedMsg").textContent=t().saved;
-  speak(lang==="hi"?"Settings save हो गई।":"Settings saved.");
-});
-$("voiceToggle").addEventListener("change",function(){
-  soundOn=this.checked;
-  $("soundLabel").textContent=soundOn?t().soundOn:t().soundOff;
-  $("soundBtn").setAttribute("aria-pressed",soundOn?"true":"false");
-  if(!soundOn)stopSpeaking();
-});
-$("evaToggle").addEventListener("change",function(){
-  evaOn=this.checked;
-  $("statusCard").classList.toggle("off",!evaOn);
-  $("statusTitle").textContent=evaOn?t().onTitle:t().offTitle;
-  $("statusSub").textContent=evaOn?t().onSub:t().offSub;
-});
-
-/* ---------- guide ---------- */
-function renderGuide(){
-  var box=$("guideSteps");box.innerHTML="";
-  t().guide.forEach(function(g,i){
-    var d=document.createElement("div");d.className="step";
-    var num=document.createElement("div");num.className="num";num.textContent=i+1;
-    var div=document.createElement("div");
-    var strong=document.createElement("strong");strong.textContent=g[0];
-    var p=document.createElement("p");p.innerHTML=g[1];
-    div.appendChild(strong);div.appendChild(p);
-    d.appendChild(num);d.appendChild(div);
-    box.appendChild(d);
-  });
-}
-
-/* ---------- talk: chat + mic (kept from Eva v1) ---------- */
-var chat=$("chat"), notice=$("notice"), textInput=$("textInput");
-function showNotice(msg){notice.textContent=msg;notice.classList.add("show");}
-function hideNotice(){notice.classList.remove("show");}
-function addMsg(who,text,link){
-  var d=document.createElement("div");d.className="msg "+who;
-  var label=document.createElement("span");label.className="who";
-  label.textContent=who==="eva"?"Eva":(lang==="hi"?"आप":"You");
-  d.appendChild(label);d.appendChild(document.createTextNode(text));
-  if(link){
-    d.appendChild(document.createTextNode(" "));
-    var a=document.createElement("a");a.href=link.href;a.target="_blank";a.rel="noopener noreferrer";a.textContent=link.label;
-    d.appendChild(a);
-  }
-  chat.appendChild(d);
-  d.scrollIntoView({behavior:"smooth",block:"nearest"});
-}
-var jokeIdx=0;
-var JOKES={hi:["टीचर: पप्पू, सबसे तेज़ क्या होता है? पप्पू: बिजली का बिल, सर — आते ही सबको दौड़ा देता है!",
-               "डॉक्टर: रोज़ सुबह जल्दी उठना चाहिए। मरीज़: मैं रोज़ उठता हूँ… फिर सो जाता हूँ!"],
-           en:["Why did the phone go to the doctor? Too many apps, not enough sleep!",
-               "Why don't scientists trust atoms? Because they make up everything!"]};
-function has(s,words){for(var i=0;i<words.length;i++)if(s.indexOf(words[i])>-1)return true;return false;}
-function calc(expr){
-  var tokens=expr.match(/(\d+\.?\d*|[+\-*/()])/g);
-  if(!tokens||tokens.join("")!==expr.replace(/\s+/g,""))return null;
-  var prec={"+":1,"-":1,"*":2,"/":2},out=[],ops=[],i,tok;
-  for(i=0;i<tokens.length;i++){tok=tokens[i];
-    if(/^\d/.test(tok))out.push(parseFloat(tok));
-    else if(tok==="(")ops.push(tok);
-    else if(tok===")"){while(ops.length&&ops[ops.length-1]!=="(")out.push(ops.pop());if(!ops.length)return null;ops.pop();}
-    else{while(ops.length&&ops[ops.length-1]!=="("&&prec[ops[ops.length-1]]>=prec[tok])out.push(ops.pop());ops.push(tok);}
-  }
-  while(ops.length){var o=ops.pop();if(o==="(")return null;out.push(o);}
-  var stack=[];
-  for(i=0;i<out.length;i++){tok=out[i];
-    if(typeof tok==="number")stack.push(tok);
-    else{var b=stack.pop(),a=stack.pop();if(a===undefined||b===undefined)return null;
-      if(tok==="+")stack.push(a+b);else if(tok==="-")stack.push(a-b);
-      else if(tok==="*")stack.push(a*b);else{if(b===0)return "div0";stack.push(a/b);}}
-  }
-  return stack.length===1?stack[0]:null;
-}
-function evaReply(raw){
-  var s=" "+raw.toLowerCase().trim()+" ", hi=lang==="hi", now=new Date();
-  var tm=s.match(/(\d+\.?\d*)\s*(सेकंड|second|sec|मिनट|minute|min|घंटा|hour)/);
-  if(tm&&has(s,["timer","टाइमर","remind","याद दिला"])){
-    var amt=parseFloat(tm[1]),unit=tm[2];
-    var secs=/सेकंड|second|sec/.test(unit)?amt:/घंटा|hour/.test(unit)?amt*3600:amt*60;
-    if(secs>0&&secs<=86400){
-      setTimeout(function(){
-        var m=hi?("समय हो गया! आपका "+amt+" "+unit+" का timer पूरा हो गया।"):("Time's up! Your "+amt+" "+unit+" timer is done.");
-        addMsg("eva",m);speak(m);
-      },secs*1000);
-      return{text:hi?("ठीक है, "+amt+" "+unit+" का timer लगा दिया। बस इस page को खुला रखिएगा।"):("Done — timer set for "+amt+" "+unit+". Keep this page open.")};
-    }
-  }
-  var expr=s.replace(/जमा|प्लस|plus/g,"+").replace(/घटा|माइनस|minus/g,"-")
-            .replace(/गुणा|गुना|times|into/g,"*").replace(/भाग|divide[d]? by/g,"/").replace(/[x×]/g,"*").replace(/÷/g,"/");
-  var m=expr.match(/[\d(][\d\s+\-*/().]*[\d)]/);
-  if(m&&/[+\-*/]/.test(m[0])){
-    var v=calc(m[0].trim());
-    if(v==="div0")return{text:hi?"शून्य से भाग नहीं दिया जा सकता।":"You can't divide by zero."};
-    if(v!==null){var r=Math.round(v*100)/100;return{text:hi?("जवाब है "+r+"।"):("The answer is "+r+".")};}
-  }
-  if(has(s,["समय","time","बजे"]))
-    return{text:(hi?"अभी समय है ":"It's ")+now.toLocaleTimeString(hi?"hi-IN":"en-IN",{hour:"numeric",minute:"2-digit"})+(hi?"।":" right now.")};
-  if(has(s,["तारीख","दिन है","date","what day","today"]))
-    return{text:(hi?"आज ":"Today is ")+now.toLocaleDateString(hi?"hi-IN":"en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+(hi?" है।":".")};
-  var ym=raw.match(/(?:youtube|यूट्यूब)(?:\s*(?:पर|में))?\s*(.+?)\s*(?:search करो|सर्च करो|खोजो|चलाओ)?$/i);
-  if(ym&&ym[1]&&has(s,["search","सर्च","खोज","चलाओ"]))
-    return{text:hi?("“"+ym[1]+"” के लिए YouTube का link तैयार है — नीचे दबाइए।"):("YouTube link for “"+ym[1]+"” is ready — tap below."),
-           link:{href:"https://www.youtube.com/results?search_query="+encodeURIComponent(ym[1]),label:"YouTube →"}};
-  var gm=raw.match(/(?:google|गूगल)(?:\s*(?:पर|में))?\s*(.+?)\s*(?:search करो|सर्च करो|खोजो)?$/i);
-  if(gm&&gm[1]&&has(s,["search","सर्च","खोज"]))
-    return{text:hi?("“"+gm[1]+"” के लिए Google का link तैयार है — नीचे दबाइए।"):("Google link for “"+gm[1]+"” is ready — tap below."),
-           link:{href:"https://www.google.com/search?q="+encodeURIComponent(gm[1]),label:"Google →"}};
-  if(has(s,["नमस्ते","हेलो"," hello "," hi ","सलाम"]))
-    return{text:hi?"नमस्ते! मैं Eva हूँ। बताइए, क्या मदद करूँ?":"Hello! I'm Eva. How can I help?"};
-  if(has(s,["कैसी हो","कैसे हो","how are you"]))
-    return{text:hi?"मैं बिल्कुल ठीक हूँ, धन्यवाद! आप कैसे हैं?":"I'm doing great, thank you! How are you?"};
-  if(has(s,["तुम्हारा नाम","your name","तुम कौन","who are you"]))
-    return{text:hi?"मेरा नाम Eva है। मैं आपकी call assistant हूँ — call उठाकर बात करती हूँ और summary देती हूँ।":"My name is Eva. I'm your call assistant — I answer calls, talk, and give you the summary."};
-  if(has(s,["शुक्रिया","धन्यवाद","thank"]))
-    return{text:hi?"आपका स्वागत है!":"You're welcome!"};
-  if(has(s,["मज़ेदार","मजेदार","चुटकुला","joke"])){
-    var j=JOKES[lang][jokeIdx%JOKES[lang].length];jokeIdx++;return{text:j};
-  }
-  if(has(s,["क्या कर सकती","क्या-क्या","क्या क्या","what can you do","मदद","help"]))
-    return{text:hi?"मैं ये कर सकती हूँ:\n• Demo call उठाकर बात करना और summary देना (Home से try कीजिए)\n• समय और तारीख बताना\n• हिसाब-किताब — “25 गुणा 4 कितना होता है?”\n• Timer लगाना\n• Google / YouTube खोज का link बनाना\nअसली calls के लिए telephony service जुड़ेगी — “कैसे बना” में पूरा process है।"
-                   :"Here's what I can do:\n• Answer a demo call and give a summary (try it from Home)\n• Tell the time and date\n• Maths — “what is 25 times 4?”\n• Set timers\n• Make Google / YouTube search links\nReal calls need a telephony service — see “How made” for the full process."};
-  return{text:hi?("मैंने सुना: “"+raw.trim()+"”। इस demo में मैं समय, हिसाब, timer और खोज में मदद कर सकती हूँ। “तुम क्या-क्या कर सकती हो?” पूछकर देखिए।")
-                 :("I heard: “"+raw.trim()+"”. In this demo I can help with time, maths, timers and search. Try “What can you do?”")};
-}
-function ask(raw){
-  var text=(raw||"").trim(); if(!text)return;
-  hideNotice();
-  addMsg("user",text);
-  setTimeout(function(){
-    var r=evaReply(text);
-    addMsg("eva",r.text,r.link);
-    speak(r.text.replace(/\n•/g,".").replace(/\n/g," "));
-  },260);
-}
-$("composer").addEventListener("submit",function(e){
-  e.preventDefault();var v=textInput.value;textInput.value="";ask(v);
-});
-function renderChips(){
-  var box=$("chips");box.innerHTML="";
-  t().chips.forEach(function(c){
-    var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=c;
-    b.addEventListener("click",function(){ask(c);});
-    box.appendChild(b);
-  });
-}
-$("kbdBtn").addEventListener("click",function(){
-  showNotice(t().kbdHint);
-  textInput.focus();
-  speak(t().kbdHint);
-});
-$("soundBtn").addEventListener("click",function(){
-  soundOn=!soundOn;
-  this.setAttribute("aria-pressed",soundOn?"true":"false");
-  $("soundLabel").textContent=soundOn?t().soundOn:t().soundOff;
-  $("voiceToggle").checked=soundOn;
-  if(!soundOn)stopSpeaking();
-});
-
-/* mic: try direct recognition; keyboard dictation is the fallback */
-var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-var recog=null,listening=false,finalText="";
-function micFailed(){
-  listening=false;
-  $("micLabel").textContent=t().mic;
-  $("liveText").textContent="";
-  showNotice(t().micFail);
-  speak(t().micFail);
-}
-$("micBtn").addEventListener("click",function(){
-  if(listening){ if(recog)try{recog.stop();}catch(e){} return; }
-  if(!SR){ micFailed(); return; }
-  stopSpeaking(); hideNotice();
-  function begin(){
-    finalText="";
-    recog=new SR();
-    recog.lang=lang==="hi"?"hi-IN":"en-IN";
-    recog.interimResults=true; recog.continuous=false;
-    recog.onstart=function(){listening=true;$("micLabel").textContent=t().micStop;$("liveText").textContent="";};
-    recog.onresult=function(e){
-      var interim="";
-      for(var i=e.resultIndex;i<e.results.length;i++){
-        if(e.results[i].isFinal)finalText+=e.results[i][0].transcript;
-        else interim+=e.results[i][0].transcript;
-      }
-      $("liveText").textContent=(finalText+interim).trim();
-    };
-    recog.onerror=function(e){
-      listening=false;$("micLabel").textContent=t().mic;
-      if(e.error==="no-speech"){showNotice(t().noSpeech);}
-      else if(e.error!=="aborted"){micFailed();}
-    };
-    recog.onend=function(){
-      listening=false;$("micLabel").textContent=t().mic;$("liveText").textContent="";
-      if(finalText.trim())ask(finalText.trim());
-    };
-    try{recog.start();}catch(err){micFailed();}
-  }
-  if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
-    navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
-      stream.getTracks().forEach(function(tr){tr.stop();});
-      begin();
-    }).catch(function(){ begin(); });
-  }else begin();
-});
-
-
-/* ---------- personalized OS: live clock, greeting, quick apps ---------- */
-function tickClock(){
-  var now=new Date(), h=now.getHours(), hi=lang==="hi";
-  var time=now.toLocaleTimeString(hi?"hi-IN":"en-IN",{hour:"numeric",minute:"2-digit"});
-  $("osTime").textContent=time;
-  $("heroClock").textContent=time;
-  $("heroDate").textContent=now.toLocaleDateString(hi?"hi-IN":"en-IN",{weekday:"short",day:"numeric",month:"short"});
-  var greet=hi?(h<12?"सुप्रभात":h<17?"नमस्ते":h<21?"शुभ संध्या":"शुभ रात्रि")
-              :(h<12?"Good morning":h<17?"Good afternoon":h<21?"Good evening":"Good night");
-  $("heroGreet").textContent=greet+", Alam";
-  $("heroSub").textContent=hi?"नवादा, बिहार — Eva आपकी calls संभालने के लिए तैयार है।"
-                              :"Nawada, Bihar — Eva is ready to handle your calls.";
-  $("heroChipText").textContent=hi?"Alam • नवादा, बिहार":"Alam • Nawada, Bihar";
-  $("appsTitle").textContent=hi?"जल्दी खोलिए":"Quick apps";
-  $("qaTalk").textContent=t().nav.talk;
-  $("qaCalls").textContent=t().nav.calls;
-  $("qaSettings").textContent=t().nav.settings;
-  $("qaGuide").textContent=t().nav.guide;
-}
-document.querySelectorAll("[data-go]").forEach(function(b){
-  b.addEventListener("click",function(){showScreen(b.getAttribute("data-go"));});
-});
-setInterval(tickClock,20000);
-
-/* ---------- language ---------- */
-function applyLang(){
-  document.documentElement.lang=lang;
-  $("topSub").textContent=t().topSub;
-  document.querySelectorAll("[data-nav]").forEach(function(el){
-    el.textContent=t().nav[el.getAttribute("data-nav")];
-  });
-  $("langHi").setAttribute("aria-pressed",lang==="hi"?"true":"false");
-  $("langEn").setAttribute("aria-pressed",lang==="en"?"true":"false");
-  $("statusTitle").textContent=evaOn?t().onTitle:t().offTitle;
-  $("statusSub").textContent=evaOn?t().onSub:t().offSub;
-  $("statCallsLabel").textContent=t().statCalls;
-  $("statSummaryLabel").textContent=t().statSummary;
-  $("statSpamLabel").textContent=t().statSpam;
-  $("tryTitle").textContent=t().tryTitle;
-  $("trySub").textContent=t().trySub;
-  $("recentTitle").textContent=t().recentTitle;
-  $("seeAllBtn").textContent=t().seeAll;
-  $("demoNote").innerHTML=t().demoNote;
-  $("callsTitle").textContent=t().callsTitle;
-  $("callsSub").textContent=t().callsSub;
-  $("talkTitle").textContent=t().talkTitle;
-  $("talkSub").textContent=t().talkSub;
-  $("micLabel").textContent=t().mic;
-  $("kbdLabel").textContent=t().kbd;
-  $("soundLabel").textContent=soundOn?t().soundOn:t().soundOff;
-  $("sendBtn").textContent=t().send;
-  textInput.placeholder=t().placeholder;
-  $("setTitle").textContent=t().setTitle;
-  $("setSub").textContent=t().setSub;
-  $("whichTitle").textContent=t().whichTitle;
-  $("greetingLabel").textContent=t().greetingLabel;
-  $("greetingHint").textContent=t().greetingHint;
-  $("greetingInput").value=greeting[lang];
-  $("voiceTitle").textContent=t().voiceTitle;
-  $("voiceSub").textContent=t().voiceSub;
-  $("saveBtn").textContent=t().save;
-  $("savedMsg").textContent="";
-  $("setNote").innerHTML=t().setNote;
-  $("guideTitle").textContent=t().guideTitle;
-  $("guideSub").textContent=t().guideSub;
-  $("guideNote").innerHTML=t().guideNote;
-  seedSummaries();
-  renderScenarios(); renderSummaries(); renderWhich(); renderGuide(); renderChips();
-  tickClock(); applyGateLang();
-}
-$("langHi").addEventListener("click",function(){if(lang!=="hi"){lang="hi";stopSpeaking();applyLang();}});
-$("langEn").addEventListener("click",function(){if(lang!=="en"){lang="en";stopSpeaking();applyLang();}});
-
-/* ---------- splash + login gate: mobile number + OTP only ---------- */
-var GATE={
+  greeting:function(n){return "Hello, I'm Eva, "+n+"'s assistant. He is busy right now. Please tell me your work and I will pass it on to him.";}
+},
 hi:{
-  chip:"सुरक्षित login", splashTag:"आपकी call assistant — call उठाए, बात करे, summary दे।", skip:"आगे बढ़िए →",
-  brandSub:"Alam • नवादा, बिहार",
-  loginTitle:"नमस्ते, Alam", loginSub:"सिर्फ़ mobile number डालिए — OTP आएगा, password की झंझट ही नहीं।",
+  langBrandSub:"आपकी AI call assistant", langTitle:"अपनी भाषा चुनिए",
+  langSub:"Eva आपसे इसी भाषा में बात करेगी। बाद में बदल सकते हैं।", continueBtn:"आगे बढ़िए",
+  phoneTitle:"आपको किस number पर calls आती हैं?",
+  phoneSub:"Eva इसी number पर आने वाली calls उठाएगी। यह आपका ही number है, यह पक्का करने के लिए OTP भेजेंगे।",
   phoneLabel:"Mobile number", sendOtp:"OTP भेजिए",
   phoneError:"सही 10 अंकों का mobile number डालिए (6, 7, 8 या 9 से शुरू)।",
-  foot:"Login करते ही आप Eva की शर्तों से सहमत होते हैं। आपका number सिर्फ़ login के लिए है।",
-  loginDemo:"<strong>Demo है:</strong> अभी असली SMS नहीं जाएगा — OTP अगले screen पर demo के लिए दिखेगा। असली app में OTP SMS service से सीधे आपके number पर आएगा।",
-  otpBrandSub:"OTP से पुष्टि कीजिए", otpTitle:"OTP डालिए",
-  otpSent:function(m){return "OTP भेज दिया गया है <b>"+m+"</b> पर। नीचे 6 अंकों का code डालिए।";},
-  verify:"पुष्टि करके अंदर जाइए", change:"Number बदलिए", resend:"OTP फिर भेजिए",
+  phoneDemo:"<strong>Demo है:</strong> असली SMS नहीं जाएगा। OTP अगले screen पर दिखेगा। असली app में OTP SMS से आपके number पर आएगा।",
+  otpTitle:"OTP डालिए",
+  otpSent:function(m){return "हमने 6 अंकों का OTP <b>+91 "+m+"</b> पर भेजा है।";},
+  verify:"पुष्टि कीजिए", changeNumber:"Number बदलिए", resend:"OTP फिर भेजिए",
   resendIn:function(s){return "OTP फिर भेजिए ("+s+"s)";},
   expiry:function(s){return "OTP बचेगा: <b>"+s+"</b>";}, expired:"OTP expire हो गया — नया OTP मँगाइए।",
   attempts:function(n){return "बची कोशिशें: <b>"+n+"</b>";},
   otpIncomplete:"पूरा 6 अंकों का OTP डालिए।",
   otpWrong:function(n){return "ग़लत OTP है। "+n+" कोशिश और बची है, ध्यान से डालिए।";},
   otpLocked:"3 बार ग़लत OTP — सुरक्षा के लिए यह code lock हो गया। नया OTP मँगाइए।",
-  otpDemo:function(code){return "<strong>Demo OTP:</strong> <b style=\"font-size:1.25rem;letter-spacing:.18em\">"+code+"</b><br>असली app में यह SMS से आता और screen पर कभी नहीं दिखता।";},
-  otpFoot:"OTP किसी को न बताएँ — Eva या कोई bank कभी call करके OTP नहीं माँगेगा।",
-  successTitle:"Login हो गया!", successSub:"Eva आपका स्वागत करती है, Alam।",
-  welcome:"नमस्ते Alam, Eva में आपका स्वागत है। मैं आपकी calls संभालने के लिए तैयार हूँ।",
-  secTitle:"Login और सुरक्षा", logout:"Logout कीजिए",
-  security:[
-    ["shield","Password है ही नहीं","चोरी होने या भूलने का डर खत्म — सिर्फ़ आपका number, सिर्फ़ आपका OTP।"],
-    ["clock","OTP 5 minute में expire","पुराना OTP किसी काम का नहीं रहता, कोई बाद में इस्तेमाल नहीं कर सकता।"],
-    ["lock","3 ग़लत कोशिश = lock","कोई अंदाज़े से OTP डालकर अंदर नहीं घुस सकता।"],
-    ["eye","OTP कभी share न करें","Eva call करके कभी OTP नहीं माँगेगी — माँगे तो वह धोखा है।"]
-  ]
-},
-en:{
-  chip:"Secure login", splashTag:"Your call assistant — answers calls, talks, and gives you the summary.", skip:"Continue →",
-  brandSub:"Alam • Nawada, Bihar",
-  loginTitle:"Hello, Alam", loginSub:"Just enter your mobile number — an OTP will come. No password hassle at all.",
-  phoneLabel:"Mobile number", sendOtp:"Send OTP",
-  phoneError:"Enter a correct 10-digit mobile number (starting with 6, 7, 8 or 9).",
-  foot:"By logging in you agree to Eva's terms. Your number is only used for login.",
-  loginDemo:"<strong>This is a demo:</strong> no real SMS is sent yet — the OTP will be shown on the next screen for the demo. In the real app the OTP comes by SMS straight to your number.",
-  otpBrandSub:"Confirm with OTP", otpTitle:"Enter the OTP",
-  otpSent:function(m){return "OTP sent to <b>"+m+"</b>. Enter the 6-digit code below.";},
-  verify:"Verify and enter", change:"Change number", resend:"Resend OTP",
-  resendIn:function(s){return "Resend OTP ("+s+"s)";},
-  expiry:function(s){return "OTP valid for: <b>"+s+"</b>";}, expired:"OTP expired — request a new one.",
-  attempts:function(n){return "Tries left: <b>"+n+"</b>";},
-  otpIncomplete:"Enter the full 6-digit OTP.",
-  otpWrong:function(n){return "Wrong OTP. "+n+" tries left — please check and re-enter.";},
-  otpLocked:"3 wrong tries — this code is locked for your security. Request a new OTP.",
-  otpDemo:function(code){return "<strong>Demo OTP:</strong> <b style=\"font-size:1.25rem;letter-spacing:.18em\">"+code+"</b><br>In the real app this arrives by SMS and never shows on screen.";},
-  otpFoot:"Never share your OTP — Eva or any bank will never call and ask for it.",
-  successTitle:"You're in!", successSub:"Eva welcomes you, Alam.",
-  welcome:"Hello Alam, welcome to Eva. I am ready to handle your calls.",
-  secTitle:"Login and security", logout:"Log out",
-  security:[
-    ["shield","There is no password","Nothing to steal or forget — only your number, only your OTP."],
-    ["clock","OTP expires in 5 minutes","An old OTP becomes useless; nobody can use it later."],
-    ["lock","3 wrong tries = locked","Nobody can guess their way in with random OTPs."],
-    ["eye","Never share your OTP","Eva will never call and ask for it — if someone does, it is fraud."]
-  ]
+  otpDemo:function(c){return "<strong>Demo OTP:</strong> <b style=\"font-size:1.3rem;letter-spacing:.2em\">"+c+"</b><br>असली app में यह SMS से आता है और screen पर कभी नहीं दिखता।";},
+  nameTitle:"आपका नाम", nameSub:"Eva आपकी call उठाते समय यही नाम बोलेगी।",
+  nameLabel:"पूरा नाम", nameError:"कृपया अपना नाम लिखिए।",
+  avatarTitle:"अपना avatar चुनिए", avatarSub:"Eva में आप ऐसे दिखेंगे।",
+  permTitle:"Calls की अनुमति दीजिए", permSub:"Eva को आपकी तरफ से call उठाने की अनुमति चाहिए।",
+  permPoints:[
+    ["आपकी calls उठाए","जब आप busy हों या phone न उठाएँ, Eva विनम्रता से call उठाएगी।"],
+    ["बात करके note करे","Eva caller का नाम और काम पूछकर note कर लेगी।"],
+    ["Summary भेजे","हर call की छोटी summary Chats में मिलेगी।"]
+  ],
+  permDemo:"<strong>Demo है:</strong> यह सिर्फ़ demo permission screen है। असली call उठाने के लिए telephony service (call forwarding / virtual number) लगेगी — वह असली app के साथ आएगी।",
+  allow:"अनुमति दीजिए", notNow:"अभी नहीं",
+  permSheetTitle:"Eva को calls उठाने की अनुमति दें?",
+  permSheetBody:"Eva AI +91 {phone} पर आने वाली calls उठाना और Chats में summary दिखाना चाहती है।",
+  permSheetAllow:"अनुमति दीजिए", permSheetDeny:"अनुमति न दें",
+  welcomeTitle:function(n){return "स्वागत है, "+n+"!";},
+  welcomeSub:"Eva तैयार है। वह आपकी calls उठाएगी, विनम्रता से बात करेगी और summary यहीं भेजेगी।",
+  getStarted:"शुरू कीजिए",
+  chatsSub:"Eva ने आपकी जो calls संभालीं", on:"चालू", off:"बंद",
+  demoCall:"Demo incoming call करके देखिए",
+  assistantOffError:"आपकी AI Assistant बंद है। You tab से चालू कीजिए, फिर demo call चलाइए।",
+  summary:"Summary", eva:"Eva", justNow:"अभी-अभी",
+  assistantOnTitle:"AI Assistant चालू है", assistantOnSub:"Eva आपकी calls उठा रही है",
+  assistantOffTitle:"AI Assistant बंद है", assistantOffSub:"Calls सीधे आपके पास आएँगी",
+  navChats:"Chats", navYou:"You", ownerEntry:"सिर्फ़ Alam के लिए",
+  menu:[
+    ["instructions","Your Instructions","Eva को बताइए call कैसे उठाए"],
+    ["health","Assistant Health Check","जाँचिए Eva ठीक चल रही है"],
+    ["silent","Silent Mode","रात में Eva चुपचाप call उठाए"],
+    ["voice","Voice & Language","Assistant preferences"],
+    ["addresses","Your Addresses","जो पते Eva caller को बता सके"],
+    ["whatsapp","WhatsApp Updates","Call summary WhatsApp पर"],
+    ["account","Account Data","Privacy, terms, logout"],
+    ["help","Help Center","आम सवालों के जवाब"],
+    ["invite","Invite a Friend","Eva किसी अपने को दीजिए"]
+  ],
+  save:"Save कीजिए", saved:"Save हो गया ✓",
+  instrTitle:"Your Instructions", instrSub:"Eva हर call पर इन instructions का पालन करेगी। जैसे: आप कब free हैं, delivery वाले को क्या कहना है, और क्या कभी नहीं बताना है।",
+  instrPlaceholder:"उदाहरण: मैं शाम 6 बजे के बाद free हूँ। Parcel के लिए शाम को आने को कहिए। मेरा घर का पता कभी न बताएँ।",
+  healthTitle:"Assistant Health Check", healthSub:"एक छोटी जाँच कि Eva आपकी calls उठाने के लिए तैयार है।",
+  healthItems:[
+    ["Assistant चालू है","Eva आने वाली calls उठा सकती है"],
+    ["Number पक्का है","आपका number OTP से confirm है"],
+    ["Call permission","Eva को call उठाने की अनुमति है"],
+    ["आवाज़ तैयार है","Eva बोल और सुन सकती है"],
+    ["Summary","Call summary आपके Chats में पहुँचती है"]
+  ],
+  healthOff:"Assistant बंद है — You tab से चालू कीजिए",
+  healthNoPerm:"इस demo में permission नहीं दी गई",
+  healthOk:"ठीक है", healthFix:"ध्यान दीजिए",
+  runCheck:"फिर से जाँचिए", checking:"जाँच हो रही है…",
+  silentTitle:"Silent Mode", silentSub:"Silent समय में Eva चुपचाप call उठाएगी और सिर्फ़ summary भेजेगी — phone नहीं बजेगा।",
+  silentToggle:"Silent Mode", silentToggleSub:"चुपचाप उठाए, सिर्फ़ summary",
+  silentFrom:"कब से", silentTo:"कब तक",
+  voiceTitle:"Assistant Preferences", voiceSub:"Eva की आवाज़ और call पर बोलने की मुख्य भाषा चुनिए।",
+  voiceLabel:"Eva की आवाज़",
+  voices:[["female-warm","महिला · Warm","दोस्ताना और साफ़"],["female-soft","महिला · Soft","शांत और नरम"],["male-clear","पुरुष · Clear","स्थिर और औपचारिक"]],
+  primaryLangLabel:"मुख्य भाषा",
+  primaryLangs:[["hi","हिंदी","Eva पहले हिंदी बोलेगी"],["en","English","Eva पहले English बोलेगी"]],
+  addrTitle:"Your Addresses", addrSub:"Eva ये पते caller को तभी बताएगी जब आप Your Instructions में अनुमति देंगे।",
+  addrName:"नाम (जैसे घर, दुकान)", addrText:"पूरा पता", addAddr:"पता जोड़िए",
+  addrEmpty:"अभी कोई पता नहीं जोड़ा गया।", addrError:"नाम और पता दोनों भरिए।",
+  waTitle:"WhatsApp Updates", waSub:"Call खत्म होते ही हर call की summary WhatsApp पर पाइए।",
+  waToggle:"WhatsApp updates", waToggleSub:function(p){return "Summary +91 "+p+" पर जाएगी";},
+  waDemo:"<strong>Demo है:</strong> इस page से असली WhatsApp message नहीं जाता। असली app में summary आपके WhatsApp पर आएगी।",
+  accountTitle:"Account Data", accountSub:"आपका account, privacy और terms।",
+  privacy:"Privacy Policy", terms:"Terms of Service", logout:"Logout", deleteAccount:"Account delete कीजिए",
+  privacyBody:"<p>Eva आपका mobile number सिर्फ़ login और उसी number पर call उठाने के लिए इस्तेमाल करती है।</p><p>Call summary आपके account में रहती है ताकि आप Chats में पढ़ सकें। Eva आपका number या call की जानकारी कभी नहीं बेचती।</p><p>इस demo में कुछ भी इस page से बाहर नहीं जाता — कोई असली call, SMS या WhatsApp message नहीं भेजा जाता।</p>",
+  termsBody:"<p>Eva एक AI assistant है। वह विनम्रता से call उठाती है, note करती है और आपको summary देती है।</p><p>कृपया Eva का इस्तेमाल किसी ग़लत काम के लिए न करें। ज़रूरी calls हमेशा खुद confirm कर लीजिए।</p><p>यह demo version है। असली call उठाने के लिए telephony service लगेगी, जो असली app और उसके plan के साथ आएगी।</p>",
+  logoutTitle:"Logout करें?", logoutBody:"आप शुरू वाले screen पर वापस जाएँगे। Number और OTP से फिर login कर सकते हैं।",
+  deleteTitle:"Account delete करें?", deleteBody:"आपका account, instructions और call summary delete हो जाएँगे। यह वापस नहीं होगा।",
+  cancel:"रद्द कीजिए", confirmLogout:"Logout", confirmDelete:"Delete कीजिए",
+  helpTitle:"Help Center", helpSub:"आम सवाल, आसान जवाब।",
+  faqs:[
+    ["Eva मेरी calls कैसे उठाती है?","जब call आए और आप busy हों या phone न उठाएँ, Eva call उठाकर विनम्रता से बात करती है, caller का नाम और काम note करती है और summary Chats में भेज देती है।"],
+    ["क्या Eva हर call उठाएगी?","सिर्फ़ तब जब आपकी AI Assistant चालू हो। You tab से कभी भी बंद कर दीजिए, calls सीधे आपके पास आएँगी।"],
+    ["क्या मेरा OTP सुरक्षित है?","हाँ। Password है ही नहीं। OTP 5 minute में expire होता है और 3 ग़लत कोशिश पर lock हो जाता है। OTP किसी को न बताएँ — Eva कभी call करके OTP नहीं माँगेगी।"],
+    ["यह demo क्यों है?","यह page पूरा app अनुभव दिखाता है। असली phone call उठाने के लिए telephony service (call forwarding / virtual number) लगती है, जो असली app में जुड़ेगी।"]
+  ],
+  inviteTitle:"Invite a Friend", inviteSub:"अपना invite code share कीजिए। जब आपका दोस्त Eva से जुड़ेगा, असली app में दोनों को welcome gift मिलेगा।",
+  inviteCodeLabel:"आपका invite code", copyCode:"Code copy कीजिए", copied:"Code copy हो गया ✓",
+  ownerBadge:"OWNER · सिर्फ़ ALAM", ownerTitle:"Owner panel",
+  ownerSub:"यह आपकी अलग owner view है। User को सिर्फ़ साफ़ Chats + You app दिखता है।",
+  ownCalls:"Calls संभाली", ownSpam:"Spam रोका", ownUsers:"Users (demo)",
+  ownerRows:function(s){
+    return [
+      ["Assistant status", s.assistantOn?"चालू — calls उठा रही है":"बंद"],
+      ["Owner account", s.name+" · +91 "+(s.phone||"—")],
+      ["मुख्य भाषा", s.primaryLang==="hi"?"हिंदी":"English"],
+      ["Silent Mode", s.silent?("चालू · "+s.silentFrom+" – "+s.silentTo):"बंद"]
+    ];
+  },
+  ownerDemo:"<strong>Demo numbers:</strong> ये गिनती इस page की demo calls से है। असली user और call data यहाँ तब दिखेगा जब असली app और telephony service जुड़ेगी।",
+  ownerBack:"User view पर वापस",
+  ownerSheetTitle:"Owner mode — सिर्फ़ Alam के लिए",
+  ownerSheetBody:"इससे आपका अलग owner panel खुलेगा। आम user को यह कभी नहीं दिखता। इस demo में सिर्फ़ demo numbers दिखेंगे।",
+  ownerSheetEnter:"Owner panel खोलिए",
+  callLabel:"Eva AI Assistant", incoming:"Call आ रही है…", connecting:"Eva call उठा रही है…",
+  speaker:"Speaker", mute:"Mute", end:"End", callEnded:"Call खत्म — summary Chats में जुड़ गई",
+  chats:[
+    {id:"delivery",name:"Delivery वाला",number:"+91 98XXX XX210",initial:"D",tag:"Delivery",time:"10:24 AM",unread:true,
+     preview:"Parcel आया था — वह शाम 6 बजे के बाद फिर आएगा।",
+     summary:"Delivery boy Ramesh का parcel आया था। वह शाम 6 बजे के बाद फिर आएगा।",
+     action:"करना है: शाम को parcel लेना है।",
+     lines:[["caller","मैडम, मैं delivery boy बोल रहा हूँ। आपका parcel आया है, घर पर कोई है क्या?"],
+            ["eva","धन्यवाद। Alam जी अभी बाहर हैं। कृपया शाम 6 बजे के बाद आइए। आपका नाम बता दीजिए, मैं उन्हें बता दूँगी।"],
+            ["caller","मेरा नाम Ramesh है। मैं शाम को फिर आ जाऊँगा।"],
+            ["eva","ठीक है Ramesh जी, मैंने note कर लिया है। धन्यवाद!"]]},
+    {id:"customer",name:"Customer की call",number:"+91 97XXX XX845",initial:"C",tag:"Customer",time:"कल",unread:true,
+     preview:"Sunil कल सुबह बात करना चाहते हैं।",
+     summary:"Customer Sunil ने call किया था। वह कल सुबह Alam से बात करना चाहते हैं।",
+     action:"करना है: कल सुबह Sunil को call करना है।",
+     lines:[["caller","नमस्ते, मुझे Alam जी से एक काम के बारे में बात करनी थी। वह कब free होंगे?"],
+            ["eva","नमस्ते, मैं Eva हूँ, Alam जी की assistant। वह अभी busy हैं। आप अपना काम बता दीजिए, मैं note करके उन्हें बता दूँगी और वह आपको वापस call कर लेंगे।"],
+            ["caller","मेरा नाम Sunil है। कल सुबह बात हो जाए तो अच्छा रहेगा।"],
+            ["eva","धन्यवाद Sunil जी। मैंने note कर लिया है — कल सुबह Alam जी आपको call करेंगे।"]]},
+    {id:"spam",name:"Unknown number",number:"+91 140XX XXXXX",initial:"?",tag:"Spam रोका",warn:true,time:"कल",unread:false,
+     preview:"Loan वाली spam call — Eva ने मना करके खत्म कर दी।",
+     summary:"Loan बेचने वाली spam call थी। Eva ने मना करके call खत्म कर दी।",
+     action:"करना है: कुछ नहीं — Eva ने संभाल लिया।",
+     lines:[["caller","Sir, aapke liye special loan offer hai! Sirf aaj ke liye, turant haan boliye!"],
+            ["eva","धन्यवाद, हमें loan की ज़रूरत नहीं है। कृपया इस number पर दोबारा call न करें।"],
+            ["system","Eva ने spam call पहचानकर विनम्रता से खत्म कर दी।"]]}
+  ],
+  greeting:function(n){return "नमस्ते, मैं Eva हूँ, "+n+" जी की assistant। वह अभी busy हैं। आप अपना काम बता दीजिए, मैं उन्हें बता दूँगी।";}
 }};
-var SEC_ICONS={
-  shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg>',
-  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
-  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
-  eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 8.5 4.5 10 6a13.6 13.6 0 0 1-3.2 3.4M6.6 7.2A13.4 13.4 0 0 0 2 12c1.5 1.5 5 6 10 6 1.5 0 2.9-.4 4.1-1"/></svg>'
-};
-function g(){return GATE[lang];}
-var gateStep="splash", phoneDigits="", demoOtp="", otpExpiryAt=0, otpAttempts=3, resendAt=0, otpLocked=false;
-var otpInputs=Array.prototype.slice.call(document.querySelectorAll("#otpBoxes input"));
-function maskedPhone(){
-  if(phoneDigits.length!==10)return "+91 ••••• •••••";
-  return "+91 "+phoneDigits.slice(0,2)+"••• ••"+phoneDigits.slice(7);
-}
-function renderSecurityList(el){
-  el.innerHTML="";
-  g().security.forEach(function(item){
-    var li=document.createElement("li");
-    var ic=document.createElement("span");ic.className="sec-ic";ic.innerHTML=SEC_ICONS[item[0]];
-    var div=document.createElement("div");
-    var b=document.createElement("b");b.textContent=item[1];
-    var s=document.createElement("span");s.textContent=item[2];
-    div.appendChild(b);div.appendChild(s);
-    li.appendChild(ic);li.appendChild(div);
-    el.appendChild(li);
-  });
-}
-function applyGateLang(){
-  $("gateChip").textContent=g().chip;
-  $("splashTag").textContent=g().splashTag;
-  $("splashSkip").textContent=g().skip;
-  $("gateLangHi").setAttribute("aria-pressed",lang==="hi"?"true":"false");
-  $("gateLangEn").setAttribute("aria-pressed",lang==="en"?"true":"false");
-  $("gateBrandSub").textContent=g().brandSub;
-  $("loginTitle").textContent=g().loginTitle;
-  $("loginSub").textContent=g().loginSub;
-  $("phoneLabel").textContent=g().phoneLabel;
-  $("sendOtpLabel").textContent=g().sendOtp;
-  $("gateFoot").textContent=g().foot;
-  $("loginDemoNote").innerHTML=g().loginDemo;
-  $("otpBrandSub").textContent=g().otpBrandSub;
-  $("otpTitle").textContent=g().otpTitle;
-  $("verifyLabel").textContent=g().verify;
-  $("changeNumberBtn").textContent=g().change;
-  $("otpFoot").textContent=g().otpFoot;
-  $("successTitle").textContent=g().successTitle;
-  $("successSub").textContent=g().successSub;
-  $("secTitle").textContent=g().secTitle;
-  $("logoutBtn").textContent=g().logout;
-  $("secNumber").textContent=maskedPhone();
-  renderSecurityList($("loginSecurity"));
-  renderSecurityList($("secList"));
-  if(gateStep==="otp"&&demoOtp){
-    $("otpSent").innerHTML=g().otpSent(maskedPhone());
-    $("otpDemoNote").innerHTML=g().otpDemo(demoOtp);
-    updateOtpMeta();
-  }
-}
-function showGateStep(name){
-  gateStep=name;
-  ["splash","login","otp"].forEach(function(n){
-    $("gate-"+n).classList.toggle("active",n===name);
-  });
-  $("gate").scrollTop=0;
-}
-var splashTimer=setTimeout(function(){ if(gateStep==="splash")showGateStep("login"); },2600);
-$("splashSkip").addEventListener("click",function(){clearTimeout(splashTimer);showGateStep("login");});
-$("gateLangHi").addEventListener("click",function(){if(lang!=="hi"){lang="hi";stopSpeaking();applyLang();}});
-$("gateLangEn").addEventListener("click",function(){if(lang!=="en"){lang="en";stopSpeaking();applyLang();}});
+function t(){return T[state.lang];}
+function initial(){return (state.name.trim()[0]||"A").toUpperCase();}
+function maskPhone(p){return p?p.slice(0,5)+" "+p.slice(5):"••••• •••••";}
 
+/* ---------- chats data ---------- */
+var chats=[];
+function seedChats(){
+  chats=t().chats.map(function(c){
+    return {id:c.id,name:c.name,number:c.number,initial:c.initial,tag:c.tag,warn:!!c.warn,
+            time:c.time,unread:c.unread,preview:c.preview,summary:c.summary,action:c.action,lines:c.lines};
+  });
+}
+seedChats();
+
+/* ---------- navigation ---------- */
+var SCREENS=["language","phone","otp","name","avatar","permission","welcome","chats","chat-detail","you","sub","owner","call"];
+var current="language";
+function show(name){
+  current=name;
+  SCREENS.forEach(function(n){$("screen-"+n).classList.toggle("active",n===name);});
+  var main=$("main");main.scrollTop=0;
+  var nav=$("bottomNav");
+  if(name==="chats"||name==="you"){
+    nav.classList.add("show");
+    nav.querySelectorAll("button").forEach(function(b){
+      if(b.getAttribute("data-tab")===name)b.setAttribute("aria-current","page");
+      else b.removeAttribute("aria-current");
+    });
+  }else nav.classList.remove("show");
+}
+document.querySelectorAll("[data-back]").forEach(function(b){
+  b.addEventListener("click",function(){show(b.getAttribute("data-back"));});
+});
+$("bottomNav").querySelectorAll("button").forEach(function(b){
+  b.addEventListener("click",function(){show(b.getAttribute("data-tab"));});
+});
+
+/* ---------- sheet ---------- */
+var sheetPrimaryFn=null, sheetSecondaryFn=null;
+function openSheet(title,body,primaryLabel,secondaryLabel,onPrimary,onSecondary,primaryDanger){
+  $("sheetTitle").textContent=title;
+  $("sheetBody").textContent=body;
+  var p=$("sheetPrimary"),s=$("sheetSecondary");
+  p.textContent=primaryLabel;
+  p.className="btn "+(primaryDanger?"danger":"primary");
+  s.textContent=secondaryLabel;
+  sheetPrimaryFn=onPrimary;sheetSecondaryFn=onSecondary||null;
+  $("sheetBackdrop").classList.add("show");
+  p.focus();
+}
+function closeSheet(){$("sheetBackdrop").classList.remove("show");}
+$("sheetPrimary").addEventListener("click",function(){closeSheet();if(sheetPrimaryFn)sheetPrimaryFn();});
+$("sheetSecondary").addEventListener("click",function(){closeSheet();if(sheetSecondaryFn)sheetSecondaryFn();});
+$("sheetBackdrop").addEventListener("click",function(e){if(e.target===this)closeSheet();});
+
+/* ---------- 1 · language ---------- */
+$("langChoices").querySelectorAll(".choice").forEach(function(b){
+  b.addEventListener("click",function(){
+    state.lang=b.getAttribute("data-lang");
+    $("langChoices").querySelectorAll(".choice").forEach(function(x){
+      x.setAttribute("aria-checked",x===b?"true":"false");
+    });
+    applyLang();
+  });
+});
+$("langContinue").addEventListener("click",function(){show("phone");$("phoneInput").focus();});
+
+/* ---------- 2 · phone ---------- */
 $("phoneInput").addEventListener("input",function(){
   var d=this.value.replace(/\D/g,"").slice(0,10);
   this.value=d.length>5?d.slice(0,5)+" "+d.slice(5):d;
   $("phoneError").classList.remove("show");
 });
-function sendOtp(){
-  demoOtp=String(Math.floor(100000+Math.random()*900000));
-  otpAttempts=3; otpLocked=false;
-  otpExpiryAt=Date.now()+5*60*1000;
-  resendAt=Date.now()+30*1000;
-  otpInputs.forEach(function(inp){inp.value="";inp.disabled=false;inp.classList.remove("filled");});
-  $("verifyBtn").disabled=false;
-  $("otpError").classList.remove("show");
-  $("otpMain").hidden=false;
-  $("otpSuccess").hidden=true;
-  $("otpSent").innerHTML=g().otpSent(maskedPhone());
-  $("otpDemoNote").innerHTML=g().otpDemo(demoOtp);
-  showGateStep("otp");
-  updateOtpMeta();
-  setTimeout(function(){otpInputs[0].focus();},350);
-}
-$("loginForm").addEventListener("submit",function(e){
+$("phoneForm").addEventListener("submit",function(e){
   e.preventDefault();
-  phoneDigits=$("phoneInput").value.replace(/\D/g,"");
-  if(!/^[6-9]\d{9}$/.test(phoneDigits)){
-    var err=$("phoneError");err.textContent=g().phoneError;err.classList.add("show");
-    $("phoneInput").focus();
-    return;
+  var d=$("phoneInput").value.replace(/\D/g,"");
+  if(!/^[6-9]\d{9}$/.test(d)){
+    var err=$("phoneError");err.textContent=t().phoneError;err.classList.add("show");
+    $("phoneInput").focus();return;
   }
-  $("secNumber").textContent=maskedPhone();
-  sendOtp();
-});
-function updateOtpMeta(){
-  if(gateStep!=="otp")return;
-  var left=Math.max(0,otpExpiryAt-Date.now());
-  var mm=Math.floor(left/60000), ss=Math.floor((left%60000)/1000);
-  $("otpExpiry").innerHTML=left>0?g().expiry(mm+":"+(ss<10?"0":"")+ss):"<b>"+g().expired+"</b>";
-  $("otpAttempts").innerHTML=g().attempts(Math.max(0,otpAttempts));
-  var rLeft=Math.ceil((resendAt-Date.now())/1000);
-  var rb=$("resendBtn");
-  if(rLeft>0&&!otpLocked){rb.disabled=true;rb.textContent=g().resendIn(rLeft);}
-  else{rb.disabled=false;rb.textContent=g().resend;}
-}
-setInterval(updateOtpMeta,500);
-otpInputs.forEach(function(inp,i){
-  inp.addEventListener("input",function(){
-    var v=inp.value.replace(/\D/g,"");
-    if(v.length>1){ /* pasted / autofilled code */
-      var digits=v.slice(0,6).split("");
-      otpInputs.forEach(function(box,j){box.value=digits[j]||"";box.classList.toggle("filled",!!box.value);});
-      var next=Math.min(digits.length,5);
-      otpInputs[next].focus();
-      if(digits.length===6)verifyOtp();
-      return;
-    }
-    inp.value=v;
-    inp.classList.toggle("filled",!!v);
-    $("otpError").classList.remove("show");
-    if(v&&i<5)otpInputs[i+1].focus();
-    if(otpInputs.every(function(b){return b.value;}))verifyOtp();
-  });
-  inp.addEventListener("keydown",function(e){
-    if(e.key==="Backspace"&&!inp.value&&i>0){otpInputs[i-1].focus();otpInputs[i-1].value="";otpInputs[i-1].classList.remove("filled");}
-  });
-  inp.addEventListener("paste",function(e){
-    e.preventDefault();
-    var text=(e.clipboardData||window.clipboardData).getData("text").replace(/\D/g,"").slice(0,6);
-    if(!text)return;
-    otpInputs.forEach(function(box,j){box.value=text[j]||"";box.classList.toggle("filled",!!box.value);});
-    otpInputs[Math.min(text.length,5)].focus();
-    if(text.length===6)verifyOtp();
-  });
-});
-function otpFail(msg){
-  var err=$("otpError");err.textContent=msg;err.classList.add("show");
-  var boxes=$("otpBoxes");
-  boxes.classList.remove("shake");void boxes.offsetWidth;boxes.classList.add("shake");
-}
-function verifyOtp(){
-  if(otpLocked)return;
-  var code=otpInputs.map(function(b){return b.value;}).join("");
-  if(code.length<6){otpFail(g().otpIncomplete);return;}
-  if(Date.now()>otpExpiryAt){otpFail(g().expired);updateOtpMeta();return;}
-  if(code===demoOtp){
-    $("otpMain").hidden=true;
-    $("otpSuccess").hidden=false;
-    if(navigator.vibrate)navigator.vibrate(120);
-    setTimeout(function(){
-      $("gate").classList.add("hidden");
-      showScreen("home");
-      speak(g().welcome);
-    },1500);
-    return;
-  }
-  otpAttempts--;
-  otpInputs.forEach(function(b){b.value="";b.classList.remove("filled");});
-  if(otpAttempts<=0){
-    otpLocked=true;
-    otpInputs.forEach(function(b){b.disabled=true;});
-    $("verifyBtn").disabled=true;
-    otpFail(g().otpLocked);
-  }else{
-    otpFail(g().otpWrong(otpAttempts));
-    otpInputs[0].focus();
-  }
-  updateOtpMeta();
-}
-$("otpForm").addEventListener("submit",function(e){e.preventDefault();verifyOtp();});
-$("resendBtn").addEventListener("click",function(){
-  if(Date.now()<resendAt&&!otpLocked)return;
-  sendOtp();
-});
-$("changeNumberBtn").addEventListener("click",function(){
-  showGateStep("login");
-  setTimeout(function(){$("phoneInput").focus();},300);
-});
-$("logoutBtn").addEventListener("click",function(){
-  demoOtp="";otpLocked=false;
-  otpInputs.forEach(function(b){b.value="";b.classList.remove("filled");});
-  $("gate").classList.remove("hidden");
-  showGateStep("login");
+  state.phone=d;
+  startOtp();
+  show("otp");
+  setTimeout(function(){otpInputs[0].focus();},80);
 });
 
-/* ---------- start ---------- */
+/* ---------- 3 · OTP (demo) ---------- */
+var otpCode="",otpExpiryAt=0,otpAttempts=3,otpTimer=null,resendAt=0;
+var otpInputs=Array.prototype.slice.call($("otpBoxes").querySelectorAll("input"));
+function newOtp(){return String(Math.floor(100000+Math.random()*900000));}
+function fmtClock(ms){
+  var s=Math.max(0,Math.ceil(ms/1000));
+  return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2);
+}
+function startOtp(){
+  otpCode=newOtp();otpAttempts=3;
+  otpExpiryAt=Date.now()+5*60*1000;
+  resendAt=Date.now()+30000;
+  otpInputs.forEach(function(i){i.value="";i.classList.remove("filled");});
+  $("otpError").classList.remove("show");
+  $("otpSent").innerHTML=t().otpSent(maskPhone(state.phone));
+  $("otpDemo").innerHTML=t().otpDemo(otpCode);
+  clearInterval(otpTimer);
+  otpTimer=setInterval(tickOtp,500);tickOtp();
+}
+function tickOtp(){
+  var now=Date.now();
+  if(now>=otpExpiryAt){
+    $("otpExpiry").innerHTML=t().expired;
+  }else{
+    $("otpExpiry").innerHTML=t().expiry(fmtClock(otpExpiryAt-now));
+  }
+  $("otpAttempts").innerHTML=t().attempts(Math.max(0,otpAttempts));
+  var rb=$("resendBtn");
+  if(now<resendAt){rb.disabled=true;rb.textContent=t().resendIn(Math.ceil((resendAt-now)/1000));}
+  else{rb.disabled=false;rb.textContent=t().resend;}
+}
+otpInputs.forEach(function(input,idx){
+  input.addEventListener("input",function(){
+    var v=input.value.replace(/\D/g,"");
+    if(v.length>1){ /* paste */
+      v.split("").slice(0,6).forEach(function(ch,i){
+        if(otpInputs[i]){otpInputs[i].value=ch;otpInputs[i].classList.add("filled");}
+      });
+      otpInputs[Math.min(5,v.length-1)].focus();
+      return;
+    }
+    input.value=v;
+    input.classList.toggle("filled",!!v);
+    $("otpError").classList.remove("show");
+    if(v&&idx<5)otpInputs[idx+1].focus();
+  });
+  input.addEventListener("keydown",function(e){
+    if(e.key==="Backspace"&&!input.value&&idx>0)otpInputs[idx-1].focus();
+  });
+});
+$("resendBtn").addEventListener("click",function(){startOtp();otpInputs[0].focus();});
+$("changeNumberBtn").addEventListener("click",function(){show("phone");$("phoneInput").focus();});
+$("otpForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var code=otpInputs.map(function(i){return i.value;}).join("");
+  var err=$("otpError");
+  function fail(msg){
+    err.textContent=msg;err.classList.add("show");
+    var box=$("otpBoxes");box.classList.remove("shake");void box.offsetWidth;box.classList.add("shake");
+  }
+  if(code.length<6){fail(t().otpIncomplete);return;}
+  if(Date.now()>=otpExpiryAt){fail(t().expired);return;}
+  if(otpAttempts<=0){fail(t().otpLocked);return;}
+  if(code!==otpCode){
+    otpAttempts--;tickOtp();
+    fail(otpAttempts<=0?t().otpLocked:t().otpWrong(otpAttempts));
+    return;
+  }
+  clearInterval(otpTimer);
+  show("name");
+  setTimeout(function(){$("nameInput").focus();},80);
+});
+
+/* ---------- 4 · name ---------- */
+$("nameForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var v=$("nameInput").value.trim();
+  if(!v){
+    var err=$("nameError");err.textContent=t().nameError;err.classList.add("show");
+    $("nameInput").focus();return;
+  }
+  state.name=v;
+  renderAvatars();syncProfile();
+  show("avatar");
+});
+
+/* ---------- 5 · avatar ---------- */
+function renderAvatars(){
+  var grid=$("avatarGrid");grid.innerHTML="";
+  AVATARS.forEach(function(av){
+    var b=document.createElement("button");
+    b.type="button";b.className="avatar-opt "+av;
+    b.setAttribute("role","radio");
+    b.setAttribute("aria-checked",state.avatar===av?"true":"false");
+    b.setAttribute("aria-label","Avatar "+av.slice(3).toUpperCase());
+    b.textContent=initial();
+    var tick=document.createElement("span");tick.className="tick";tick.setAttribute("aria-hidden","true");
+    tick.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+    b.appendChild(tick);
+    b.addEventListener("click",function(){
+      state.avatar=av;renderAvatars();syncProfile();
+    });
+    grid.appendChild(b);
+  });
+  var prev=$("avatarPreview");
+  prev.className="big "+state.avatar;prev.textContent=initial();
+  $("avatarPreviewName").textContent=state.name;
+}
+$("avatarContinue").addEventListener("click",function(){show("permission");});
+
+/* ---------- 6 · permission ---------- */
+function goWelcome(){
+  state.loggedIn=true;
+  syncProfile();renderChats();renderYou();
+  var w=$("welcomeAva");w.className="welcome-ava "+state.avatar;w.textContent=initial();
+  $("welcomeTitle").textContent=t().welcomeTitle(state.name);
+  show("welcome");
+  launchConfetti();
+}
+$("allowBtn").addEventListener("click",function(){
+  openSheet(t().permSheetTitle,
+    t().permSheetBody.replace("{phone}",maskPhone(state.phone)),
+    t().permSheetAllow,t().permSheetDeny,
+    function(){state.permission=true;goWelcome();},
+    function(){state.permission=false;});
+});
+$("notNowBtn").addEventListener("click",function(){state.permission=false;goWelcome();});
+$("getStartedBtn").addEventListener("click",function(){show("chats");});
+
+function launchConfetti(){
+  var box=$("confetti");box.innerHTML="";
+  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var colors=["#b8f135","#2fbf9f","#ffd166","#ffffff","#7ef0c9"];
+  for(var i=0;i<70;i++){
+    var p=document.createElement("i");
+    var size=6+Math.random()*7;
+    p.style.left=(Math.random()*100)+"%";
+    p.style.top=(-4+Math.random()*38)+"%";
+    p.style.width=size+"px";p.style.height=(size*0.45)+"px";
+    p.style.background=colors[i%colors.length];
+    p.style.animationDuration=(2.6+Math.random()*1.8)+"s";
+    p.style.animationDelay=(Math.random()*0.5)+"s";
+    box.appendChild(p);
+  }
+  setTimeout(function(){box.innerHTML="";},5200);
+}
+
+/* ---------- chats ---------- */
+function renderChats(){
+  var list=$("chatList");list.innerHTML="";
+  chats.forEach(function(c){
+    var b=document.createElement("button");
+    b.type="button";b.className="chat-item";
+    var av=document.createElement("span");
+    av.className="chat-ava"+(c.warn?" spam":"");av.textContent=c.initial;
+    var grow=document.createElement("span");grow.className="grow";
+    var row1=document.createElement("span");row1.className="row1";
+    var nm=document.createElement("span");nm.className="name";nm.textContent=c.name;
+    var time=document.createElement("time");time.textContent=c.time;
+    row1.appendChild(nm);row1.appendChild(time);
+    var prev=document.createElement("span");prev.className="preview";prev.textContent=c.preview;
+    var tag=document.createElement("span");tag.className="tag"+(c.warn?" warn":"");tag.textContent=c.tag;
+    grow.appendChild(row1);grow.appendChild(prev);grow.appendChild(tag);
+    b.appendChild(av);b.appendChild(grow);
+    if(c.unread){var u=document.createElement("span");u.className="unread";u.setAttribute("aria-label","Unread");b.appendChild(u);}
+    b.addEventListener("click",function(){openChat(c);});
+    list.appendChild(b);
+  });
+  var pill=$("chatsPill");
+  pill.classList.toggle("off",!state.assistantOn);
+  $("chatsPillText").textContent=state.assistantOn?t().on:t().off;
+}
+function openChat(c){
+  c.unread=false;renderChats();
+  $("detailName").textContent=c.name;
+  $("detailMeta").textContent=c.number+" · "+c.time;
+  $("detailSummaryTitle").textContent=t().summary;
+  $("detailSummary").textContent=c.summary;
+  $("detailAction").textContent=c.action;
+  var box=$("detailBubbles");box.innerHTML="";
+  c.lines.forEach(function(l){
+    var d=document.createElement("div");
+    d.className="bubble "+(l[0]==="eva"?"eva":l[0]==="caller"?"caller":"system");
+    if(l[0]!=="system"){
+      var who=document.createElement("span");who.className="who";
+      who.textContent=l[0]==="eva"?t().eva:c.name;
+      d.appendChild(who);
+    }
+    d.appendChild(document.createTextNode(l[1]));
+    box.appendChild(d);
+  });
+  show("chat-detail");
+}
+
+/* ---------- demo call ---------- */
+var demoIdx=0,callTimers=[],callSeconds=0,callClock=null,callLive=false,currentChat=null;
+function clearCall(){
+  callTimers.forEach(clearTimeout);callTimers=[];
+  clearInterval(callClock);callClock=null;
+  document.body.classList.remove("ringing");
+}
+$("demoCallBtn").addEventListener("click",function(){
+  if(!state.assistantOn){
+    var err=$("chatsError");err.textContent=t().assistantOffError;err.classList.add("show");
+    return;
+  }
+  $("chatsError").classList.remove("show");
+  var src=t().chats[demoIdx%t().chats.length];demoIdx++;
+  currentChat={id:src.id+"-"+Date.now(),name:src.name,number:src.number,initial:src.initial,
+    tag:src.tag,warn:!!src.warn,time:t().justNow,unread:true,preview:src.preview,
+    summary:src.summary,action:src.action,lines:src.lines};
+  clearCall();
+  callLive=false;callSeconds=0;
+  $("callLabel").textContent=t().callLabel;
+  $("callCircle").textContent=src.initial;
+  $("callName").textContent=src.name;
+  $("callNumber").textContent=src.number;
+  $("callTimer").textContent=t().incoming;
+  $("callTranscript").innerHTML="";
+  $("speakerLabel").textContent=t().speaker;
+  $("muteLabel").textContent=t().mute;
+  $("endLabel").textContent=t().end;
+  $("speakerBtn").setAttribute("aria-pressed","false");
+  $("muteBtn").setAttribute("aria-pressed","false");
+  show("call");
+  document.body.classList.add("ringing");
+  if(navigator.vibrate)navigator.vibrate([250,150,250]);
+  /* Eva answers after a short ring, like the real assistant. */
+  callTimers.push(setTimeout(answerDemoCall,2600));
+});
+function answerDemoCall(){
+  if(current!=="call")return;
+  document.body.classList.remove("ringing");
+  callLive=true;callSeconds=0;
+  $("callTimer").textContent="00:00";
+  callClock=setInterval(function(){
+    callSeconds++;
+    var m=Math.floor(callSeconds/60),s=callSeconds%60;
+    $("callTimer").textContent=("0"+m).slice(-2)+":"+("0"+s).slice(-2);
+  },1000);
+  var lines=[["eva",t().greeting(state.name)]].concat(currentChat.lines);
+  var i=0;
+  function next(){
+    if(!callLive||current!=="call")return;
+    if(i>=lines.length){endDemoCall();return;}
+    var kind=lines[i][0],text=lines[i][1];i++;
+    var d=document.createElement("div");
+    d.className="bubble "+(kind==="eva"?"eva":kind==="caller"?"caller":"system");
+    if(kind!=="system"){
+      var who=document.createElement("span");who.className="who";
+      who.textContent=kind==="eva"?t().eva:currentChat.name;
+      d.appendChild(who);
+    }
+    d.appendChild(document.createTextNode(text));
+    $("callTranscript").appendChild(d);
+    d.scrollIntoView({behavior:"smooth",block:"nearest"});
+    callTimers.push(setTimeout(next,Math.min(3400,1500+text.length*26)));
+  }
+  next();
+}
+function endDemoCall(){
+  if(!currentChat)return;
+  var wasLive=callLive;
+  callLive=false;clearCall();
+  $("callTimer").textContent=t().callEnded;
+  if(wasLive){
+    chats.unshift(currentChat);
+    renderChats();
+  }
+  currentChat=null;
+  callTimers.push(setTimeout(function(){if(current==="call")show("chats");},1400));
+}
+$("endBtn").addEventListener("click",endDemoCall);
+$("speakerBtn").addEventListener("click",function(){
+  this.setAttribute("aria-pressed",this.getAttribute("aria-pressed")==="true"?"false":"true");
+});
+$("muteBtn").addEventListener("click",function(){
+  this.setAttribute("aria-pressed",this.getAttribute("aria-pressed")==="true"?"false":"true");
+});
+
+/* ---------- you ---------- */
+var MENU_ICONS={
+  instructions:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  health:'<path d="M20 6 9 17l-5-5"/>',
+  silent:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+  voice:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/>',
+  addresses:'<path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/>',
+  whatsapp:'<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/>',
+  account:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>',
+  help:'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+  invite:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>'
+};
+function syncProfile(){
+  var ava=$("youAva");ava.className="ava "+state.avatar;ava.textContent=initial();
+  $("youName").textContent=state.name;
+  $("youNumber").textContent="+91 "+maskPhone(state.phone);
+}
+function renderYou(){
+  syncProfile();
+  $("assistantTitle").textContent=state.assistantOn?t().assistantOnTitle:t().assistantOffTitle;
+  $("assistantSub").textContent=state.assistantOn?t().assistantOnSub:t().assistantOffSub;
+  $("assistantToggle").checked=state.assistantOn;
+  var menu=$("youMenu");menu.innerHTML="";
+  t().menu.forEach(function(item){
+    var b=document.createElement("button");
+    b.type="button";
+    b.innerHTML='<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+MENU_ICONS[item[0]]+'</svg></span>';
+    var grow=document.createElement("span");grow.className="grow";
+    var strong=document.createElement("strong");strong.textContent=item[1];
+    var desc=document.createElement("span");desc.className="desc";desc.textContent=item[2];
+    grow.appendChild(strong);grow.appendChild(desc);
+    var chev=document.createElement("span");chev.className="chev";chev.setAttribute("aria-hidden","true");chev.textContent="›";
+    b.appendChild(grow);b.appendChild(chev);
+    b.addEventListener("click",function(){openSub(item[0]);});
+    menu.appendChild(b);
+  });
+}
+$("assistantToggle").addEventListener("change",function(){
+  state.assistantOn=this.checked;
+  renderYou();renderChats();
+});
+
+/* ---------- subpages ---------- */
+var subBackTo="you";
+$("subBack").addEventListener("click",function(){show(subBackTo);});
+function el(tag,cls,text){
+  var d=document.createElement(tag);
+  if(cls)d.className=cls;
+  if(text!=null)d.textContent=text;
+  return d;
+}
+function savedLine(body){
+  var p=el("p","saved");p.setAttribute("aria-live","polite");body.appendChild(p);return p;
+}
+function openSub(key){
+  subBackTo="you";
+  var body=$("subBody");body.innerHTML="";
+  var tt=t();
+  function head(title,sub){$("subTitle").textContent=title;$("subSub").textContent=sub||"";}
+
+  if(key==="instructions"){
+    head(tt.instrTitle,tt.instrSub);
+    var ta=document.createElement("textarea");
+    ta.value=state.instructions;ta.placeholder=tt.instrPlaceholder;
+    ta.setAttribute("aria-label",tt.instrTitle);ta.style.marginTop="20px";
+    body.appendChild(ta);
+    var msg=savedLine(body);
+    var btn=el("button","btn primary",tt.save);btn.type="button";
+    btn.addEventListener("click",function(){state.instructions=ta.value.trim();msg.textContent=tt.saved;});
+    body.appendChild(btn);
+  }
+  else if(key==="health"){
+    head(tt.healthTitle,tt.healthSub);
+    var list=el("ul","health-list");body.appendChild(list);
+    function renderHealth(checking){
+      list.innerHTML="";
+      var status=[
+        state.assistantOn, true, state.permission, true, true
+      ];
+      var notes=[
+        state.assistantOn?tt.healthItems[0][1]:tt.healthOff,
+        tt.healthItems[1][1]+" · +91 "+maskPhone(state.phone),
+        state.permission?tt.healthItems[2][1]:tt.healthNoPerm,
+        tt.healthItems[3][1], tt.healthItems[4][1]
+      ];
+      tt.healthItems.forEach(function(item,i){
+        var li=document.createElement("li");
+        var st=el("span","st");
+        st.innerHTML=checking
+          ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9"/></svg>'
+          : (status[i]
+            ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>'
+            : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 6v8M12 18h.01"/></svg>');
+        if(!checking&&!status[i]){st.style.background="rgba(255,176,66,.16)";st.style.color="#ffcf87";}
+        var grow=el("span","grow");
+        grow.appendChild(el("strong",null,item[0]));
+        grow.appendChild(el("span",null,checking?tt.checking:notes[i]));
+        li.appendChild(st);li.appendChild(grow);
+        if(!checking)li.appendChild(el("strong",null,status[i]?tt.healthOk:tt.healthFix));
+        list.appendChild(li);
+      });
+    }
+    renderHealth(false);
+    var run=el("button","btn ghost",tt.runCheck);run.type="button";run.style.marginTop="20px";
+    run.addEventListener("click",function(){
+      run.disabled=true;renderHealth(true);
+      setTimeout(function(){renderHealth(false);run.disabled=false;},1100);
+    });
+    body.appendChild(run);
+  }
+  else if(key==="silent"){
+    head(tt.silentTitle,tt.silentSub);
+    var row=el("div","toggle-row");
+    var grow=el("div","grow");
+    grow.appendChild(el("strong",null,tt.silentToggle));
+    grow.appendChild(el("span",null,tt.silentToggleSub));
+    var sw=el("label","switch");
+    var input=document.createElement("input");
+    input.type="checkbox";input.checked=state.silent;
+    input.setAttribute("aria-label",tt.silentToggle);
+    sw.appendChild(input);sw.appendChild(el("i"));
+    row.appendChild(grow);row.appendChild(sw);body.appendChild(row);
+    var times=el("div","time-row");
+    [["silentFrom",tt.silentFrom],["silentTo",tt.silentTo]].forEach(function(cfg){
+      var label=document.createElement("label");
+      label.appendChild(document.createTextNode(cfg[1]));
+      var ti=document.createElement("input");
+      ti.type="time";ti.value=state[cfg[0]];
+      ti.addEventListener("change",function(){state[cfg[0]]=ti.value||state[cfg[0]];});
+      label.appendChild(ti);times.appendChild(label);
+    });
+    body.appendChild(times);
+    var msg2=savedLine(body);
+    input.addEventListener("change",function(){
+      state.silent=input.checked;msg2.textContent=tt.saved;
+    });
+  }
+  else if(key==="voice"){
+    head(tt.voiceTitle,tt.voiceSub);
+    body.appendChild(el("h2",null,tt.voiceLabel)).style.marginTop="22px";
+    var vlist=el("div","choice-list");vlist.style.marginTop="4px";vlist.setAttribute("role","radiogroup");
+    tt.voices.forEach(function(v){
+      var b=choiceBtn(v[1],v[2],state.voice===v[0],function(){
+        state.voice=v[0];openSub("voice");
+      });
+      vlist.appendChild(b);
+    });
+    body.appendChild(vlist);
+    var lh=el("h2",null,tt.primaryLangLabel);lh.style.marginTop="28px";body.appendChild(lh);
+    var llist=el("div","choice-list");llist.style.marginTop="4px";llist.setAttribute("role","radiogroup");
+    tt.primaryLangs.forEach(function(v){
+      var b=choiceBtn(v[1],v[2],state.primaryLang===v[0],function(){
+        state.primaryLang=v[0];openSub("voice");
+      });
+      llist.appendChild(b);
+    });
+    body.appendChild(llist);
+  }
+  else if(key==="addresses"){
+    head(tt.addrTitle,tt.addrSub);
+    var listBox=el("div");body.appendChild(listBox);
+    function renderAddr(){
+      listBox.innerHTML="";
+      if(!state.addresses.length){
+        listBox.appendChild(el("p","sub",tt.addrEmpty));
+        return;
+      }
+      state.addresses.forEach(function(a){
+        var card=el("div","addr-card");
+        card.appendChild(el("strong",null,a.name));
+        card.appendChild(el("span",null,a.text));
+        listBox.appendChild(card);
+      });
+    }
+    renderAddr();
+    var nameL=el("label","field-label",tt.addrName);body.appendChild(nameL);
+    var nameWrap=el("div","text-field");
+    var nameIn=document.createElement("input");nameIn.type="text";
+    nameWrap.appendChild(nameIn);body.appendChild(nameWrap);
+    var addrL=el("label","field-label",tt.addrText);body.appendChild(addrL);
+    var addrTa=document.createElement("textarea");addrTa.style.minHeight="88px";
+    body.appendChild(addrTa);
+    var err=el("p","error");err.setAttribute("role","alert");body.appendChild(err);
+    var add=el("button","btn primary",tt.addAddr);add.type="button";add.style.marginTop="20px";
+    add.addEventListener("click",function(){
+      if(!nameIn.value.trim()||!addrTa.value.trim()){
+        err.textContent=tt.addrError;err.classList.add("show");return;
+      }
+      err.classList.remove("show");
+      state.addresses.push({name:nameIn.value.trim(),text:addrTa.value.trim()});
+      nameIn.value="";addrTa.value="";renderAddr();
+    });
+    body.appendChild(add);
+  }
+  else if(key==="whatsapp"){
+    head(tt.waTitle,tt.waSub);
+    var row2=el("div","toggle-row");
+    var grow2=el("div","grow");
+    grow2.appendChild(el("strong",null,tt.waToggle));
+    grow2.appendChild(el("span",null,tt.waToggleSub(maskPhone(state.phone))));
+    var sw2=el("label","switch");
+    var input2=document.createElement("input");
+    input2.type="checkbox";input2.checked=state.whatsapp;
+    input2.setAttribute("aria-label",tt.waToggle);
+    sw2.appendChild(input2);sw2.appendChild(el("i"));
+    row2.appendChild(grow2);row2.appendChild(sw2);body.appendChild(row2);
+    var note=el("p","demo-note");note.innerHTML=tt.waDemo;body.appendChild(note);
+    var msg3=savedLine(body);
+    input2.addEventListener("change",function(){
+      state.whatsapp=input2.checked;msg3.textContent=tt.saved;
+    });
+  }
+  else if(key==="account"){
+    head(tt.accountTitle,tt.accountSub);
+    var menu=el("nav","menu");
+    function menuBtn(label,fn,danger){
+      var b=document.createElement("button");b.type="button";
+      var grow=el("span","grow");
+      var strong=el("strong",danger?"danger-text":null,label);
+      grow.appendChild(strong);b.appendChild(grow);
+      var chev=el("span","chev","›");chev.setAttribute("aria-hidden","true");b.appendChild(chev);
+      b.addEventListener("click",fn);
+      menu.appendChild(b);
+    }
+    menuBtn(tt.privacy,function(){openLegal(tt.privacy,tt.privacyBody);});
+    menuBtn(tt.terms,function(){openLegal(tt.terms,tt.termsBody);});
+    menuBtn(tt.logout,function(){
+      openSheet(tt.logoutTitle,tt.logoutBody,tt.confirmLogout,tt.cancel,function(){resetToStart(false);});
+    });
+    menuBtn(tt.deleteAccount,function(){
+      openSheet(tt.deleteTitle,tt.deleteBody,tt.confirmDelete,tt.cancel,function(){resetToStart(true);},null,true);
+    },true);
+    body.appendChild(menu);
+  }
+  else if(key==="help"){
+    head(tt.helpTitle,tt.helpSub);
+    tt.faqs.forEach(function(f){
+      var box=el("div","faq");
+      var b=document.createElement("button");b.type="button";
+      b.appendChild(el("span",null,f[0]));
+      var chev=el("span","chev","›");chev.setAttribute("aria-hidden","true");b.appendChild(chev);
+      b.setAttribute("aria-expanded","false");
+      var bd=el("div","body",f[1]);
+      b.addEventListener("click",function(){
+        var open=box.classList.toggle("open");
+        b.setAttribute("aria-expanded",open?"true":"false");
+      });
+      box.appendChild(b);box.appendChild(bd);body.appendChild(box);
+    });
+  }
+  else if(key==="invite"){
+    head(tt.inviteTitle,tt.inviteSub);
+    var code="EVA-"+state.name.trim().toUpperCase().replace(/[^A-Z]/g,"").slice(0,8);
+    if(code==="EVA-")code="EVA-ALAM";
+    var box2=el("div","invite-code");
+    box2.appendChild(el("span",null,tt.inviteCodeLabel));
+    box2.appendChild(el("b",null,code));
+    body.appendChild(box2);
+    var msg4=savedLine(body);
+    var copy=el("button","btn primary",tt.copyCode);copy.type="button";copy.style.marginTop="6px";
+    copy.addEventListener("click",function(){
+      function done(){msg4.textContent=tt.copied;}
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(code).then(done,done);
+      }else done();
+    });
+    body.appendChild(copy);
+  }
+  show("sub");
+}
+function choiceBtn(title,desc,checked,fn){
+  var b=document.createElement("button");
+  b.type="button";b.className="choice";b.setAttribute("role","radio");
+  b.setAttribute("aria-checked",checked?"true":"false");
+  var grow=el("span","grow");
+  grow.appendChild(el("strong",null,title));
+  grow.appendChild(el("span",null,desc));
+  var check=el("span","check");
+  check.setAttribute("aria-hidden","true");
+  check.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+  b.appendChild(grow);b.appendChild(check);
+  b.addEventListener("click",fn);
+  return b;
+}
+function openLegal(title,html){
+  subBackTo="sub";
+  /* Rebuild account page first so Back returns to it. */
+  openSub("account");
+  subBackTo="sub";
+  $("subTitle").textContent=title;
+  $("subSub").textContent="";
+  var body=$("subBody");body.innerHTML="";
+  var d=el("div","legal");d.innerHTML=html;body.appendChild(d);
+  show("sub");
+  /* Back from legal should reopen Account Data, not loop. */
+  $("subBack").onclick=function(){openSub("account");$("subBack").onclick=null;};
+}
+function resetToStart(deleted){
+  state.loggedIn=false;state.permission=false;
+  if(deleted){
+    state.instructions="";state.addresses=[];state.silent=false;
+    state.assistantOn=true;state.whatsapp=true;
+  }
+  seedChats();demoIdx=0;
+  clearCall();clearInterval(otpTimer);
+  show("language");
+}
+
+/* ---------- owner ---------- */
+$("ownerEntry").addEventListener("click",function(){
+  openSheet(t().ownerSheetTitle,t().ownerSheetBody,t().ownerSheetEnter,t().cancel,function(){
+    renderOwner();show("owner");
+  });
+});
+$("ownerBackBtn").addEventListener("click",function(){show("you");});
+function renderOwner(){
+  var tt=t();
+  $("ownerBadge").textContent=tt.ownerBadge;
+  $("ownerTitle").textContent=tt.ownerTitle;
+  $("ownerSub").textContent=tt.ownerSub;
+  $("ownCalls").textContent=chats.length;
+  $("ownSpam").textContent=chats.filter(function(c){return c.warn;}).length;
+  $("ownUsers").textContent="1";
+  $("ownCallsLabel").textContent=tt.ownCalls;
+  $("ownSpamLabel").textContent=tt.ownSpam;
+  $("ownUsersLabel").textContent=tt.ownUsers;
+  $("ownerDemo").innerHTML=tt.ownerDemo;
+  $("ownerBackBtn").textContent=tt.ownerBack;
+  var rows=$("ownerRows");rows.innerHTML="";
+  tt.ownerRows(state).forEach(function(r){
+    var d=el("div","owner-row");
+    var grow=el("div","grow");
+    grow.appendChild(el("strong",null,r[0]));
+    grow.appendChild(el("span",null,r[1]));
+    d.appendChild(grow);rows.appendChild(d);
+  });
+}
+
+/* ---------- language apply ---------- */
+function applyLang(){
+  var tt=t();
+  document.documentElement.lang=state.lang;
+  $("langBrandSub").textContent=tt.langBrandSub;
+  $("langTitle").textContent=tt.langTitle;
+  $("langSub").textContent=tt.langSub;
+  $("langContinue").textContent=tt.continueBtn;
+  $("phoneTitle").textContent=tt.phoneTitle;
+  $("phoneSub").textContent=tt.phoneSub;
+  $("phoneLabel").textContent=tt.phoneLabel;
+  $("sendOtpBtn").textContent=tt.sendOtp;
+  $("phoneDemo").innerHTML=tt.phoneDemo;
+  $("otpTitle").textContent=tt.otpTitle;
+  $("verifyBtn").textContent=tt.verify;
+  $("changeNumberBtn").textContent=tt.changeNumber;
+  if(state.phone){
+    $("otpSent").innerHTML=tt.otpSent(maskPhone(state.phone));
+    if(otpCode)$("otpDemo").innerHTML=tt.otpDemo(otpCode);
+    tickOtp();
+  }
+  $("nameTitle").textContent=tt.nameTitle;
+  $("nameSub").textContent=tt.nameSub;
+  $("nameLabel").textContent=tt.nameLabel;
+  $("nameContinue").textContent=tt.continueBtn;
+  $("avatarTitle").textContent=tt.avatarTitle;
+  $("avatarSub").textContent=tt.avatarSub;
+  $("avatarContinue").textContent=tt.continueBtn;
+  $("permTitle").textContent=tt.permTitle;
+  $("permSub").textContent=tt.permSub;
+  $("permDemo").innerHTML=tt.permDemo;
+  $("allowBtn").textContent=tt.allow;
+  $("notNowBtn").textContent=tt.notNow;
+  var pp=$("permPoints");pp.innerHTML="";
+  var icons=[
+    '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/>',
+    '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+    '<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/>'
+  ];
+  tt.permPoints.forEach(function(p,i){
+    var li=document.createElement("li");
+    var ic=el("span","ic");
+    ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+icons[i]+'</svg>';
+    var wrap=el("span");
+    wrap.appendChild(el("b",null,p[0]+" — "));
+    wrap.appendChild(document.createTextNode(p[1]));
+    li.appendChild(ic);li.appendChild(wrap);pp.appendChild(li);
+  });
+  $("welcomeSub").textContent=tt.welcomeSub;
+  $("getStartedBtn").textContent=tt.getStarted;
+  $("chatsSub").textContent=tt.chatsSub;
+  $("demoCallLabel").textContent=tt.demoCall;
+  $("navChats").textContent=tt.navChats;
+  $("navYou").textContent=tt.navYou;
+  $("ownerEntryText").textContent=tt.ownerEntry;
+  seedChats();demoIdx=0;
+  renderAvatars();renderChats();renderYou();
+}
+
+/* init */
+$("nameInput").value="Alam";
 applyLang();
-addMsg("eva",t().welcome);
+show("language");
 })();
 </script>
 </body>
