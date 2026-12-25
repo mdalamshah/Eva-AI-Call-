@@ -8,7 +8,7 @@
 <title>Eva AI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:light dark;
@@ -124,7 +124,7 @@ p{line-height:1.5}
 .status-row strong{font-size:1.18rem;display:block;line-height:1.2}
 .status-row span{color:var(--muted)}
 .switch{position:relative;width:62px;height:37px;flex:none}
-.switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
+.switch input{position:absolute;opacity:1;appearance:none;-webkit-appearance:none;background:transparent;border:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
 .switch i{position:absolute;inset:0;border-radius:999px;background:#c3ced4;transition:background .25s;pointer-events:none}
 .switch i::after{content:"";position:absolute;width:29px;height:29px;border-radius:50%;background:#fff;top:4px;left:4px;transition:left .25s cubic-bezier(.3,1.4,.5,1);box-shadow:0 2px 7px rgba(0,0,0,.28)}
 .switch input:checked + i{background:var(--teal)}
@@ -340,6 +340,147 @@ textarea{
   .app-tile{font-size:.8rem}
   .bottom-nav{left:10px;right:10px}
 }
+
+/* ===== professional polish: real buttons, premium cards ===== */
+.btn{border-radius:18px;min-height:56px;letter-spacing:.01em;box-shadow:0 2px 4px rgba(16,24,40,.08),0 14px 28px rgba(10,110,92,.22),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -2px 0 rgba(0,0,0,.14)}
+.btn.primary{background:linear-gradient(165deg,#109a7c,#075e4f 70%)}
+.btn.danger{box-shadow:0 2px 4px rgba(16,24,40,.08),0 14px 28px rgba(201,59,59,.24),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -2px 0 rgba(0,0,0,.14)}
+.btn.ghost{box-shadow:0 1px 2px rgba(16,24,40,.06),0 10px 22px rgba(16,24,40,.07),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn:active{transform:translateY(1px) scale(.99);box-shadow:0 1px 3px rgba(16,24,40,.1),inset 0 1px 0 rgba(255,255,255,.2)}
+@media (hover:hover){.btn:hover{filter:brightness(1.05)}.app-tile:hover{transform:translateY(-3px);border-color:var(--teal)}.card.scen:hover{border-color:var(--teal)}}
+.card,.status-card{border-radius:24px;box-shadow:0 1px 2px rgba(16,24,40,.05),0 16px 34px rgba(16,24,40,.07),inset 0 1px 0 rgba(255,255,255,.55)}
+.app-tile{border-radius:24px;box-shadow:0 1px 2px rgba(16,24,40,.05),0 14px 28px rgba(16,24,40,.07),inset 0 1px 0 rgba(255,255,255,.55)}
+.tile-icon{border-radius:17px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -3px 6px rgba(0,0,0,.18),0 10px 18px rgba(16,24,40,.2)}
+.hero{border-radius:28px}
+.avatar{padding:9px}
+.avatar svg{width:100%;height:100%;display:block}
+
+/* ===== Eva logo ===== */
+.logo-mark{
+  border-radius:30%;display:grid;place-items:center;color:#fff;flex:none;
+  background:linear-gradient(150deg,#17b894,#0a6e5c 55%,#05473a);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -6px 14px rgba(0,0,0,.22),0 18px 38px rgba(5,71,58,.45);
+}
+.logo-mark svg{width:72%;height:72%;display:block}
+.wordmark{font-family:"Sora","Mukta",sans-serif;font-weight:800;letter-spacing:-.04em;line-height:1}
+.wordmark .dot{color:#2fbf9f}
+.wordmark .ai{font-weight:600;opacity:.62;letter-spacing:-.02em}
+
+/* ===== splash + login gate ===== */
+.gate{
+  position:absolute;inset:0;z-index:60;overflow-y:auto;overscroll-behavior:contain;
+  background:
+    radial-gradient(560px 380px at 85% -8%,rgba(47,191,159,.42),transparent 62%),
+    radial-gradient(520px 420px at -15% 108%,rgba(38,110,160,.4),transparent 62%),
+    linear-gradient(165deg,#0d2f31,#07181c 72%);
+  color:#eef6f3;transition:opacity .45s ease,visibility .45s;
+}
+.gate.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.gate-inner{min-height:100%;display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top,0px)) 22px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.gate-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gate .lang-seg{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18)}
+.gate .lang-seg button{color:rgba(238,246,243,.75)}
+.gate .lang-seg button[aria-pressed="true"]{background:#0d8268;color:#fff}
+.gate-secure-chip{display:inline-flex;align-items:center;gap:7px;font-size:.83rem;font-weight:700;color:#b9ecdc;background:rgba(47,191,159,.14);border:1px solid rgba(47,191,159,.35);border-radius:999px;padding:6px 12px}
+.gate-secure-chip svg{width:15px;height:15px}
+.gate-step{display:none;flex:1;flex-direction:column}
+.gate-step.active{display:flex;animation:screenIn .4s cubic-bezier(.22,.9,.3,1)}
+
+/* splash */
+#gate-splash{align-items:center;justify-content:center;text-align:center;padding:30px 0}
+.splash-rings{position:relative;width:196px;height:196px;display:grid;place-items:center;margin-bottom:30px}
+.splash-rings::before,.splash-rings::after{content:"";position:absolute;border-radius:50%;border:1.5px solid rgba(47,191,159,.4)}
+.splash-rings::before{inset:0;animation:ringGrow 2.4s ease-out infinite}
+.splash-rings::after{inset:22px;border-color:rgba(47,191,159,.28);animation:ringGrow 2.4s ease-out .8s infinite}
+@keyframes ringGrow{0%{transform:scale(.82);opacity:0}35%{opacity:1}100%{transform:scale(1.06);opacity:0}}
+.splash-logo{width:118px;height:118px;animation:logoIn .8s cubic-bezier(.2,1.4,.4,1)}
+@keyframes logoIn{from{transform:scale(.6) translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.splash-word{font-size:4.4rem;color:#fff}
+.splash-tag{margin:12px 0 0;color:rgba(238,246,243,.8);font-size:1.08rem;line-height:1.5;max-width:32ch}
+.splash-bar{width:150px;height:5px;border-radius:99px;background:rgba(255,255,255,.16);margin-top:38px;overflow:hidden}
+.splash-bar i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,#2fbf9f,#7ef0c9);animation:barSlide 1.15s ease-in-out infinite}
+@keyframes barSlide{0%{transform:translateX(-110%)}100%{transform:translateX(390%)}}
+.splash-skip{margin-top:20px;background:none;border:0;color:rgba(238,246,243,.65);font-weight:700;min-height:44px;padding:8px 16px}
+
+/* login / otp sheet */
+.gate-brand{display:flex;align-items:center;gap:15px;margin:34px 0 8px}
+.gate-brand .logo-mark{width:64px;height:64px}
+.gate-brand .wordmark{font-size:2.6rem;color:#fff}
+.gate-brand small{display:block;margin-top:3px;color:rgba(238,246,243,.68);font-weight:600;font-size:.92rem}
+.gate-wave{display:flex;align-items:center;gap:5px;height:38px;margin:16px 2px 4px}
+.gate-wave i{flex:1;border-radius:99px;background:linear-gradient(180deg,rgba(126,240,201,.85),rgba(47,191,159,.35));min-height:6px}
+.login-sheet{
+  margin-top:18px;background:var(--panel);color:var(--ink);border-radius:30px;padding:26px 22px 22px;
+  box-shadow:0 30px 70px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.6);
+}
+.login-sheet h2{font-size:1.45rem;margin:0;letter-spacing:-.02em}
+.login-sheet .sheet-sub{color:var(--muted);margin:6px 0 0;line-height:1.5}
+.phone-field{
+  display:flex;align-items:center;gap:10px;margin-top:20px;border:2px solid var(--line);
+  border-radius:18px;padding:4px 16px;background:var(--panel);transition:border-color .2s,box-shadow .2s;
+}
+.phone-field:focus-within{border-color:var(--teal);box-shadow:0 0 0 4px var(--teal-soft)}
+.phone-field .cc{font-weight:800;font-size:1.12rem;color:var(--teal2);border-right:1.5px solid var(--line);padding-right:12px}
+@media (prefers-color-scheme: dark){.phone-field .cc{color:var(--teal)}}
+.phone-field input{flex:1;min-width:0;border:0;outline:0;background:none;min-height:56px;font-size:1.22rem;font-weight:700;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.phone-field input::placeholder{color:var(--muted);font-weight:600;letter-spacing:.02em}
+.field-error{display:none;color:var(--red);font-weight:700;margin:10px 2px 0;line-height:1.4}
+.field-error.show{display:block}
+.login-sheet .btn{margin-top:18px}
+.security-list{margin:20px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:11px}
+.security-list li{display:flex;gap:11px;align-items:flex-start;line-height:1.4;font-size:.95rem}
+.security-list .sec-ic{width:34px;height:34px;border-radius:11px;flex:none;display:grid;place-items:center;background:var(--teal-soft);color:var(--teal2)}
+@media (prefers-color-scheme: dark){.security-list .sec-ic{color:var(--teal)}}
+.security-list svg{width:18px;height:18px}
+.security-list b{display:block}
+.security-list span{color:var(--muted)}
+.demo-otp-note{margin-top:18px;background:var(--amber-soft);border:1px solid rgba(168,106,8,.25);border-radius:16px;padding:12px 14px;font-size:.92rem;line-height:1.5}
+.demo-otp-note strong{color:var(--amber)}
+.gate-foot{text-align:center;color:rgba(238,246,243,.55);font-size:.88rem;margin:20px 8px 0;line-height:1.5}
+
+/* otp */
+.otp-sent{margin-top:14px;background:var(--teal-soft);border-radius:16px;padding:12px 15px;line-height:1.5;font-weight:600}
+.otp-boxes{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:20px}
+.otp-boxes input{
+  width:100%;min-height:62px;text-align:center;font-size:1.5rem;font-weight:800;
+  border:2px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);
+  font-variant-numeric:tabular-nums;transition:border-color .2s,box-shadow .2s,background .2s;
+}
+.otp-boxes input:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 4px var(--teal-soft)}
+.otp-boxes input.filled{border-color:var(--teal);background:var(--teal-soft)}
+.otp-boxes.shake{animation:shake .45s ease}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.otp-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;color:var(--muted);font-weight:600;font-size:.94rem;font-variant-numeric:tabular-nums}
+.otp-meta b{color:var(--ink)}
+.link-btn{background:none;border:0;color:var(--teal2);font-weight:800;min-height:44px;padding:8px 4px}
+@media (prefers-color-scheme: dark){.link-btn{color:var(--teal)}}
+.link-btn:disabled{color:var(--muted);cursor:default}
+.otp-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+.success-mark{width:92px;height:92px;border-radius:50%;margin:8px auto 4px;display:grid;place-items:center;color:#fff;background:linear-gradient(150deg,#17b894,#075e4f);box-shadow:0 18px 40px rgba(10,110,92,.4),inset 0 1px 0 rgba(255,255,255,.4);animation:logoIn .55s cubic-bezier(.2,1.4,.4,1)}
+.success-mark svg{width:46px;height:46px}
+
+/* settings security card */
+.sec-card{border:1px solid var(--line);border-radius:24px;padding:18px;background:var(--panel);box-shadow:var(--card-shadow)}
+.sec-card .who-row{display:flex;align-items:center;gap:13px}
+.sec-card .logo-mark{width:50px;height:50px}
+.sec-card .who-row strong{display:block;font-size:1.08rem}
+.sec-card .who-row span{color:var(--muted);font-variant-numeric:tabular-nums}
+
+@media (min-width:1024px){
+  .gate-inner{max-width:520px;margin:0 auto;width:100%}
+  .splash-word{font-size:5rem}
+}
+@media (max-width:380px){
+  .gate-inner{padding-left:16px;padding-right:16px}
+  .login-sheet{padding:22px 17px 18px}
+  .otp-boxes{gap:6px}
+  .otp-boxes input{min-height:54px;font-size:1.3rem;border-radius:13px}
+  .splash-word{font-size:3.7rem}
+}
+@media (prefers-reduced-motion: reduce){
+  .splash-rings::before,.splash-rings::after,.splash-bar i,.otp-boxes.shake{animation:none!important}
+  .gate{transition:none}
+}
 </style>
 </head>
 <body>
@@ -354,7 +495,7 @@ textarea{
     </span>
   </div>
   <header class="topbar">
-    <div class="avatar" aria-hidden="true">E</div>
+    <div class="avatar" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M18 14v36"/><path d="M18 14h24"/><path d="M18 32h17"/><path d="M18 50h24"/><circle cx="50" cy="32" r="4.5" fill="#7ef0c9" stroke="none"/></svg></div>
     <div class="who"><strong>Eva AI</strong><span id="topSub">Alam के लिए • Assistant</span></div>
     <div class="lang-seg" role="group" aria-label="भाषा / Language">
       <button type="button" id="langHi" aria-pressed="true">हिंदी</button>
@@ -509,6 +650,21 @@ textarea{
         <button class="btn primary" type="button" id="saveBtn" style="margin-top:6px">Save कीजिए</button>
       </div>
 
+      <div class="section">
+        <h2 id="secTitle">Login और सुरक्षा</h2>
+        <div class="sec-card">
+          <div class="who-row">
+            <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M18 14v36"/><path d="M18 14h24"/><path d="M18 32h17"/><path d="M18 50h24"/><circle cx="50" cy="32" r="4.5" fill="#7ef0c9" stroke="none"/></svg></span>
+            <div>
+              <strong id="secWho">Alam</strong>
+              <span id="secNumber">+91 ••••• •••••</span>
+            </div>
+          </div>
+          <ul class="security-list" id="secList"></ul>
+          <button class="btn ghost" type="button" id="logoutBtn" style="margin-top:18px">Logout कीजिए</button>
+        </div>
+      </div>
+
       <p class="note" id="setNote"><strong>ध्यान दीजिए:</strong> यह demo version है, इसलिए settings अभी इसी page में रहेंगी। असली app में ये आपके account में save होंगी और असली calls पर लागू होंगी।</p>
     </section>
 
@@ -543,6 +699,111 @@ textarea{
       <span data-nav="guide">कैसे बना</span>
     </button>
   </nav>
+
+  <!-- ===== SPLASH + LOGIN GATE (number + OTP only) ===== -->
+  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Eva AI login">
+    <div class="gate-inner">
+      <div class="gate-top">
+        <span class="gate-secure-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
+          <span id="gateChip">सुरक्षित login</span>
+        </span>
+        <div class="lang-seg" role="group" aria-label="भाषा / Language">
+          <button type="button" id="gateLangHi" aria-pressed="true">हिंदी</button>
+          <button type="button" id="gateLangEn" aria-pressed="false">EN</button>
+        </div>
+      </div>
+
+      <!-- splash / open screen -->
+      <section class="gate-step active" id="gate-splash" aria-label="Eva AI">
+        <div class="splash-rings">
+          <span class="logo-mark splash-logo" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M18 14v36"/><path d="M18 14h24"/><path d="M18 32h17"/><path d="M18 50h24"/><circle cx="50" cy="32" r="4.5" fill="#7ef0c9" stroke="none"/></svg></span>
+        </div>
+        <div class="wordmark splash-word">eva<span class="dot">.</span><span class="ai">ai</span></div>
+        <p class="splash-tag" id="splashTag">आपकी call assistant — call उठाए, बात करे, summary दे।</p>
+        <div class="splash-bar" aria-hidden="true"><i></i></div>
+        <button type="button" class="splash-skip" id="splashSkip">आगे बढ़िए →</button>
+      </section>
+
+      <!-- login: mobile number only -->
+      <section class="gate-step" id="gate-login" aria-label="Login">
+        <div class="gate-brand">
+          <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M18 14v36"/><path d="M18 14h24"/><path d="M18 32h17"/><path d="M18 50h24"/><circle cx="50" cy="32" r="4.5" fill="#7ef0c9" stroke="none"/></svg></span>
+          <div>
+            <span class="wordmark">eva<span class="dot">.</span><span class="ai">ai</span></span>
+            <small id="gateBrandSub">Alam के लिए • Mobile King, Fatehpur</small>
+          </div>
+        </div>
+        <div class="gate-wave" aria-hidden="true">
+          <i style="height:30%"></i><i style="height:55%"></i><i style="height:85%"></i><i style="height:45%"></i><i style="height:100%"></i><i style="height:65%"></i><i style="height:38%"></i><i style="height:78%"></i><i style="height:50%"></i><i style="height:92%"></i><i style="height:42%"></i><i style="height:70%"></i><i style="height:34%"></i><i style="height:58%"></i><i style="height:88%"></i><i style="height:46%"></i><i style="height:66%"></i><i style="height:30%"></i>
+        </div>
+        <form class="login-sheet" id="loginForm" novalidate>
+          <h2 id="loginTitle">नमस्ते, Alam</h2>
+          <p class="sheet-sub" id="loginSub">सिर्फ़ mobile number डालिए — OTP आएगा, password की झंझट ही नहीं।</p>
+          <label class="field" for="phoneInput" id="phoneLabel" style="margin-top:20px">Mobile number</label>
+          <div class="phone-field">
+            <span class="cc">+91</span>
+            <input id="phoneInput" type="tel" inputmode="numeric" autocomplete="tel-national" enterkeyhint="go" placeholder="98765 43210" aria-describedby="phoneError">
+          </div>
+          <p class="field-error" id="phoneError" role="alert"></p>
+          <button class="btn primary" type="submit" id="sendOtpBtn">
+            <span id="sendOtpLabel">OTP भेजिए</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <ul class="security-list" id="loginSecurity"></ul>
+          <p class="demo-otp-note" id="loginDemoNote"></p>
+        </form>
+        <p class="gate-foot" id="gateFoot">Login करते ही आप Eva की शर्तों से सहमत होते हैं। आपका number सिर्फ़ login के लिए है।</p>
+      </section>
+
+      <!-- OTP verify -->
+      <section class="gate-step" id="gate-otp" aria-label="OTP">
+        <div class="gate-brand">
+          <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M18 14v36"/><path d="M18 14h24"/><path d="M18 32h17"/><path d="M18 50h24"/><circle cx="50" cy="32" r="4.5" fill="#7ef0c9" stroke="none"/></svg></span>
+          <div>
+            <span class="wordmark">eva<span class="dot">.</span><span class="ai">ai</span></span>
+            <small id="otpBrandSub">OTP से पुष्टि कीजिए</small>
+          </div>
+        </div>
+        <form class="login-sheet" id="otpForm" novalidate>
+          <div id="otpMain">
+            <h2 id="otpTitle">OTP डालिए</h2>
+            <p class="otp-sent" id="otpSent"></p>
+            <div class="otp-boxes" id="otpBoxes">
+              <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="OTP digit 1">
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="OTP digit 2">
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="OTP digit 3">
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="OTP digit 4">
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="OTP digit 5">
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="OTP digit 6">
+            </div>
+            <p class="field-error" id="otpError" role="alert"></p>
+            <div class="otp-meta">
+              <span id="otpExpiry"></span>
+              <span id="otpAttempts"></span>
+            </div>
+            <button class="btn primary" type="submit" id="verifyBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
+              <span id="verifyLabel">पुष्टि करके अंदर जाइए</span>
+            </button>
+            <div class="otp-actions">
+              <button type="button" class="link-btn" id="changeNumberBtn">Number बदलिए</button>
+              <button type="button" class="link-btn" id="resendBtn" disabled>OTP फिर भेजिए</button>
+            </div>
+            <p class="demo-otp-note" id="otpDemoNote"></p>
+          </div>
+          <div id="otpSuccess" hidden style="text-align:center;padding:14px 0 6px">
+            <div class="success-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </div>
+            <h2 id="successTitle" style="margin-top:14px">Login हो गया!</h2>
+            <p class="sheet-sub" id="successSub">Eva आपका स्वागत करती है, Alam।</p>
+          </div>
+        </form>
+        <p class="gate-foot" id="otpFoot">OTP किसी को न बताएँ — Eva या कोई bank कभी call करके OTP नहीं माँगेगा।</p>
+      </section>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -600,7 +861,7 @@ hi:{
     ["AI का दिमाग़ (जवाब सोचना)","लिखा हुआ सवाल AI model (जैसे GPT / Gemini API) को जाता है, साथ में Eva के नियम: “तुम Alam की assistant हो, छोटा और साफ़ जवाब दो, काम note करो।”"],
     ["Text को आवाज़ बनाना (बोलना)","AI का जवाब <code>Text-to-Speech</code> से महिला आवाज़ में caller को सुनाया जाता है। इस demo में यह आपके फोन की अपनी आवाज़ से हो रहा है — बिल्कुल free।"],
     ["Summary और database","Call खत्म होते ही AI सार बनाता है — किसने, क्यों call किया, क्या करना है। यह database (जैसे Firebase, free tier से शुरुआत) में save होकर app में दिखता है।"],
-    ["Login, settings, notifications","User का account, कौन-सी call Eva ले, greeting message — यह सब server पर save होता है ताकि हर फोन पर वही setting मिले।"],
+    ["Login — सिर्फ़ number + OTP","Password होता ही नहीं, इसलिए चोरी होने का डर नहीं। असली app में OTP server पर बनता है, 5 minute में expire होता है, 3 ग़लत try के बाद lock हो जाता है और SMS service (जैसे MSG91 / Twilio) से आपके number पर जाता है। कौन-सी call Eva ले, greeting message — यह सब server पर save होता है ताकि हर फोन पर वही setting मिले।"],
     ["Play Store पर डालना","App तैयार हो तो Google Play Console (एक बार का $25) से publish होता है। Call वाली permission के लिए Google की जाँच भी होती है।"],
     ["खर्चा कितना?","Demo / सीखने के लिए: ₹0 — यही page। असली app: telephony per-minute + AI API per-call charge। इसलिए Equal AI जैसे app subscription लेते हैं।"]
   ],
@@ -672,7 +933,7 @@ en:{
     ["The AI brain (thinking)","The text goes to an AI model (like the GPT / Gemini API) with Eva's rules: “You are Alam's assistant, reply short and clear, note down the work.”"],
     ["Text to speech (speaking)","The AI's reply is spoken to the caller in a female voice via <code>Text-to-Speech</code>. In this demo your phone's own voice does it — completely free."],
     ["Summary and database","When the call ends, AI makes a summary — who called, why, what to do. It is saved in a database (like Firebase, free tier to start) and shown in the app."],
-    ["Login, settings, notifications","The user's account, which calls Eva takes, the greeting — saved on a server so every phone gets the same settings."],
+    ["Login — number + OTP only","There is no password at all, so nothing to steal. In the real app the OTP is made on the server, expires in 5 minutes, locks after 3 wrong tries, and reaches your number through an SMS service (like MSG91 / Twilio). Which calls Eva takes and the greeting are saved on the server, so every phone gets the same settings."],
     ["Publishing on Play Store","When ready, the app is published via Google Play Console (one-time $25). Call permissions also go through Google's review."],
     ["What does it cost?","Demo / learning: ₹0 — this page. Real app: telephony per-minute + AI API per-call charges. That is why apps like Equal AI charge a subscription."]
   ],
@@ -1180,10 +1441,262 @@ function applyLang(){
   $("guideNote").innerHTML=t().guideNote;
   seedSummaries();
   renderScenarios(); renderSummaries(); renderWhich(); renderGuide(); renderChips();
-  tickClock();
+  tickClock(); applyGateLang();
 }
 $("langHi").addEventListener("click",function(){if(lang!=="hi"){lang="hi";stopSpeaking();applyLang();}});
 $("langEn").addEventListener("click",function(){if(lang!=="en"){lang="en";stopSpeaking();applyLang();}});
+
+/* ---------- splash + login gate: mobile number + OTP only ---------- */
+var GATE={
+hi:{
+  chip:"सुरक्षित login", splashTag:"आपकी call assistant — call उठाए, बात करे, summary दे।", skip:"आगे बढ़िए →",
+  brandSub:"Alam के लिए • Mobile King, Fatehpur",
+  loginTitle:"नमस्ते, Alam", loginSub:"सिर्फ़ mobile number डालिए — OTP आएगा, password की झंझट ही नहीं।",
+  phoneLabel:"Mobile number", sendOtp:"OTP भेजिए",
+  phoneError:"सही 10 अंकों का mobile number डालिए (6, 7, 8 या 9 से शुरू)।",
+  foot:"Login करते ही आप Eva की शर्तों से सहमत होते हैं। आपका number सिर्फ़ login के लिए है।",
+  loginDemo:"<strong>Demo है:</strong> अभी असली SMS नहीं जाएगा — OTP अगले screen पर demo के लिए दिखेगा। असली app में OTP SMS service से सीधे आपके number पर आएगा।",
+  otpBrandSub:"OTP से पुष्टि कीजिए", otpTitle:"OTP डालिए",
+  otpSent:function(m){return "OTP भेज दिया गया है <b>"+m+"</b> पर। नीचे 6 अंकों का code डालिए।";},
+  verify:"पुष्टि करके अंदर जाइए", change:"Number बदलिए", resend:"OTP फिर भेजिए",
+  resendIn:function(s){return "OTP फिर भेजिए ("+s+"s)";},
+  expiry:function(s){return "OTP बचेगा: <b>"+s+"</b>";}, expired:"OTP expire हो गया — नया OTP मँगाइए।",
+  attempts:function(n){return "बची कोशिशें: <b>"+n+"</b>";},
+  otpIncomplete:"पूरा 6 अंकों का OTP डालिए।",
+  otpWrong:function(n){return "ग़लत OTP है। "+n+" कोशिश और बची है, ध्यान से डालिए।";},
+  otpLocked:"3 बार ग़लत OTP — सुरक्षा के लिए यह code lock हो गया। नया OTP मँगाइए।",
+  otpDemo:function(code){return "<strong>Demo OTP:</strong> <b style=\"font-size:1.25rem;letter-spacing:.18em\">"+code+"</b><br>असली app में यह SMS से आता और screen पर कभी नहीं दिखता।";},
+  otpFoot:"OTP किसी को न बताएँ — Eva या कोई bank कभी call करके OTP नहीं माँगेगा।",
+  successTitle:"Login हो गया!", successSub:"Eva आपका स्वागत करती है, Alam।",
+  welcome:"नमस्ते Alam, Eva में आपका स्वागत है। मैं आपकी calls संभालने के लिए तैयार हूँ।",
+  secTitle:"Login और सुरक्षा", logout:"Logout कीजिए",
+  security:[
+    ["shield","Password है ही नहीं","चोरी होने या भूलने का डर खत्म — सिर्फ़ आपका number, सिर्फ़ आपका OTP।"],
+    ["clock","OTP 5 minute में expire","पुराना OTP किसी काम का नहीं रहता, कोई बाद में इस्तेमाल नहीं कर सकता।"],
+    ["lock","3 ग़लत कोशिश = lock","कोई अंदाज़े से OTP डालकर अंदर नहीं घुस सकता।"],
+    ["eye","OTP कभी share न करें","Eva call करके कभी OTP नहीं माँगेगी — माँगे तो वह धोखा है।"]
+  ]
+},
+en:{
+  chip:"Secure login", splashTag:"Your call assistant — answers calls, talks, and gives you the summary.", skip:"Continue →",
+  brandSub:"For Alam • Mobile King, Fatehpur",
+  loginTitle:"Hello, Alam", loginSub:"Just enter your mobile number — an OTP will come. No password hassle at all.",
+  phoneLabel:"Mobile number", sendOtp:"Send OTP",
+  phoneError:"Enter a correct 10-digit mobile number (starting with 6, 7, 8 or 9).",
+  foot:"By logging in you agree to Eva's terms. Your number is only used for login.",
+  loginDemo:"<strong>This is a demo:</strong> no real SMS is sent yet — the OTP will be shown on the next screen for the demo. In the real app the OTP comes by SMS straight to your number.",
+  otpBrandSub:"Confirm with OTP", otpTitle:"Enter the OTP",
+  otpSent:function(m){return "OTP sent to <b>"+m+"</b>. Enter the 6-digit code below.";},
+  verify:"Verify and enter", change:"Change number", resend:"Resend OTP",
+  resendIn:function(s){return "Resend OTP ("+s+"s)";},
+  expiry:function(s){return "OTP valid for: <b>"+s+"</b>";}, expired:"OTP expired — request a new one.",
+  attempts:function(n){return "Tries left: <b>"+n+"</b>";},
+  otpIncomplete:"Enter the full 6-digit OTP.",
+  otpWrong:function(n){return "Wrong OTP. "+n+" tries left — please check and re-enter.";},
+  otpLocked:"3 wrong tries — this code is locked for your security. Request a new OTP.",
+  otpDemo:function(code){return "<strong>Demo OTP:</strong> <b style=\"font-size:1.25rem;letter-spacing:.18em\">"+code+"</b><br>In the real app this arrives by SMS and never shows on screen.";},
+  otpFoot:"Never share your OTP — Eva or any bank will never call and ask for it.",
+  successTitle:"You're in!", successSub:"Eva welcomes you, Alam.",
+  welcome:"Hello Alam, welcome to Eva. I am ready to handle your calls.",
+  secTitle:"Login and security", logout:"Log out",
+  security:[
+    ["shield","There is no password","Nothing to steal or forget — only your number, only your OTP."],
+    ["clock","OTP expires in 5 minutes","An old OTP becomes useless; nobody can use it later."],
+    ["lock","3 wrong tries = locked","Nobody can guess their way in with random OTPs."],
+    ["eye","Never share your OTP","Eva will never call and ask for it — if someone does, it is fraud."]
+  ]
+}};
+var SEC_ICONS={
+  shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+  eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 8.5 4.5 10 6a13.6 13.6 0 0 1-3.2 3.4M6.6 7.2A13.4 13.4 0 0 0 2 12c1.5 1.5 5 6 10 6 1.5 0 2.9-.4 4.1-1"/></svg>'
+};
+function g(){return GATE[lang];}
+var gateStep="splash", phoneDigits="", demoOtp="", otpExpiryAt=0, otpAttempts=3, resendAt=0, otpLocked=false;
+var otpInputs=Array.prototype.slice.call(document.querySelectorAll("#otpBoxes input"));
+function maskedPhone(){
+  if(phoneDigits.length!==10)return "+91 ••••• •••••";
+  return "+91 "+phoneDigits.slice(0,2)+"••• ••"+phoneDigits.slice(7);
+}
+function renderSecurityList(el){
+  el.innerHTML="";
+  g().security.forEach(function(item){
+    var li=document.createElement("li");
+    var ic=document.createElement("span");ic.className="sec-ic";ic.innerHTML=SEC_ICONS[item[0]];
+    var div=document.createElement("div");
+    var b=document.createElement("b");b.textContent=item[1];
+    var s=document.createElement("span");s.textContent=item[2];
+    div.appendChild(b);div.appendChild(s);
+    li.appendChild(ic);li.appendChild(div);
+    el.appendChild(li);
+  });
+}
+function applyGateLang(){
+  $("gateChip").textContent=g().chip;
+  $("splashTag").textContent=g().splashTag;
+  $("splashSkip").textContent=g().skip;
+  $("gateLangHi").setAttribute("aria-pressed",lang==="hi"?"true":"false");
+  $("gateLangEn").setAttribute("aria-pressed",lang==="en"?"true":"false");
+  $("gateBrandSub").textContent=g().brandSub;
+  $("loginTitle").textContent=g().loginTitle;
+  $("loginSub").textContent=g().loginSub;
+  $("phoneLabel").textContent=g().phoneLabel;
+  $("sendOtpLabel").textContent=g().sendOtp;
+  $("gateFoot").textContent=g().foot;
+  $("loginDemoNote").innerHTML=g().loginDemo;
+  $("otpBrandSub").textContent=g().otpBrandSub;
+  $("otpTitle").textContent=g().otpTitle;
+  $("verifyLabel").textContent=g().verify;
+  $("changeNumberBtn").textContent=g().change;
+  $("otpFoot").textContent=g().otpFoot;
+  $("successTitle").textContent=g().successTitle;
+  $("successSub").textContent=g().successSub;
+  $("secTitle").textContent=g().secTitle;
+  $("logoutBtn").textContent=g().logout;
+  $("secNumber").textContent=maskedPhone();
+  renderSecurityList($("loginSecurity"));
+  renderSecurityList($("secList"));
+  if(gateStep==="otp"&&demoOtp){
+    $("otpSent").innerHTML=g().otpSent(maskedPhone());
+    $("otpDemoNote").innerHTML=g().otpDemo(demoOtp);
+    updateOtpMeta();
+  }
+}
+function showGateStep(name){
+  gateStep=name;
+  ["splash","login","otp"].forEach(function(n){
+    $("gate-"+n).classList.toggle("active",n===name);
+  });
+  $("gate").scrollTop=0;
+}
+var splashTimer=setTimeout(function(){ if(gateStep==="splash")showGateStep("login"); },2600);
+$("splashSkip").addEventListener("click",function(){clearTimeout(splashTimer);showGateStep("login");});
+$("gateLangHi").addEventListener("click",function(){if(lang!=="hi"){lang="hi";stopSpeaking();applyLang();}});
+$("gateLangEn").addEventListener("click",function(){if(lang!=="en"){lang="en";stopSpeaking();applyLang();}});
+
+$("phoneInput").addEventListener("input",function(){
+  var d=this.value.replace(/\D/g,"").slice(0,10);
+  this.value=d.length>5?d.slice(0,5)+" "+d.slice(5):d;
+  $("phoneError").classList.remove("show");
+});
+function sendOtp(){
+  demoOtp=String(Math.floor(100000+Math.random()*900000));
+  otpAttempts=3; otpLocked=false;
+  otpExpiryAt=Date.now()+5*60*1000;
+  resendAt=Date.now()+30*1000;
+  otpInputs.forEach(function(inp){inp.value="";inp.disabled=false;inp.classList.remove("filled");});
+  $("verifyBtn").disabled=false;
+  $("otpError").classList.remove("show");
+  $("otpMain").hidden=false;
+  $("otpSuccess").hidden=true;
+  $("otpSent").innerHTML=g().otpSent(maskedPhone());
+  $("otpDemoNote").innerHTML=g().otpDemo(demoOtp);
+  showGateStep("otp");
+  updateOtpMeta();
+  setTimeout(function(){otpInputs[0].focus();},350);
+}
+$("loginForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  phoneDigits=$("phoneInput").value.replace(/\D/g,"");
+  if(!/^[6-9]\d{9}$/.test(phoneDigits)){
+    var err=$("phoneError");err.textContent=g().phoneError;err.classList.add("show");
+    $("phoneInput").focus();
+    return;
+  }
+  $("secNumber").textContent=maskedPhone();
+  sendOtp();
+});
+function updateOtpMeta(){
+  if(gateStep!=="otp")return;
+  var left=Math.max(0,otpExpiryAt-Date.now());
+  var mm=Math.floor(left/60000), ss=Math.floor((left%60000)/1000);
+  $("otpExpiry").innerHTML=left>0?g().expiry(mm+":"+(ss<10?"0":"")+ss):"<b>"+g().expired+"</b>";
+  $("otpAttempts").innerHTML=g().attempts(Math.max(0,otpAttempts));
+  var rLeft=Math.ceil((resendAt-Date.now())/1000);
+  var rb=$("resendBtn");
+  if(rLeft>0&&!otpLocked){rb.disabled=true;rb.textContent=g().resendIn(rLeft);}
+  else{rb.disabled=false;rb.textContent=g().resend;}
+}
+setInterval(updateOtpMeta,500);
+otpInputs.forEach(function(inp,i){
+  inp.addEventListener("input",function(){
+    var v=inp.value.replace(/\D/g,"");
+    if(v.length>1){ /* pasted / autofilled code */
+      var digits=v.slice(0,6).split("");
+      otpInputs.forEach(function(box,j){box.value=digits[j]||"";box.classList.toggle("filled",!!box.value);});
+      var next=Math.min(digits.length,5);
+      otpInputs[next].focus();
+      if(digits.length===6)verifyOtp();
+      return;
+    }
+    inp.value=v;
+    inp.classList.toggle("filled",!!v);
+    $("otpError").classList.remove("show");
+    if(v&&i<5)otpInputs[i+1].focus();
+    if(otpInputs.every(function(b){return b.value;}))verifyOtp();
+  });
+  inp.addEventListener("keydown",function(e){
+    if(e.key==="Backspace"&&!inp.value&&i>0){otpInputs[i-1].focus();otpInputs[i-1].value="";otpInputs[i-1].classList.remove("filled");}
+  });
+  inp.addEventListener("paste",function(e){
+    e.preventDefault();
+    var text=(e.clipboardData||window.clipboardData).getData("text").replace(/\D/g,"").slice(0,6);
+    if(!text)return;
+    otpInputs.forEach(function(box,j){box.value=text[j]||"";box.classList.toggle("filled",!!box.value);});
+    otpInputs[Math.min(text.length,5)].focus();
+    if(text.length===6)verifyOtp();
+  });
+});
+function otpFail(msg){
+  var err=$("otpError");err.textContent=msg;err.classList.add("show");
+  var boxes=$("otpBoxes");
+  boxes.classList.remove("shake");void boxes.offsetWidth;boxes.classList.add("shake");
+}
+function verifyOtp(){
+  if(otpLocked)return;
+  var code=otpInputs.map(function(b){return b.value;}).join("");
+  if(code.length<6){otpFail(g().otpIncomplete);return;}
+  if(Date.now()>otpExpiryAt){otpFail(g().expired);updateOtpMeta();return;}
+  if(code===demoOtp){
+    $("otpMain").hidden=true;
+    $("otpSuccess").hidden=false;
+    if(navigator.vibrate)navigator.vibrate(120);
+    setTimeout(function(){
+      $("gate").classList.add("hidden");
+      showScreen("home");
+      speak(g().welcome);
+    },1500);
+    return;
+  }
+  otpAttempts--;
+  otpInputs.forEach(function(b){b.value="";b.classList.remove("filled");});
+  if(otpAttempts<=0){
+    otpLocked=true;
+    otpInputs.forEach(function(b){b.disabled=true;});
+    $("verifyBtn").disabled=true;
+    otpFail(g().otpLocked);
+  }else{
+    otpFail(g().otpWrong(otpAttempts));
+    otpInputs[0].focus();
+  }
+  updateOtpMeta();
+}
+$("otpForm").addEventListener("submit",function(e){e.preventDefault();verifyOtp();});
+$("resendBtn").addEventListener("click",function(){
+  if(Date.now()<resendAt&&!otpLocked)return;
+  sendOtp();
+});
+$("changeNumberBtn").addEventListener("click",function(){
+  showGateStep("login");
+  setTimeout(function(){$("phoneInput").focus();},300);
+});
+$("logoutBtn").addEventListener("click",function(){
+  demoOtp="";otpLocked=false;
+  otpInputs.forEach(function(b){b.value="";b.classList.remove("filled");});
+  $("gate").classList.remove("hidden");
+  showGateStep("login");
+});
 
 /* ---------- start ---------- */
 applyLang();
