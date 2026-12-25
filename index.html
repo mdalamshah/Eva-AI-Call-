@@ -1,0 +1,1194 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Eva AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#dfe5ea; --app:#f4f6f8; --panel:#ffffff; --panel2:#eef2f4; --ink:#101828; --muted:#667085;
+  --line:#e2e8ee; --teal:#0a6e5c; --teal2:#075445; --teal-soft:#e2f2ed;
+  --red:#c93b3b; --amber:#a86a08; --amber-soft:#fdf1da;
+  --shadow:0 18px 50px rgba(16,24,40,.16); --card-shadow:0 1px 2px rgba(16,24,40,.05),0 10px 28px rgba(16,24,40,.06);
+  --user:#0a6e5c; --eva:#edf2f4; --dock:rgba(255,255,255,.86);
+  --hero1:#0d2b2e; --hero2:#0a6e5c;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#05080b; --app:#0c1116; --panel:#151c23; --panel2:#1b242e; --ink:#eef3f6; --muted:#9fb0bc;
+    --line:#26323d; --teal:#2fbf9f; --teal2:#25a58d; --teal-soft:#12352e;
+    --red:#ff7a7a; --amber:#f2b04e; --amber-soft:#372a11;
+    --shadow:0 18px 50px rgba(0,0,0,.55); --card-shadow:0 1px 2px rgba(0,0,0,.3),0 12px 30px rgba(0,0,0,.28);
+    --user:#0a6e5c; --eva:#1b242e; --dock:rgba(21,28,35,.88);
+    --hero1:#0a1f22; --hero2:#0a5f4f;
+  }
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;color:var(--ink);
+  font-family:"Mukta",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:
+    radial-gradient(900px 520px at 12% -10%,rgba(10,110,92,.28),transparent 60%),
+    radial-gradient(820px 520px at 105% 110%,rgba(38,78,120,.24),transparent 60%),
+    var(--bg);
+}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+
+/* ===== OS shell ===== */
+.app{
+  position:relative;max-width:480px;margin:0 auto;height:100dvh;
+  background:var(--app);box-shadow:var(--shadow);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+main{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:6px 18px 118px;scrollbar-width:none}
+main::-webkit-scrollbar{display:none}
+.screen{display:none}
+.screen.active{display:block;animation:screenIn .3s cubic-bezier(.22,.9,.3,1)}
+@keyframes screenIn{from{opacity:0;transform:translateY(10px) scale(.995)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){
+  .screen.active{animation:none}
+  .ring-ava{animation:none!important}
+  *{transition:none!important}
+}
+h1{font-size:1.6rem;line-height:1.15;margin:10px 0 0;font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.08rem;margin:0 0 10px;font-weight:800;letter-spacing:-.01em}
+p{line-height:1.5}
+.sub{color:var(--muted);margin:4px 0 0}
+
+/* status bar */
+.statusbar{
+  flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:calc(10px + env(safe-area-inset-top,0px)) 20px 2px;
+  font-size:.86rem;font-weight:700;font-variant-numeric:tabular-nums;
+}
+.os-brand{
+  font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:2px 10px;
+}
+.os-icons{display:flex;align-items:center;gap:6px;color:var(--ink)}
+.os-icons svg{width:17px;height:17px;display:block}
+.os-icons .batt{width:25px}
+
+/* header */
+.topbar{flex:none;display:flex;align-items:center;gap:12px;padding:10px 18px 8px}
+.avatar{
+  width:48px;height:48px;border-radius:15px;flex:none;display:grid;place-items:center;
+  color:#fff;font-weight:800;font-size:1.3rem;
+  background:linear-gradient(150deg,#12a58a,#064e40);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 18px rgba(10,110,92,.35);
+}
+.topbar .who{flex:1;min-width:0}
+.topbar .who strong{font-size:1.22rem;display:block;line-height:1.1;letter-spacing:-.01em}
+.topbar .who span{color:var(--muted);font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.lang-seg{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px;flex:none}
+.lang-seg button{border:0;background:transparent;border-radius:999px;min-height:36px;padding:4px 13px;font-weight:700;color:var(--muted);transition:background .2s,color .2s}
+.lang-seg button[aria-pressed="true"]{background:var(--teal);color:#fff;box-shadow:0 4px 12px rgba(10,110,92,.35)}
+
+/* greeting hero widget */
+.hero{
+  margin-top:10px;border-radius:26px;padding:20px;color:#fff;position:relative;overflow:hidden;
+  background:
+    radial-gradient(420px 220px at 110% -30%,rgba(255,255,255,.22),transparent 60%),
+    radial-gradient(340px 200px at -10% 120%,rgba(47,191,159,.35),transparent 60%),
+    linear-gradient(140deg,var(--hero1),var(--hero2));
+  box-shadow:0 16px 36px rgba(7,60,50,.35),inset 0 1px 0 rgba(255,255,255,.18);
+}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;position:relative}
+.hero h1{margin:0;font-size:1.55rem;color:#fff}
+.hero .hero-sub{margin:5px 0 0;color:rgba(255,255,255,.82);font-size:.96rem;line-height:1.4;max-width:30ch}
+.hero-clock{text-align:right;flex:none}
+.hero-clock b{display:block;font-size:1.7rem;line-height:1;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.hero-clock span{display:block;margin-top:4px;font-size:.84rem;color:rgba(255,255,255,.78)}
+.hero-chip{
+  display:inline-flex;align-items:center;gap:7px;margin-top:16px;position:relative;
+  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);
+  border-radius:999px;padding:6px 13px;font-size:.86rem;font-weight:700;backdrop-filter:blur(6px);
+}
+.hero-chip i{width:8px;height:8px;border-radius:50%;background:#4ade9e;box-shadow:0 0 0 4px rgba(74,222,158,.25);flex:none}
+
+/* status / control widget */
+.status-card{margin-top:14px;border:1px solid var(--line);border-radius:24px;padding:18px;background:var(--panel);box-shadow:var(--card-shadow)}
+.status-row{display:flex;align-items:center;gap:14px}
+.status-dot{width:14px;height:14px;border-radius:50%;background:var(--teal);flex:none;box-shadow:0 0 0 6px var(--teal-soft)}
+.status-card.off .status-dot{background:#98a5ae;box-shadow:0 0 0 6px var(--panel2)}
+.status-row .grow{flex:1;min-width:0}
+.status-row strong{font-size:1.18rem;display:block;line-height:1.2}
+.status-row span{color:var(--muted)}
+.switch{position:relative;width:62px;height:37px;flex:none}
+.switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
+.switch i{position:absolute;inset:0;border-radius:999px;background:#c3ced4;transition:background .25s;pointer-events:none}
+.switch i::after{content:"";position:absolute;width:29px;height:29px;border-radius:50%;background:#fff;top:4px;left:4px;transition:left .25s cubic-bezier(.3,1.4,.5,1);box-shadow:0 2px 7px rgba(0,0,0,.28)}
+.switch input:checked + i{background:var(--teal)}
+.switch input:checked + i::after{left:29px}
+.switch input:focus-visible + i{outline:3px solid var(--teal);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:13px 8px;text-align:center}
+.stat b{font-size:1.4rem;display:block;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:.83rem;line-height:1.25;display:block;margin-top:2px}
+
+/* OS app tiles */
+.apps{margin-top:22px}
+.apps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.app-tile{
+  border:1px solid var(--line);background:var(--panel);border-radius:22px;box-shadow:var(--card-shadow);
+  padding:15px 4px 12px;display:flex;flex-direction:column;align-items:center;gap:9px;
+  font-weight:700;font-size:.86rem;line-height:1.15;transition:transform .15s,border-color .15s;
+}
+.app-tile:active{transform:scale(.96)}
+.tile-icon{
+  width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 16px rgba(16,24,40,.18);
+}
+.tile-icon svg{width:26px;height:26px}
+.tile-talk{background:linear-gradient(150deg,#12a58a,#075e4f)}
+.tile-calls{background:linear-gradient(150deg,#3b6ea5,#274b73)}
+.tile-settings{background:linear-gradient(150deg,#5b6b7a,#39434e)}
+.tile-guide{background:linear-gradient(150deg,#8a6d3b,#63501f)}
+
+/* buttons */
+.btn{
+  border:0;border-radius:16px;min-height:54px;padding:12px 18px;font-weight:800;font-size:1.02rem;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;
+  transition:transform .15s,background .2s,border-color .2s;
+}
+.btn:active{transform:scale(.985)}
+.btn svg{width:22px;height:22px;flex:none}
+.btn.primary{background:linear-gradient(160deg,#0d8268,#075e4f);color:#fff;box-shadow:0 10px 22px rgba(10,110,92,.32),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn.ghost{background:var(--panel);border:1.5px solid var(--line);color:var(--teal2);box-shadow:var(--card-shadow)}
+@media (prefers-color-scheme: dark){.btn.ghost{color:var(--teal)}}
+.btn.danger{background:linear-gradient(160deg,#d84a4a,#b02e2e);color:#fff;box-shadow:0 10px 22px rgba(201,59,59,.3)}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.section{margin-top:26px}
+.note{margin-top:18px;background:var(--amber-soft);border:1px solid rgba(168,106,8,.22);border-radius:18px;padding:13px 15px;font-size:.93rem;line-height:1.5}
+.note strong{color:var(--amber)}
+
+/* cards */
+.card{border:1px solid var(--line);border-radius:22px;padding:16px;background:var(--panel);margin-bottom:12px;box-shadow:var(--card-shadow)}
+.card .head{display:flex;gap:12px;align-items:flex-start}
+.call-ava{
+  width:46px;height:46px;border-radius:15px;background:var(--teal-soft);color:var(--teal2);
+  display:grid;place-items:center;font-weight:800;font-size:1.05rem;flex:none;
+}
+@media (prefers-color-scheme: dark){.call-ava{color:var(--teal)}}
+.card .head .grow{flex:1;min-width:0}
+.card .name{font-weight:800;font-size:1.05rem;line-height:1.25}
+.card .meta{color:var(--muted);font-size:.9rem}
+.tag{flex:none;font-size:.78rem;font-weight:800;border-radius:999px;padding:3px 10px;background:var(--teal-soft);color:var(--teal2)}
+@media (prefers-color-scheme: dark){.tag{color:var(--teal)}}
+.tag.warn{background:var(--amber-soft);color:var(--amber)}
+.card p{margin:10px 0 0}
+.card .action{margin-top:8px;font-weight:700;color:var(--teal2)}
+@media (prefers-color-scheme: dark){.card .action{color:var(--teal)}}
+.scen{width:100%;text-align:left;position:relative;padding-right:38px;transition:transform .15s,border-color .15s}
+.scen::after{
+  content:"›";position:absolute;right:16px;top:50%;transform:translateY(-50%);
+  font-size:1.5rem;line-height:1;color:var(--muted);font-weight:600;
+}
+.scen:active{transform:scale(.99);border-color:var(--teal)}
+
+/* call screen */
+.call-screen{
+  text-align:center;margin-top:12px;border-radius:28px;padding:26px 18px 20px;color:#eef6f3;
+  background:
+    radial-gradient(420px 260px at 50% -10%,rgba(47,191,159,.4),transparent 62%),
+    linear-gradient(165deg,#0d2b2e,#08181c);
+  box-shadow:0 20px 44px rgba(5,25,28,.4),inset 0 1px 0 rgba(255,255,255,.14);
+}
+.ring-ava{
+  width:112px;height:112px;border-radius:50%;margin:8px auto 16px;display:grid;place-items:center;
+  font-size:2.5rem;font-weight:800;color:#fff;
+  background:linear-gradient(150deg,#12a58a,#064e40);
+  box-shadow:0 0 0 10px rgba(47,191,159,.14),0 0 0 24px rgba(47,191,159,.07),0 18px 36px rgba(0,0,0,.4);
+  position:relative;
+}
+body.ringing .ring-ava{animation:ringpulse 1.15s ease-in-out infinite}
+@keyframes ringpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+.call-screen .caller{font-size:1.55rem;font-weight:800;margin:0;letter-spacing:-.01em}
+.call-screen .number{color:rgba(238,246,243,.68);margin:2px 0 0;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.call-state{
+  display:inline-block;margin-top:14px;background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 16px;font-weight:700;font-size:.94rem;
+}
+.transcript{margin-top:20px;text-align:left;display:flex;flex-direction:column;gap:10px;min-height:110px}
+.line{max-width:88%;padding:10px 14px;border-radius:18px;line-height:1.45;animation:screenIn .25s ease}
+.line .who{display:block;font-size:.78rem;font-weight:800;opacity:.72;margin-bottom:1px}
+.line.eva{align-self:flex-start;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.1);border-bottom-left-radius:6px;color:#eef6f3}
+.line.caller-line{align-self:flex-end;background:#0d8268;color:#fff;border-bottom-right-radius:6px}
+.line.system{align-self:center;background:rgba(253,241,218,.94);color:#5c430a;font-size:.9rem;text-align:center}
+.call-actions{margin-top:20px;display:flex;flex-direction:column;gap:10px}
+.call-actions .btn.ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);color:#fff;box-shadow:none}
+
+/* settings */
+.opt-list{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:18px;padding:14px 15px;cursor:pointer;background:var(--panel);box-shadow:var(--card-shadow);transition:border-color .15s,background .15s}
+.opt input{width:22px;height:22px;margin-top:2px;accent-color:var(--teal);flex:none}
+.opt strong{display:block;line-height:1.3}
+.opt span{color:var(--muted);font-size:.92rem;line-height:1.35;display:block}
+.opt:has(input:checked){border-color:var(--teal);background:var(--teal-soft)}
+label.field{display:block;font-weight:800;margin:0 0 7px}
+textarea{
+  width:100%;border:1px solid var(--line);border-radius:18px;background:var(--panel);
+  padding:13px 15px;min-height:100px;resize:vertical;line-height:1.55;box-shadow:var(--card-shadow);
+}
+.row-toggle{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:18px;padding:15px 16px;background:var(--panel);box-shadow:var(--card-shadow)}
+.row-toggle .grow{flex:1}
+.row-toggle strong{display:block}
+.row-toggle span{color:var(--muted);font-size:.92rem}
+.saved{color:var(--teal2);font-weight:700;min-height:1.5em;margin:8px 0 0}
+@media (prefers-color-scheme: dark){.saved{color:var(--teal)}}
+
+/* guide */
+.step{display:flex;gap:14px;margin-bottom:12px;border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:15px 16px;box-shadow:var(--card-shadow)}
+.step .num{
+  width:36px;height:36px;border-radius:12px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(150deg,#12a58a,#075e4f);color:#fff;font-weight:800;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3);
+}
+.step strong{display:block;font-size:1.03rem}
+.step p{margin:2px 0 0;color:var(--muted)}
+.step code{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:0 6px;font-family:inherit;font-weight:700;color:var(--ink)}
+
+/* talk / chat */
+.chat{display:flex;flex-direction:column;gap:11px;margin-top:16px}
+.msg{max-width:87%;padding:11px 15px;border-radius:20px;line-height:1.5;white-space:pre-wrap;word-break:break-word;animation:screenIn .25s ease}
+.msg .who{display:block;font-size:.78rem;font-weight:800;opacity:.72}
+.msg.eva{align-self:flex-start;background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:7px;box-shadow:var(--card-shadow)}
+.msg.user{align-self:flex-end;background:linear-gradient(160deg,#0d8268,#075e4f);color:#fff;border-bottom-right-radius:7px;box-shadow:0 8px 18px rgba(10,110,92,.28)}
+.msg a{color:inherit;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;min-height:42px;padding:8px 15px;font-weight:700;box-shadow:var(--card-shadow);transition:transform .15s}
+.chip:active{transform:scale(.97)}
+.composer{display:flex;gap:9px;margin-top:14px;position:sticky;bottom:102px;z-index:5;padding:8px;background:var(--app);border-radius:999px}
+.composer input{
+  flex:1;min-width:0;min-height:54px;border-radius:999px;border:1px solid var(--line);
+  background:var(--panel);padding:10px 19px;box-shadow:var(--card-shadow);
+}
+.composer button{
+  border:0;border-radius:999px;min-height:54px;padding:0 22px;flex:none;font-weight:800;color:#fff;
+  background:linear-gradient(160deg,#0d8268,#075e4f);box-shadow:0 10px 22px rgba(10,110,92,.32);
+}
+.live-line{color:var(--muted);font-style:italic;min-height:1.5em;margin:10px 0 0;text-align:center}
+.notice{display:none;margin-top:12px;background:var(--amber-soft);border:1px solid rgba(168,106,8,.22);border-radius:18px;padding:12px 15px;line-height:1.5}
+.notice.show{display:block}
+
+/* floating dock */
+.bottom-nav{
+  position:absolute;z-index:20;
+  left:14px;right:14px;
+  bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--dock);border:1px solid var(--line);border-radius:26px;
+  box-shadow:0 18px 42px rgba(16,24,40,.22),inset 0 1px 0 rgba(255,255,255,.35);
+  backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+  display:grid;grid-template-columns:repeat(5,1fr);padding:7px;
+}
+.bottom-nav button{
+  border:0;background:none;border-radius:19px;min-height:58px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-size:.79rem;font-weight:700;color:var(--muted);padding:4px 2px;transition:background .2s,color .2s,transform .15s;
+}
+.bottom-nav button:active{transform:scale(.95)}
+.bottom-nav button svg{width:23px;height:23px}
+.bottom-nav button[aria-current="page"]{color:#fff;background:linear-gradient(160deg,#0d8268,#075e4f);box-shadow:0 8px 18px rgba(10,110,92,.35)}
+
+/* ===== desktop: wide OS window with side dock ===== */
+@media (min-width:1024px){
+  body{display:grid;place-items:center;padding:26px}
+  .app{
+    width:min(1140px,100%);max-width:none;height:min(880px,calc(100dvh - 52px));
+    border-radius:34px;border:1px solid var(--line);
+    display:grid;grid-template-columns:96px 1fr;grid-template-rows:auto auto 1fr;
+    grid-template-areas:"status status" "top top" "nav main";
+  }
+  .statusbar{grid-area:status;padding:16px 26px 2px}
+  .topbar{grid-area:top;padding:12px 26px 10px}
+  main{grid-area:main;padding:8px 34px 40px}
+  main>*{max-width:900px;margin-left:auto;margin-right:auto}
+  .bottom-nav{
+    grid-area:nav;position:static;margin:6px 0 22px 18px;align-self:start;
+    grid-template-columns:1fr;gap:6px;padding:8px;border-radius:28px;
+  }
+  .bottom-nav button{min-height:66px;font-size:.76rem;border-radius:21px}
+  .hero{padding:26px 28px}
+  .hero h1{font-size:1.9rem}
+  .hero-clock b{font-size:2.2rem}
+  .apps-grid{gap:14px}
+  .app-tile{padding:20px 6px 16px;font-size:.95rem}
+  #scenarioList{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #scenarioList .card{margin-bottom:0}
+  #summaryList{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #summaryList .card{margin-bottom:0}
+  .chat,.composer,.chips{max-width:760px}
+  .composer{bottom:14px}
+  .call-screen{max-width:680px;margin-left:auto;margin-right:auto}
+}
+@media (max-width:380px){
+  main{padding-left:14px;padding-right:14px}
+  .topbar{padding-left:14px;padding-right:14px}
+  .hero{padding:17px}
+  .hero h1{font-size:1.34rem}
+  .hero-clock b{font-size:1.4rem}
+  .tile-icon{width:46px;height:46px;border-radius:14px}
+  .app-tile{font-size:.8rem}
+  .bottom-nav{left:10px;right:10px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="statusbar" aria-hidden="true">
+    <span id="osTime">--:--</span>
+    <span class="os-brand">Eva OS</span>
+    <span class="os-icons">
+      <svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="14" width="3" height="6" rx="1"/><rect x="7" y="11" width="3" height="9" rx="1"/><rect x="12" y="8" width="3" height="12" rx="1"/><rect x="17" y="5" width="3" height="15" rx="1" opacity=".35"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 10a12 12 0 0 1 16 0"/><path d="M7.5 13.5a7 7 0 0 1 9 0"/><circle cx="12" cy="17.5" r="1.4" fill="currentColor" stroke="none"/></svg>
+      <svg class="batt" viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="22" height="10" rx="3"/><rect x="4.5" y="9.5" width="14" height="5" rx="1.5" fill="currentColor" stroke="none"/><path d="M27 10v4" stroke-linecap="round"/></svg>
+    </span>
+  </div>
+  <header class="topbar">
+    <div class="avatar" aria-hidden="true">E</div>
+    <div class="who"><strong>Eva AI</strong><span id="topSub">Alam के लिए • Assistant</span></div>
+    <div class="lang-seg" role="group" aria-label="भाषा / Language">
+      <button type="button" id="langHi" aria-pressed="true">हिंदी</button>
+      <button type="button" id="langEn" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section class="screen active" id="screen-home" aria-label="Home">
+      <div class="hero">
+        <div class="hero-top">
+          <div>
+            <h1 id="heroGreet">नमस्ते, Alam</h1>
+            <p class="hero-sub" id="heroSub">Mobile King, Fatehpur — Eva आपकी calls संभालने के लिए तैयार है।</p>
+          </div>
+          <div class="hero-clock">
+            <b id="heroClock">--:--</b>
+            <span id="heroDate"></span>
+          </div>
+        </div>
+        <span class="hero-chip"><i aria-hidden="true"></i><span id="heroChipText">Mobile King • Repair • OCA • Accessories</span></span>
+      </div>
+      <div class="status-card" id="statusCard">
+        <div class="status-row">
+          <span class="status-dot" aria-hidden="true"></span>
+          <div class="grow">
+            <strong id="statusTitle">Eva चालू है</strong>
+            <span id="statusSub">Call आएगी तो Eva उठाकर बात करेगी</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="evaToggle" checked aria-label="Eva on/off">
+            <i aria-hidden="true"></i>
+          </label>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="statCalls">3</b><span id="statCallsLabel">Demo calls संभाली</span></div>
+          <div class="stat"><b id="statSummary">3</b><span id="statSummaryLabel">Summary तैयार</span></div>
+          <div class="stat"><b id="statSpam">1</b><span id="statSpamLabel">Spam रोका</span></div>
+        </div>
+      </div>
+
+
+      <div class="apps">
+        <h2 id="appsTitle">जल्दी खोलिए</h2>
+        <div class="apps-grid">
+          <button type="button" class="app-tile" data-go="talk">
+            <span class="tile-icon tile-talk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg></span>
+            <span id="qaTalk">बात करें</span>
+          </button>
+          <button type="button" class="app-tile" data-go="calls">
+            <span class="tile-icon tile-calls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span>
+            <span id="qaCalls">Calls</span>
+          </button>
+          <button type="button" class="app-tile" data-go="settings">
+            <span class="tile-icon tile-settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></span>
+            <span id="qaSettings">Settings</span>
+          </button>
+          <button type="button" class="app-tile" data-go="guide">
+            <span class="tile-icon tile-guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>
+            <span id="qaGuide">कैसे बना</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2 id="tryTitle">Demo call करके देखिए</h2>
+        <p class="sub" id="trySub" style="margin-bottom:12px">कोई एक call चुनिए — Eva उसे उठाकर बात करेगी, आप live देखेंगे।</p>
+        <div id="scenarioList"></div>
+      </div>
+
+      <div class="section">
+        <h2 id="recentTitle">हाल की call summary</h2>
+        <div id="recentList"></div>
+        <button class="btn ghost" type="button" id="seeAllBtn">सारी summary देखिए</button>
+      </div>
+
+      <p class="note" id="demoNote"><strong>Demo है:</strong> यह Eva AI का पहला prototype है। असली phone call उठाने के लिए telephony service (call forwarding / virtual number) लगेगी — वह अगला step है, नीचे “कैसे बना” में पूरा process दिया है।</p>
+    </section>
+
+    <!-- CALL -->
+    <section class="screen" id="screen-call" aria-label="Call">
+      <div class="call-screen">
+        <div class="ring-ava" id="callAva" aria-hidden="true">?</div>
+        <p class="caller" id="callName">—</p>
+        <p class="number" id="callNumber">—</p>
+        <span class="call-state" id="callState" role="status">Call आ रही है…</span>
+        <div class="transcript" id="transcript" aria-live="polite"></div>
+        <div class="call-actions" id="callActions"></div>
+      </div>
+    </section>
+
+    <!-- SUMMARIES -->
+    <section class="screen" id="screen-calls" aria-label="Call summaries">
+      <h1 id="callsTitle">Call summary</h1>
+      <p class="sub" id="callsSub">Eva ने जिन calls पर बात की, उनका सार यहाँ मिलेगा।</p>
+      <div class="section" id="summaryList"></div>
+    </section>
+
+    <!-- TALK -->
+    <section class="screen" id="screen-talk" aria-label="Talk to Eva">
+      <h1 id="talkTitle">Eva से बात कीजिए</h1>
+      <p class="sub" id="talkSub">माइक दबाकर बोलिए, या लिखकर पूछिए। Eva आवाज़ में जवाब देगी।</p>
+      <div style="margin-top:16px">
+        <button class="btn primary" type="button" id="micBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>
+          <span id="micLabel">बोलने के लिए दबाएँ</span>
+        </button>
+        <div class="btn-row">
+          <button class="btn ghost" type="button" id="kbdBtn"><span id="kbdLabel">कीबोर्ड के माइक से</span></button>
+          <button class="btn ghost" type="button" id="soundBtn" aria-pressed="true"><span id="soundLabel">आवाज़ चालू</span></button>
+        </div>
+        <p class="live-line" id="liveText" aria-live="polite"></p>
+        <p class="notice" id="notice" role="alert"></p>
+      </div>
+      <div class="chat" id="chat"></div>
+      <div class="chips" id="chips"></div>
+      <form class="composer" id="composer">
+        <input id="textInput" type="text" autocomplete="off" enterkeyhint="send" placeholder="या यहाँ लिखकर पूछिए…" aria-label="लिखकर पूछिए">
+        <button type="submit" id="sendBtn">भेजें</button>
+      </form>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="screen" id="screen-settings" aria-label="Settings">
+      <h1 id="setTitle">Settings</h1>
+      <p class="sub" id="setSub">Eva कब और कैसे call संभाले, यह यहाँ तय कीजिए।</p>
+
+      <div class="section">
+        <h2 id="whichTitle">कौन-सी calls Eva संभाले?</h2>
+        <div class="opt-list" id="whichList"></div>
+      </div>
+
+      <div class="section">
+        <label class="field" for="greetingInput" id="greetingLabel">Eva call उठाकर क्या बोले?</label>
+        <textarea id="greetingInput"></textarea>
+        <p class="sub" id="greetingHint" style="font-size:.9rem">Demo call में Eva सबसे पहले यही बोलेगी। बदलकर demo फिर चलाकर देखिए।</p>
+      </div>
+
+      <div class="section">
+        <div class="row-toggle">
+          <div class="grow">
+            <strong id="voiceTitle">Eva की आवाज़</strong>
+            <span id="voiceSub">Demo call और जवाब आवाज़ में सुनाई दें</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="voiceToggle" checked aria-label="Voice on/off">
+            <i aria-hidden="true"></i>
+          </label>
+        </div>
+        <p class="saved" id="savedMsg" aria-live="polite"></p>
+        <button class="btn primary" type="button" id="saveBtn" style="margin-top:6px">Save कीजिए</button>
+      </div>
+
+      <p class="note" id="setNote"><strong>ध्यान दीजिए:</strong> यह demo version है, इसलिए settings अभी इसी page में रहेंगी। असली app में ये आपके account में save होंगी और असली calls पर लागू होंगी।</p>
+    </section>
+
+    <!-- GUIDE -->
+    <section class="screen" id="screen-guide" aria-label="How it is made">
+      <h1 id="guideTitle">Eva AI कैसे बना है — A से Z</h1>
+      <p class="sub" id="guideSub">Equal AI जैसा app बनाने का पूरा process, आसान भाषा में।</p>
+      <div class="section" id="guideSteps"></div>
+      <p class="note" id="guideNote"><strong>सच बात:</strong> ऊपर वाला demo आज ही चल रहा है। असली call उठाने वाला हिस्सा (step 3–4) telephony service से जुड़ेगा — उसके बिना कोई भी app, Equal AI भी, असली call नहीं उठा सकता।</p>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Eva AI">
+    <button type="button" data-screen="home" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span data-nav="home">Home</span>
+    </button>
+    <button type="button" data-screen="calls">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+      <span data-nav="calls">Calls</span>
+    </button>
+    <button type="button" data-screen="talk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>
+      <span data-nav="talk">बात करें</span>
+    </button>
+    <button type="button" data-screen="settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>
+      <span data-nav="settings">Settings</span>
+    </button>
+    <button type="button" data-screen="guide">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+      <span data-nav="guide">कैसे बना</span>
+    </button>
+  </nav>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var lang="hi", evaOn=true, soundOn=true, which="unknown";
+var greeting={
+  hi:"नमस्ते, मैं Eva हूँ, Alam जी की assistant। वह अभी busy हैं। आप अपना काम बता दीजिए, मैं उन्हें बता दूँगी।",
+  en:"Hello, I'm Eva, Alam's assistant. He is busy right now. Please tell me your work and I will pass it on to him."
+};
+
+var T={
+hi:{
+  topSub:"Alam के लिए • Assistant", nav:{home:"Home",calls:"Calls",talk:"बात करें",settings:"Settings",guide:"कैसे बना"},
+  onTitle:"Eva चालू है", onSub:"Call आएगी तो Eva उठाकर बात करेगी",
+  offTitle:"Eva बंद है", offSub:"Calls सीधे आपके पास आएँगी",
+  statCalls:"Demo calls संभाली", statSummary:"Summary तैयार", statSpam:"Spam रोका",
+  tryTitle:"Demo call करके देखिए", trySub:"कोई एक call चुनिए — Eva उसे उठाकर बात करेगी, आप live देखेंगे।",
+  recentTitle:"हाल की call summary", seeAll:"सारी summary देखिए",
+  demoNote:"<strong>Demo है:</strong> यह Eva AI का पहला prototype है। असली phone call उठाने के लिए telephony service (call forwarding / virtual number) लगेगी — वह अगला step है, नीचे “कैसे बना” में पूरा process दिया है।",
+  ringing:"Call आ रही है…", evaAnswer:"Eva से उठवाइए", reject:"Call काटिए",
+  talking:"Eva बात कर रही है…", ended:"Call खत्म — summary तैयार है",
+  rejected:"Call काट दी गई", backHome:"Home पर वापस", viewSummary:"Summary देखिए",
+  endCall:"Call खत्म कीजिए", evaOffMsg:"Eva बंद है — पहले Home से Eva चालू कीजिए, फिर demo call चलाइए।",
+  callsTitle:"Call summary", callsSub:"Eva ने जिन calls पर बात की, उनका सार यहाँ मिलेगा।",
+  talkTitle:"Eva से बात कीजिए", talkSub:"माइक दबाकर बोलिए, या लिखकर पूछिए। Eva आवाज़ में जवाब देगी।",
+  mic:"बोलने के लिए दबाएँ", micStop:"सुन रही हूँ… रोकने के लिए दबाएँ", kbd:"कीबोर्ड के माइक से",
+  soundOn:"आवाज़ चालू", soundOff:"आवाज़ बंद", send:"भेजें", placeholder:"या यहाँ लिखकर पूछिए…",
+  welcome:"नमस्ते! मैं Eva हूँ। माइक दबाकर बोलिए — जैसे “अभी समय क्या है?” या Home से demo call चलाकर देखिए कि मैं call कैसे संभालती हूँ।",
+  chips:["अभी समय क्या है?","आज कौन-सा दिन है?","25 गुणा 4 कितना होता है?","एक मज़ेदार बात सुनाओ","तुम क्या-क्या कर सकती हो?","2 मिनट का timer लगाओ"],
+  kbdHint:"कीबोर्ड खुल गया है — कीबोर्ड पर माइक वाला छोटा बटन दबाकर बोलिए, आपकी बात लिख जाएगी। फिर “भेजें” दबा दीजिए। इसमें permission नहीं चाहिए।",
+  micFail:"माइक इस page में नहीं खुल पाया। कोई बात नहीं — “कीबोर्ड के माइक से” दबाकर बोलिए, वह बिना permission चलता है। या नीचे लिखकर पूछिए।",
+  noSpeech:"मुझे कुछ सुनाई नहीं दिया। फिर दबाकर साफ़ आवाज़ में बोलिए।",
+  setTitle:"Settings", setSub:"Eva कब और कैसे call संभाले, यह यहाँ तय कीजिए।",
+  whichTitle:"कौन-सी calls Eva संभाले?",
+  whichOpts:[
+    ["all","सारी calls","हर आने वाली call Eva उठाएगी"],
+    ["unknown","सिर्फ़ unknown number","जाने-पहचाने number सीधे आपके पास आएँगे"],
+    ["busy","जब मैं busy / phone न उठाऊँ","पहले call आपके पास, न उठे तो Eva संभालेगी"],
+    ["spam","सिर्फ़ spam जैसी calls","बाकी सब calls आपके पास आएँगी"]
+  ],
+  greetingLabel:"Eva call उठाकर क्या बोले?",
+  greetingHint:"Demo call में Eva सबसे पहले यही बोलेगी। बदलकर demo फिर चलाकर देखिए।",
+  voiceTitle:"Eva की आवाज़", voiceSub:"Demo call और जवाब आवाज़ में सुनाई दें",
+  save:"Save कीजिए", saved:"Save हो गया ✓ अब demo call चलाकर देखिए।",
+  setNote:"<strong>ध्यान दीजिए:</strong> यह demo version है, इसलिए settings अभी इसी page में रहेंगी। असली app में ये आपके account में save होंगी और असली calls पर लागू होंगी।",
+  guideTitle:"Eva AI कैसे बना है — A से Z", guideSub:"Equal AI जैसा app बनाने का पूरा process, आसान भाषा में।",
+  guideNote:"<strong>सच बात:</strong> ऊपर वाला demo आज ही चल रहा है। असली call उठाने वाला हिस्सा (step 3–4) telephony service से जुड़ेगा — उसके बिना कोई भी app, Equal AI भी, असली call नहीं उठा सकता।",
+  guide:[
+    ["UI / Design","सबसे पहले screen बनती है — Home, incoming call, बातचीत (transcript), summary और settings। यही page उसी का demo है। Tool: Figma या सीधे code में design।"],
+    ["App बनाना","Android app के लिए <code>Kotlin</code> (सिर्फ़ Android) या <code>Flutter</code> (Android + iPhone दोनों)। शुरुआत के लिए Flutter आसान और सस्ता पड़ता है।"],
+    ["Call आपके पास से Eva तक","असली राज़ यही है: आपका number Eva के virtual number पर <code>call forwarding</code> होता है। यह service कंपनियाँ देती हैं — जैसे Twilio, Exotel (भारत)। इसी का पैसा लगता है, per-minute charge।"],
+    ["आवाज़ को text बनाना (सुनना)","Caller जो बोलता है, वह <code>Speech-to-Text</code> से लिखा जाता है — Google / Whisper जैसी service। हिंदी के लिए hi-IN model चुनते हैं।"],
+    ["AI का दिमाग़ (जवाब सोचना)","लिखा हुआ सवाल AI model (जैसे GPT / Gemini API) को जाता है, साथ में Eva के नियम: “तुम Alam की assistant हो, छोटा और साफ़ जवाब दो, काम note करो।”"],
+    ["Text को आवाज़ बनाना (बोलना)","AI का जवाब <code>Text-to-Speech</code> से महिला आवाज़ में caller को सुनाया जाता है। इस demo में यह आपके फोन की अपनी आवाज़ से हो रहा है — बिल्कुल free।"],
+    ["Summary और database","Call खत्म होते ही AI सार बनाता है — किसने, क्यों call किया, क्या करना है। यह database (जैसे Firebase, free tier से शुरुआत) में save होकर app में दिखता है।"],
+    ["Login, settings, notifications","User का account, कौन-सी call Eva ले, greeting message — यह सब server पर save होता है ताकि हर फोन पर वही setting मिले।"],
+    ["Play Store पर डालना","App तैयार हो तो Google Play Console (एक बार का $25) से publish होता है। Call वाली permission के लिए Google की जाँच भी होती है।"],
+    ["खर्चा कितना?","Demo / सीखने के लिए: ₹0 — यही page। असली app: telephony per-minute + AI API per-call charge। इसलिए Equal AI जैसे app subscription लेते हैं।"]
+  ],
+  scenarios:[
+    {id:"delivery",name:"Delivery वाला",number:"+91 98XXX XX210",initial:"D",tag:"Delivery",
+     lines:[["caller","मैडम, मैं delivery boy बोल रहा हूँ। आपका parcel आया है, घर पर कोई है क्या?"],
+            ["eva","धन्यवाद। Alam जी अभी बाहर हैं। Parcel दुकान पर दे दीजिए, या शाम 6 बजे के बाद आइए। आपका नाम बता दीजिए, मैं उन्हें बता दूँगी।"],
+            ["caller","मेरा नाम Ramesh है। मैं शाम को फिर आ जाऊँगा।"],
+            ["eva","ठीक है Ramesh जी, मैंने note कर लिया है। धन्यवाद!"]],
+     summary:"Delivery boy Ramesh का parcel आया था। वह शाम 6 बजे के बाद फिर आएगा।",
+     action:"करना है: शाम को parcel लेना है।"},
+    {id:"customer",name:"Customer — Mobile King",number:"+91 97XXX XX845",initial:"C",tag:"Customer",
+     lines:[["caller","भैया, मेरे phone की screen टूट गई है। बनने में कितना समय लगेगा?"],
+            ["eva","नमस्ते, Mobile King में स्वागत है। Screen बदलने का काम आमतौर पर उसी दिन हो जाता है। Rate phone के model पर निर्भर करता है — आप अपना model बता दीजिए, Alam जी आपको WhatsApp पर rate बता देंगे।"],
+            ["caller","मेरा phone Redmi Note 12 है। मेरा नाम Sunil है।"],
+            ["eva","धन्यवाद Sunil जी। मैंने आपका model और नाम note कर लिया है। Alam जी जल्द ही आपको rate बता देंगे।"]],
+     summary:"Customer Sunil के Redmi Note 12 की screen टूटी है। Rate पूछा है।",
+     action:"करना है: Sunil को WhatsApp पर screen का rate भेजना है।"},
+    {id:"spam",name:"Unknown number",number:"+91 140XX XXXXX",initial:"?",tag:"Spam रोका",warn:true,
+     lines:[["caller","Sir, aapke liye special loan offer hai! Sirf aaj ke liye, turant haan boliye!"],
+            ["eva","धन्यवाद, हमें loan की ज़रूरत नहीं है। कृपया इस number पर दोबारा call न करें।"],
+            ["system","Eva ने spam call पहचानकर विनम्रता से खत्म कर दी।"]],
+     summary:"Loan बेचने वाली spam call थी। Eva ने मना करके call खत्म कर दी।",
+     action:"करना है: कुछ नहीं — Eva ने संभाल लिया।"}
+  ],
+  demoTag:"Demo", justNow:"अभी-अभी"
+},
+en:{
+  topSub:"For Alam • Assistant", nav:{home:"Home",calls:"Calls",talk:"Talk",settings:"Settings",guide:"How made"},
+  onTitle:"Eva is on", onSub:"When a call comes, Eva will answer and talk",
+  offTitle:"Eva is off", offSub:"Calls will come straight to you",
+  statCalls:"Demo calls handled", statSummary:"Summaries ready", statSpam:"Spam blocked",
+  tryTitle:"Try a demo call", trySub:"Pick a call — Eva will answer it and you watch live.",
+  recentTitle:"Latest call summary", seeAll:"See all summaries",
+  demoNote:"<strong>This is a demo:</strong> the first prototype of Eva AI. Answering real phone calls needs a telephony service (call forwarding / virtual number) — that is the next step, explained in “How made” below.",
+  ringing:"Incoming call…", evaAnswer:"Let Eva answer", reject:"Reject call",
+  talking:"Eva is talking…", ended:"Call ended — summary is ready",
+  rejected:"Call rejected", backHome:"Back to Home", viewSummary:"View summary",
+  endCall:"End call", evaOffMsg:"Eva is off — turn Eva on from Home first, then run the demo call.",
+  callsTitle:"Call summaries", callsSub:"A short summary of every call Eva handled.",
+  talkTitle:"Talk to Eva", talkSub:"Tap the mic and speak, or type. Eva replies out loud.",
+  mic:"Tap to speak", micStop:"Listening… tap to stop", kbd:"Keyboard mic",
+  soundOn:"Voice on", soundOff:"Voice off", send:"Send", placeholder:"Or type here…",
+  welcome:"Hello! I'm Eva. Tap the mic and talk — try “What time is it?” Or run a demo call from Home to see how I handle calls.",
+  chips:["What time is it?","What day is it today?","What is 25 times 4?","Tell me a joke","What can you do?","Set a timer for 2 minutes"],
+  kbdHint:"The keyboard is open — tap the small mic button on the keyboard and speak; your words will be typed. Then tap Send. No permission needed.",
+  micFail:"The mic could not open in this page. No problem — tap “Keyboard mic” and speak; that works without permission. Or type below.",
+  noSpeech:"I didn't hear anything. Tap again and speak clearly.",
+  setTitle:"Settings", setSub:"Decide when and how Eva handles your calls.",
+  whichTitle:"Which calls should Eva handle?",
+  whichOpts:[
+    ["all","All calls","Eva answers every incoming call"],
+    ["unknown","Only unknown numbers","Known numbers come straight to you"],
+    ["busy","When I'm busy / don't pick up","Call comes to you first; Eva takes it if unanswered"],
+    ["spam","Only spam-like calls","All other calls come to you"]
+  ],
+  greetingLabel:"What should Eva say when she answers?",
+  greetingHint:"In the demo call, Eva says this first. Change it and run the demo again.",
+  voiceTitle:"Eva's voice", voiceSub:"Hear the demo call and replies out loud",
+  save:"Save", saved:"Saved ✓ Now run a demo call and see.",
+  setNote:"<strong>Please note:</strong> this is a demo version, so settings stay in this page for now. In the real app they will save to your account and apply to real calls.",
+  guideTitle:"How Eva AI is made — A to Z", guideSub:"The full process of building an app like Equal AI, in simple words.",
+  guideNote:"<strong>The honest part:</strong> the demo above works today. The real call-answering part (steps 3–4) connects to a telephony service — without it, no app, Equal AI included, can answer a real call.",
+  guide:[
+    ["UI / Design","First the screens are made — Home, incoming call, live transcript, summaries and settings. This page is that demo. Tool: Figma, or design directly in code."],
+    ["Building the app","For Android: <code>Kotlin</code> (Android only) or <code>Flutter</code> (Android + iPhone). Flutter is easier and cheaper to start with."],
+    ["Getting the call to Eva","This is the real secret: your number is <code>call-forwarded</code> to Eva's virtual number. Companies like Twilio and Exotel (India) provide this — charged per minute."],
+    ["Speech to text (listening)","What the caller says is turned into text by <code>Speech-to-Text</code> — services like Google or Whisper, with a Hindi (hi-IN) model."],
+    ["The AI brain (thinking)","The text goes to an AI model (like the GPT / Gemini API) with Eva's rules: “You are Alam's assistant, reply short and clear, note down the work.”"],
+    ["Text to speech (speaking)","The AI's reply is spoken to the caller in a female voice via <code>Text-to-Speech</code>. In this demo your phone's own voice does it — completely free."],
+    ["Summary and database","When the call ends, AI makes a summary — who called, why, what to do. It is saved in a database (like Firebase, free tier to start) and shown in the app."],
+    ["Login, settings, notifications","The user's account, which calls Eva takes, the greeting — saved on a server so every phone gets the same settings."],
+    ["Publishing on Play Store","When ready, the app is published via Google Play Console (one-time $25). Call permissions also go through Google's review."],
+    ["What does it cost?","Demo / learning: ₹0 — this page. Real app: telephony per-minute + AI API per-call charges. That is why apps like Equal AI charge a subscription."]
+  ],
+  scenarios:[
+    {id:"delivery",name:"Delivery person",number:"+91 98XXX XX210",initial:"D",tag:"Delivery",
+     lines:[["caller","Hello, I'm the delivery boy. Your parcel has arrived, is anyone home?"],
+            ["eva","Thank you. Alam is out right now. Please leave the parcel at the shop, or come after 6 in the evening. Please tell me your name and I will inform him."],
+            ["caller","My name is Ramesh. I will come again in the evening."],
+            ["eva","Alright Ramesh, I have noted it down. Thank you!"]],
+     summary:"Delivery boy Ramesh brought a parcel. He will come again after 6 pm.",
+     action:"To do: collect the parcel in the evening."},
+    {id:"customer",name:"Customer — Mobile King",number:"+91 97XXX XX845",initial:"C",tag:"Customer",
+     lines:[["caller","My phone screen is broken. How long will the repair take?"],
+            ["eva","Hello, welcome to Mobile King. Screen replacement is usually done the same day. The rate depends on your phone model — please tell me the model and Alam will send you the rate on WhatsApp."],
+            ["caller","My phone is a Redmi Note 12. My name is Sunil."],
+            ["eva","Thank you Sunil. I have noted your model and name. Alam will send you the rate soon."]],
+     summary:"Customer Sunil's Redmi Note 12 screen is broken. He asked for the rate.",
+     action:"To do: send Sunil the screen rate on WhatsApp."},
+    {id:"spam",name:"Unknown number",number:"+91 140XX XXXXX",initial:"?",tag:"Spam blocked",warn:true,
+     lines:[["caller","Sir, special loan offer for you! Only for today, say yes right now!"],
+            ["eva","Thank you, we do not need a loan. Please do not call this number again."],
+            ["system","Eva recognised the spam call and ended it politely."]],
+     summary:"A spam loan call. Eva declined and ended the call.",
+     action:"To do: nothing — Eva handled it."}
+  ],
+  demoTag:"Demo", justNow:"Just now"
+}};
+function t(){return T[lang];}
+
+/* ---------- summaries (demo data, in-memory) ---------- */
+var summaries=[];
+function seedSummaries(){
+  summaries=t().scenarios.map(function(s,i){
+    return {name:s.name,number:s.number,initial:s.initial,tag:s.tag,warn:!!s.warn,
+            summary:s.summary,action:s.action,when:t().demoTag+" · "+["10:24 AM","Yesterday","Yesterday"][i]};
+  });
+}
+seedSummaries();
+function summaryCard(s){
+  var d=document.createElement("div");d.className="card";
+  var head=document.createElement("div");head.className="head";
+  var av=document.createElement("div");av.className="call-ava";av.textContent=s.initial;
+  var grow=document.createElement("div");grow.className="grow";
+  var nm=document.createElement("div");nm.className="name";nm.textContent=s.name;
+  var meta=document.createElement("div");meta.className="meta";meta.textContent=s.number+" · "+s.when;
+  grow.appendChild(nm);grow.appendChild(meta);
+  var tag=document.createElement("span");tag.className="tag"+(s.warn?" warn":"");tag.textContent=s.tag;
+  head.appendChild(av);head.appendChild(grow);head.appendChild(tag);
+  var p=document.createElement("p");p.textContent=s.summary;
+  var a=document.createElement("p");a.className="action";a.textContent=s.action;
+  d.appendChild(head);d.appendChild(p);d.appendChild(a);
+  return d;
+}
+function renderSummaries(){
+  var list=$("summaryList");list.innerHTML="";
+  summaries.forEach(function(s){list.appendChild(summaryCard(s));});
+  var recent=$("recentList");recent.innerHTML="";
+  if(summaries.length)recent.appendChild(summaryCard(summaries[0]));
+  $("statCalls").textContent=summaries.length;
+  $("statSummary").textContent=summaries.length;
+  $("statSpam").textContent=summaries.filter(function(s){return s.warn;}).length;
+}
+
+/* ---------- navigation ---------- */
+var navBtns=document.querySelectorAll(".bottom-nav button");
+function showScreen(name){
+  ["home","call","calls","talk","settings","guide"].forEach(function(n){
+    $("screen-"+n).classList.toggle("active",n===name);
+  });
+  navBtns.forEach(function(b){
+    if(b.getAttribute("data-screen")===name)b.setAttribute("aria-current","page");
+    else b.removeAttribute("aria-current");
+  });
+  document.querySelector("main").scrollTop=0;window.scrollTo(0,0);
+}
+navBtns.forEach(function(b){
+  b.addEventListener("click",function(){showScreen(b.getAttribute("data-screen"));});
+});
+$("seeAllBtn").addEventListener("click",function(){showScreen("calls");});
+
+/* ---------- voice (TTS) ---------- */
+var allVoices=[];
+function loadVoices(){ if("speechSynthesis" in window) allVoices=window.speechSynthesis.getVoices()||[]; }
+if("speechSynthesis" in window){loadVoices();window.speechSynthesis.onvoiceschanged=loadVoices;}
+function pickVoice(){
+  var want=lang==="hi"?"hi":"en";
+  var pool=allVoices.filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf(want)===0;});
+  var female=["kalpana","veena","lekha","zira","samantha","aria","jenny","neerja","priya","swara","female","google हिन्दी","google hindi","google us english"];
+  for(var i=0;i<pool.length;i++){
+    var n=pool[i].name.toLowerCase();
+    for(var j=0;j<female.length;j++) if(n.indexOf(female[j])>-1) return pool[i];
+  }
+  return pool[0]||null;
+}
+function speak(text,done){
+  if(!soundOn||!("speechSynthesis" in window)){ if(done)setTimeout(done,900); return; }
+  window.speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(text);
+  u.lang=lang==="hi"?"hi-IN":"en-IN";
+  var v=pickVoice(); if(v)u.voice=v;
+  u.rate=0.98; u.pitch=1.05;
+  var finished=false;
+  function fin(){ if(!finished){finished=true; if(done)done();} }
+  u.onend=fin; u.onerror=fin;
+  window.speechSynthesis.speak(u);
+  setTimeout(fin,Math.max(3500,text.length*110));
+}
+function stopSpeaking(){ if("speechSynthesis" in window)window.speechSynthesis.cancel(); }
+
+/* ---------- demo call simulation ---------- */
+var callTimers=[], callActive=false, currentScenario=null;
+function clearCallTimers(){callTimers.forEach(clearTimeout);callTimers=[];stopSpeaking();document.body.classList.remove("ringing");}
+function renderScenarios(){
+  var box=$("scenarioList");box.innerHTML="";
+  t().scenarios.forEach(function(s){
+    var b=document.createElement("button");b.type="button";b.className="card scen";
+    var head=document.createElement("div");head.className="head";
+    var av=document.createElement("div");av.className="call-ava";av.textContent=s.initial;
+    var grow=document.createElement("div");grow.className="grow";
+    var nm=document.createElement("div");nm.className="name";nm.textContent=s.name;
+    var meta=document.createElement("div");meta.className="meta";meta.textContent=s.number;
+    grow.appendChild(nm);grow.appendChild(meta);
+    var tag=document.createElement("span");tag.className="tag"+(s.warn?" warn":"");tag.textContent=s.tag;
+    head.appendChild(av);head.appendChild(grow);head.appendChild(tag);
+    b.appendChild(head);
+    b.addEventListener("click",function(){startDemoCall(s);});
+    box.appendChild(b);
+  });
+}
+function addLine(kind,text){
+  var d=document.createElement("div");
+  d.className="line "+(kind==="eva"?"eva":kind==="caller"?"caller-line":"system");
+  if(kind!=="system"){
+    var who=document.createElement("span");who.className="who";
+    who.textContent=kind==="eva"?"Eva":currentScenario.name;
+    d.appendChild(who);
+  }
+  d.appendChild(document.createTextNode(text));
+  $("transcript").appendChild(d);
+  d.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function setCallActions(buttons){
+  var box=$("callActions");box.innerHTML="";
+  buttons.forEach(function(cfg){
+    var b=document.createElement("button");b.type="button";
+    b.className="btn "+cfg.cls;b.textContent=cfg.label;
+    b.addEventListener("click",cfg.fn);
+    box.appendChild(b);
+  });
+}
+function startDemoCall(s){
+  if(!evaOn){ showNoticeHome(); return; }
+  clearCallTimers();
+  currentScenario=s; callActive=false;
+  showScreen("call");
+  $("callAva").textContent=s.initial;
+  $("callName").textContent=s.name;
+  $("callNumber").textContent=s.number;
+  $("callState").textContent=t().ringing;
+  $("transcript").innerHTML="";
+  document.body.classList.add("ringing");
+  if(navigator.vibrate)navigator.vibrate([250,150,250]);
+  setCallActions([
+    {label:t().evaAnswer,cls:"primary",fn:function(){answerCall(s);}},
+    {label:t().reject,cls:"danger",fn:function(){
+      clearCallTimers();
+      $("callState").textContent=t().rejected;
+      setCallActions([{label:t().backHome,cls:"ghost",fn:function(){showScreen("home");}}]);
+    }}
+  ]);
+  /* Eva auto-answers after a few rings, like the real thing. */
+  callTimers.push(setTimeout(function(){ if(!callActive)answerCall(s); },6000));
+}
+function showNoticeHome(){
+  showScreen("home");
+  var n=$("demoNote");
+  n.innerHTML="<strong>"+t().evaOffMsg+"</strong>";
+  n.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function answerCall(s){
+  if(callActive)return;
+  callActive=true;
+  clearCallTimers();
+  $("callState").textContent=t().talking;
+  setCallActions([{label:t().endCall,cls:"danger",fn:function(){finishCall(s,true);}}]);
+  var lines=[["eva",greeting[lang]]].concat(s.lines);
+  var i=0;
+  function next(){
+    if(!callActive)return;
+    if(i>=lines.length){finishCall(s,false);return;}
+    var kind=lines[i][0], text=lines[i][1]; i++;
+    addLine(kind,text);
+    if(kind==="eva"){
+      speak(text,function(){ callTimers.push(setTimeout(next,500)); });
+    }else{
+      callTimers.push(setTimeout(next,Math.min(3200,900+text.length*32)));
+    }
+  }
+  next();
+}
+function finishCall(s,early){
+  if(!callActive && early)return;
+  callActive=false;
+  clearCallTimers();
+  $("callState").textContent=t().ended;
+  summaries.unshift({name:s.name,number:s.number,initial:s.initial,tag:s.tag,warn:!!s.warn,
+    summary:s.summary,action:s.action,when:t().justNow});
+  renderSummaries();
+  setCallActions([
+    {label:t().viewSummary,cls:"primary",fn:function(){showScreen("calls");}},
+    {label:t().backHome,cls:"ghost",fn:function(){showScreen("home");}}
+  ]);
+}
+
+/* ---------- settings ---------- */
+function renderWhich(){
+  var box=$("whichList");box.innerHTML="";
+  t().whichOpts.forEach(function(o){
+    var label=document.createElement("label");label.className="opt";
+    var input=document.createElement("input");
+    input.type="radio";input.name="which";input.value=o[0];
+    input.checked=(which===o[0]);
+    input.addEventListener("change",function(){which=o[0];});
+    var div=document.createElement("div");
+    var strong=document.createElement("strong");strong.textContent=o[1];
+    var span=document.createElement("span");span.textContent=o[2];
+    div.appendChild(strong);div.appendChild(span);
+    label.appendChild(input);label.appendChild(div);
+    box.appendChild(label);
+  });
+}
+$("saveBtn").addEventListener("click",function(){
+  greeting[lang]=$("greetingInput").value.trim()||greeting[lang];
+  $("savedMsg").textContent=t().saved;
+  speak(lang==="hi"?"Settings save हो गई।":"Settings saved.");
+});
+$("voiceToggle").addEventListener("change",function(){
+  soundOn=this.checked;
+  $("soundLabel").textContent=soundOn?t().soundOn:t().soundOff;
+  $("soundBtn").setAttribute("aria-pressed",soundOn?"true":"false");
+  if(!soundOn)stopSpeaking();
+});
+$("evaToggle").addEventListener("change",function(){
+  evaOn=this.checked;
+  $("statusCard").classList.toggle("off",!evaOn);
+  $("statusTitle").textContent=evaOn?t().onTitle:t().offTitle;
+  $("statusSub").textContent=evaOn?t().onSub:t().offSub;
+});
+
+/* ---------- guide ---------- */
+function renderGuide(){
+  var box=$("guideSteps");box.innerHTML="";
+  t().guide.forEach(function(g,i){
+    var d=document.createElement("div");d.className="step";
+    var num=document.createElement("div");num.className="num";num.textContent=i+1;
+    var div=document.createElement("div");
+    var strong=document.createElement("strong");strong.textContent=g[0];
+    var p=document.createElement("p");p.innerHTML=g[1];
+    div.appendChild(strong);div.appendChild(p);
+    d.appendChild(num);d.appendChild(div);
+    box.appendChild(d);
+  });
+}
+
+/* ---------- talk: chat + mic (kept from Eva v1) ---------- */
+var chat=$("chat"), notice=$("notice"), textInput=$("textInput");
+function showNotice(msg){notice.textContent=msg;notice.classList.add("show");}
+function hideNotice(){notice.classList.remove("show");}
+function addMsg(who,text,link){
+  var d=document.createElement("div");d.className="msg "+who;
+  var label=document.createElement("span");label.className="who";
+  label.textContent=who==="eva"?"Eva":(lang==="hi"?"आप":"You");
+  d.appendChild(label);d.appendChild(document.createTextNode(text));
+  if(link){
+    d.appendChild(document.createTextNode(" "));
+    var a=document.createElement("a");a.href=link.href;a.target="_blank";a.rel="noopener noreferrer";a.textContent=link.label;
+    d.appendChild(a);
+  }
+  chat.appendChild(d);
+  d.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+var jokeIdx=0;
+var JOKES={hi:["टीचर: पप्पू, सबसे तेज़ क्या होता है? पप्पू: बिजली का बिल, सर — आते ही सबको दौड़ा देता है!",
+               "डॉक्टर: रोज़ सुबह जल्दी उठना चाहिए। मरीज़: मैं रोज़ उठता हूँ… फिर सो जाता हूँ!"],
+           en:["Why did the phone go to the doctor? Too many apps, not enough sleep!",
+               "Why don't scientists trust atoms? Because they make up everything!"]};
+function has(s,words){for(var i=0;i<words.length;i++)if(s.indexOf(words[i])>-1)return true;return false;}
+function calc(expr){
+  var tokens=expr.match(/(\d+\.?\d*|[+\-*/()])/g);
+  if(!tokens||tokens.join("")!==expr.replace(/\s+/g,""))return null;
+  var prec={"+":1,"-":1,"*":2,"/":2},out=[],ops=[],i,tok;
+  for(i=0;i<tokens.length;i++){tok=tokens[i];
+    if(/^\d/.test(tok))out.push(parseFloat(tok));
+    else if(tok==="(")ops.push(tok);
+    else if(tok===")"){while(ops.length&&ops[ops.length-1]!=="(")out.push(ops.pop());if(!ops.length)return null;ops.pop();}
+    else{while(ops.length&&ops[ops.length-1]!=="("&&prec[ops[ops.length-1]]>=prec[tok])out.push(ops.pop());ops.push(tok);}
+  }
+  while(ops.length){var o=ops.pop();if(o==="(")return null;out.push(o);}
+  var stack=[];
+  for(i=0;i<out.length;i++){tok=out[i];
+    if(typeof tok==="number")stack.push(tok);
+    else{var b=stack.pop(),a=stack.pop();if(a===undefined||b===undefined)return null;
+      if(tok==="+")stack.push(a+b);else if(tok==="-")stack.push(a-b);
+      else if(tok==="*")stack.push(a*b);else{if(b===0)return "div0";stack.push(a/b);}}
+  }
+  return stack.length===1?stack[0]:null;
+}
+function evaReply(raw){
+  var s=" "+raw.toLowerCase().trim()+" ", hi=lang==="hi", now=new Date();
+  var tm=s.match(/(\d+\.?\d*)\s*(सेकंड|second|sec|मिनट|minute|min|घंटा|hour)/);
+  if(tm&&has(s,["timer","टाइमर","remind","याद दिला"])){
+    var amt=parseFloat(tm[1]),unit=tm[2];
+    var secs=/सेकंड|second|sec/.test(unit)?amt:/घंटा|hour/.test(unit)?amt*3600:amt*60;
+    if(secs>0&&secs<=86400){
+      setTimeout(function(){
+        var m=hi?("समय हो गया! आपका "+amt+" "+unit+" का timer पूरा हो गया।"):("Time's up! Your "+amt+" "+unit+" timer is done.");
+        addMsg("eva",m);speak(m);
+      },secs*1000);
+      return{text:hi?("ठीक है, "+amt+" "+unit+" का timer लगा दिया। बस इस page को खुला रखिएगा।"):("Done — timer set for "+amt+" "+unit+". Keep this page open.")};
+    }
+  }
+  var expr=s.replace(/जमा|प्लस|plus/g,"+").replace(/घटा|माइनस|minus/g,"-")
+            .replace(/गुणा|गुना|times|into/g,"*").replace(/भाग|divide[d]? by/g,"/").replace(/[x×]/g,"*").replace(/÷/g,"/");
+  var m=expr.match(/[\d(][\d\s+\-*/().]*[\d)]/);
+  if(m&&/[+\-*/]/.test(m[0])){
+    var v=calc(m[0].trim());
+    if(v==="div0")return{text:hi?"शून्य से भाग नहीं दिया जा सकता।":"You can't divide by zero."};
+    if(v!==null){var r=Math.round(v*100)/100;return{text:hi?("जवाब है "+r+"।"):("The answer is "+r+".")};}
+  }
+  if(has(s,["समय","time","बजे"]))
+    return{text:(hi?"अभी समय है ":"It's ")+now.toLocaleTimeString(hi?"hi-IN":"en-IN",{hour:"numeric",minute:"2-digit"})+(hi?"।":" right now.")};
+  if(has(s,["तारीख","दिन है","date","what day","today"]))
+    return{text:(hi?"आज ":"Today is ")+now.toLocaleDateString(hi?"hi-IN":"en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+(hi?" है।":".")};
+  var ym=raw.match(/(?:youtube|यूट्यूब)(?:\s*(?:पर|में))?\s*(.+?)\s*(?:search करो|सर्च करो|खोजो|चलाओ)?$/i);
+  if(ym&&ym[1]&&has(s,["search","सर्च","खोज","चलाओ"]))
+    return{text:hi?("“"+ym[1]+"” के लिए YouTube का link तैयार है — नीचे दबाइए।"):("YouTube link for “"+ym[1]+"” is ready — tap below."),
+           link:{href:"https://www.youtube.com/results?search_query="+encodeURIComponent(ym[1]),label:"YouTube →"}};
+  var gm=raw.match(/(?:google|गूगल)(?:\s*(?:पर|में))?\s*(.+?)\s*(?:search करो|सर्च करो|खोजो)?$/i);
+  if(gm&&gm[1]&&has(s,["search","सर्च","खोज"]))
+    return{text:hi?("“"+gm[1]+"” के लिए Google का link तैयार है — नीचे दबाइए।"):("Google link for “"+gm[1]+"” is ready — tap below."),
+           link:{href:"https://www.google.com/search?q="+encodeURIComponent(gm[1]),label:"Google →"}};
+  if(has(s,["नमस्ते","हेलो"," hello "," hi ","सलाम"]))
+    return{text:hi?"नमस्ते! मैं Eva हूँ। बताइए, क्या मदद करूँ?":"Hello! I'm Eva. How can I help?"};
+  if(has(s,["कैसी हो","कैसे हो","how are you"]))
+    return{text:hi?"मैं बिल्कुल ठीक हूँ, धन्यवाद! आप कैसे हैं?":"I'm doing great, thank you! How are you?"};
+  if(has(s,["तुम्हारा नाम","your name","तुम कौन","who are you"]))
+    return{text:hi?"मेरा नाम Eva है। मैं आपकी call assistant हूँ — call उठाकर बात करती हूँ और summary देती हूँ।":"My name is Eva. I'm your call assistant — I answer calls, talk, and give you the summary."};
+  if(has(s,["शुक्रिया","धन्यवाद","thank"]))
+    return{text:hi?"आपका स्वागत है!":"You're welcome!"};
+  if(has(s,["मज़ेदार","मजेदार","चुटकुला","joke"])){
+    var j=JOKES[lang][jokeIdx%JOKES[lang].length];jokeIdx++;return{text:j};
+  }
+  if(has(s,["क्या कर सकती","क्या-क्या","क्या क्या","what can you do","मदद","help"]))
+    return{text:hi?"मैं ये कर सकती हूँ:\n• Demo call उठाकर बात करना और summary देना (Home से try कीजिए)\n• समय और तारीख बताना\n• हिसाब-किताब — “25 गुणा 4 कितना होता है?”\n• Timer लगाना\n• Google / YouTube खोज का link बनाना\nअसली calls के लिए telephony service जुड़ेगी — “कैसे बना” में पूरा process है।"
+                   :"Here's what I can do:\n• Answer a demo call and give a summary (try it from Home)\n• Tell the time and date\n• Maths — “what is 25 times 4?”\n• Set timers\n• Make Google / YouTube search links\nReal calls need a telephony service — see “How made” for the full process."};
+  return{text:hi?("मैंने सुना: “"+raw.trim()+"”। इस demo में मैं समय, हिसाब, timer और खोज में मदद कर सकती हूँ। “तुम क्या-क्या कर सकती हो?” पूछकर देखिए।")
+                 :("I heard: “"+raw.trim()+"”. In this demo I can help with time, maths, timers and search. Try “What can you do?”")};
+}
+function ask(raw){
+  var text=(raw||"").trim(); if(!text)return;
+  hideNotice();
+  addMsg("user",text);
+  setTimeout(function(){
+    var r=evaReply(text);
+    addMsg("eva",r.text,r.link);
+    speak(r.text.replace(/\n•/g,".").replace(/\n/g," "));
+  },260);
+}
+$("composer").addEventListener("submit",function(e){
+  e.preventDefault();var v=textInput.value;textInput.value="";ask(v);
+});
+function renderChips(){
+  var box=$("chips");box.innerHTML="";
+  t().chips.forEach(function(c){
+    var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=c;
+    b.addEventListener("click",function(){ask(c);});
+    box.appendChild(b);
+  });
+}
+$("kbdBtn").addEventListener("click",function(){
+  showNotice(t().kbdHint);
+  textInput.focus();
+  speak(t().kbdHint);
+});
+$("soundBtn").addEventListener("click",function(){
+  soundOn=!soundOn;
+  this.setAttribute("aria-pressed",soundOn?"true":"false");
+  $("soundLabel").textContent=soundOn?t().soundOn:t().soundOff;
+  $("voiceToggle").checked=soundOn;
+  if(!soundOn)stopSpeaking();
+});
+
+/* mic: try direct recognition; keyboard dictation is the fallback */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+var recog=null,listening=false,finalText="";
+function micFailed(){
+  listening=false;
+  $("micLabel").textContent=t().mic;
+  $("liveText").textContent="";
+  showNotice(t().micFail);
+  speak(t().micFail);
+}
+$("micBtn").addEventListener("click",function(){
+  if(listening){ if(recog)try{recog.stop();}catch(e){} return; }
+  if(!SR){ micFailed(); return; }
+  stopSpeaking(); hideNotice();
+  function begin(){
+    finalText="";
+    recog=new SR();
+    recog.lang=lang==="hi"?"hi-IN":"en-IN";
+    recog.interimResults=true; recog.continuous=false;
+    recog.onstart=function(){listening=true;$("micLabel").textContent=t().micStop;$("liveText").textContent="";};
+    recog.onresult=function(e){
+      var interim="";
+      for(var i=e.resultIndex;i<e.results.length;i++){
+        if(e.results[i].isFinal)finalText+=e.results[i][0].transcript;
+        else interim+=e.results[i][0].transcript;
+      }
+      $("liveText").textContent=(finalText+interim).trim();
+    };
+    recog.onerror=function(e){
+      listening=false;$("micLabel").textContent=t().mic;
+      if(e.error==="no-speech"){showNotice(t().noSpeech);}
+      else if(e.error!=="aborted"){micFailed();}
+    };
+    recog.onend=function(){
+      listening=false;$("micLabel").textContent=t().mic;$("liveText").textContent="";
+      if(finalText.trim())ask(finalText.trim());
+    };
+    try{recog.start();}catch(err){micFailed();}
+  }
+  if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+      stream.getTracks().forEach(function(tr){tr.stop();});
+      begin();
+    }).catch(function(){ begin(); });
+  }else begin();
+});
+
+
+/* ---------- personalized OS: live clock, greeting, quick apps ---------- */
+function tickClock(){
+  var now=new Date(), h=now.getHours(), hi=lang==="hi";
+  var time=now.toLocaleTimeString(hi?"hi-IN":"en-IN",{hour:"numeric",minute:"2-digit"});
+  $("osTime").textContent=time;
+  $("heroClock").textContent=time;
+  $("heroDate").textContent=now.toLocaleDateString(hi?"hi-IN":"en-IN",{weekday:"short",day:"numeric",month:"short"});
+  var greet=hi?(h<12?"सुप्रभात":h<17?"नमस्ते":h<21?"शुभ संध्या":"शुभ रात्रि")
+              :(h<12?"Good morning":h<17?"Good afternoon":h<21?"Good evening":"Good night");
+  $("heroGreet").textContent=greet+", Alam";
+  $("heroSub").textContent=hi?"Mobile King, Fatehpur — Eva आपकी calls संभालने के लिए तैयार है।"
+                              :"Mobile King, Fatehpur — Eva is ready to handle your calls.";
+  $("appsTitle").textContent=hi?"जल्दी खोलिए":"Quick apps";
+  $("qaTalk").textContent=t().nav.talk;
+  $("qaCalls").textContent=t().nav.calls;
+  $("qaSettings").textContent=t().nav.settings;
+  $("qaGuide").textContent=t().nav.guide;
+}
+document.querySelectorAll("[data-go]").forEach(function(b){
+  b.addEventListener("click",function(){showScreen(b.getAttribute("data-go"));});
+});
+setInterval(tickClock,20000);
+
+/* ---------- language ---------- */
+function applyLang(){
+  document.documentElement.lang=lang;
+  $("topSub").textContent=t().topSub;
+  document.querySelectorAll("[data-nav]").forEach(function(el){
+    el.textContent=t().nav[el.getAttribute("data-nav")];
+  });
+  $("langHi").setAttribute("aria-pressed",lang==="hi"?"true":"false");
+  $("langEn").setAttribute("aria-pressed",lang==="en"?"true":"false");
+  $("statusTitle").textContent=evaOn?t().onTitle:t().offTitle;
+  $("statusSub").textContent=evaOn?t().onSub:t().offSub;
+  $("statCallsLabel").textContent=t().statCalls;
+  $("statSummaryLabel").textContent=t().statSummary;
+  $("statSpamLabel").textContent=t().statSpam;
+  $("tryTitle").textContent=t().tryTitle;
+  $("trySub").textContent=t().trySub;
+  $("recentTitle").textContent=t().recentTitle;
+  $("seeAllBtn").textContent=t().seeAll;
+  $("demoNote").innerHTML=t().demoNote;
+  $("callsTitle").textContent=t().callsTitle;
+  $("callsSub").textContent=t().callsSub;
+  $("talkTitle").textContent=t().talkTitle;
+  $("talkSub").textContent=t().talkSub;
+  $("micLabel").textContent=t().mic;
+  $("kbdLabel").textContent=t().kbd;
+  $("soundLabel").textContent=soundOn?t().soundOn:t().soundOff;
+  $("sendBtn").textContent=t().send;
+  textInput.placeholder=t().placeholder;
+  $("setTitle").textContent=t().setTitle;
+  $("setSub").textContent=t().setSub;
+  $("whichTitle").textContent=t().whichTitle;
+  $("greetingLabel").textContent=t().greetingLabel;
+  $("greetingHint").textContent=t().greetingHint;
+  $("greetingInput").value=greeting[lang];
+  $("voiceTitle").textContent=t().voiceTitle;
+  $("voiceSub").textContent=t().voiceSub;
+  $("saveBtn").textContent=t().save;
+  $("savedMsg").textContent="";
+  $("setNote").innerHTML=t().setNote;
+  $("guideTitle").textContent=t().guideTitle;
+  $("guideSub").textContent=t().guideSub;
+  $("guideNote").innerHTML=t().guideNote;
+  seedSummaries();
+  renderScenarios(); renderSummaries(); renderWhich(); renderGuide(); renderChips();
+  tickClock();
+}
+$("langHi").addEventListener("click",function(){if(lang!=="hi"){lang="hi";stopSpeaking();applyLang();}});
+$("langEn").addEventListener("click",function(){if(lang!=="en"){lang="en";stopSpeaking();applyLang();}});
+
+/* ---------- start ---------- */
+applyLang();
+addMsg("eva",t().welcome);
+})();
+</script>
+</body>
+</html>
